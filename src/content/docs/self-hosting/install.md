@@ -6,12 +6,15 @@ description: Build the images from the source tree and start the Compose stack.
 :::caution[Availability]
 There is no release or published image. You build the images from a checkout of the
 [core repository](https://github.com/theatronmc/theatron). The full, authoritative guide is
-`deploy/README.md` in that checkout.
+`deploy/README.md` in that checkout. The core repository pages go live with the source publication;
+until then the link may not resolve.
 :::
 
 You need Docker with the Compose plugin, `openssl`, a POSIX shell, a git checkout of the core, an
-S3-compatible storage service and a TLS reverse proxy. All commands run in the checkout's `deploy/`
+S3-compatible storage service and, recommended, a TLS reverse proxy. All commands run in the checkout's `deploy/`
 directory.
+
+The core repository pages go live with the source publication; until then the link above may not resolve.
 
 ## 1. Prepare the instance
 
@@ -51,24 +54,24 @@ docker compose ps
 ```
 
 The migration job runs first and exits; then the app and worker start. The first worker start downloads
-the vanilla resource packs (about 311 MB), and builds wait until that finishes.
+the vanilla resource packs (about 311 MB, once; under 1 MB is kept), and builds wait until that finishes.
 
-## 6. Create the first operator
+## 6. Put a reverse proxy in front
 
-```sh
-docker compose --profile tools run --rm tools admin setup
-```
-
-Open the printed one-time link. Alternatively set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env`
-before the first start.
-
-## 7. Put your proxy in front
-
-The app listens on `127.0.0.1:3000` by default. Point your TLS proxy at it, pass WebSocket upgrades on
+The app listens on `127.0.0.1:3000` by default. A TLS proxy is recommended, not required. Point it at the app, pass WebSocket upgrades on
 `/gateway`, and make sure it serves the origin you set as `THEATRON_PUBLIC_URL`. Then check:
 
 ```sh
 curl -s http://127.0.0.1:3000/api/health/ready
 ```
+
+## 7. Create the first operator
+
+```sh
+docker compose --profile tools run --rm tools admin setup
+```
+
+The link is built from `THEATRON_PUBLIC_URL`, so whatever serves that origin must be up. Open the printed one-time link. Alternatively set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env`
+before the first start.
 
 Next: [link a Minecraft server](/self-hosting/linking-servers/).

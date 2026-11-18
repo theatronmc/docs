@@ -4,14 +4,15 @@ description: Build the plugin for your Paper version, supply the providers and l
 ---
 
 :::caution[Availability]
-No plugin is published for download yet, and a production instance cannot yet distribute the plugin to
-your servers: that arrives with the public release. Outside production the plugin is built from source.
+No plugin is published for download yet. A production engine refuses locally built, unverified plugin
+releases and needs an imported, verified release, and none is published yet. Outside production the
+plugin is built from source.
 :::
 
 ## Build the plugin for your lane
 
 The plugin is built per Paper version ("lane") from `apps/plugin` in the
-[core repository](https://github.com/theatronmc/theatron):
+[core repository](https://github.com/theatronmc/theatron) (see the note on the [overview](/self-hosting/overview/#where-the-core-repository-lives)):
 
 ```sh
 cd apps/plugin
@@ -26,9 +27,7 @@ modules beside it. Put the jar in the server's `plugins/` folder. The targets in
 | `paper-1.21.4`, `1.21.6`, `1.21.7`, `1.21.8`, `1.21.10`, `1.21.11` | 21 |
 | `paper-26.1.2`, `26.2`, `26.3` | 25 |
 
-Paper 26.x needs Java 25 to run. Support tiers for the first public release are planned as: 26.2, 26.3
-and 1.21.10 certified; 1.21.4 and 1.21.11 supported; 1.21.6, 1.21.8 and 26.1.2 best effort. `paper-1.21.7`
-is built today but not planned for that release. No release has been made, so these are plans.
+Paper 26.x needs Java 25 to run.
 
 Bedrock players are supported through Geyser and Floodgate on the server (the native Geyser lane and the
 lanes reached through ViaVersion). It is enabled per server.

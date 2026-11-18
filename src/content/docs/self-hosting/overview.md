@@ -23,8 +23,8 @@ to your servers; see the limitations below.
 | `migrate` | One-shot job that applies the database schema before the others start. |
 | `postgres`, `redis` | Database, and the build queue. |
 
-You bring two things: an S3-compatible object storage service, and a TLS reverse proxy. Neither is
-included.
+You bring an S3-compatible object storage service. A TLS reverse proxy is recommended, not required;
+neither is included.
 
 ## What you need to know first
 
@@ -37,12 +37,18 @@ included.
 
 ## Known limitations
 
-- **A production self-host instance does not go live before the public release.** The plugin is
-  distributed through a signed release index that arrives with that release. Plugin releases that are
-  only built and checked locally are accepted outside production only.
+- **A production self-host instance does not go live before the public release.** A production engine
+  refuses plugin releases that are only built and checked locally ("local-unverified") and needs an
+  imported, verified release, and no verified release is published yet.
 - **Cloud-only features are not part of self-hosting:** the content store, AI credits and hosted
   workspaces.
 - **No released images or install command.** You build from the tree.
+
+## Where the core repository lives
+
+The core repository pages go live with the source publication; until then the links to
+`github.com/theatronmc/theatron` on these pages may not resolve. Nothing here depends on a URL that is
+not yet public: you work from a checkout of the source.
 
 ## Where to go next
 
