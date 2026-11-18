@@ -16,6 +16,16 @@ export default defineConfig({
       editLink: { baseUrl: 'https://github.com/theatronmc/docs/edit/main/' },
       sidebar: [
         { label: 'Overview', items: [{ slug: 'project-status' }] },
+        {
+          label: 'Self-hosting',
+          items: [
+            { slug: 'self-hosting/overview' },
+            { slug: 'self-hosting/install' },
+            { slug: 'self-hosting/configuration' },
+            { slug: 'self-hosting/linking-servers' },
+            { slug: 'self-hosting/operations' },
+          ],
+        },
         { label: 'Documentation', items: [{ slug: 'editing-docs' }] },
       ],
     }),

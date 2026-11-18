@@ -9,6 +9,8 @@ The other repositories in the [GitHub organization](https://github.com/theatronm
 
 The planned self-hosted stack will let operators create and publish their own NPCs, quests, shops, items, Flows, and extensions without an Apeyron account. Apeyron Cloud will use the same public core. The optional Central store and payment service will remain separate.
 
-This is a **target architecture**, not a statement that those deployment paths already work. Installation, security, maintenance, backup, upgrade, and extension guides will be added here when they can be verified against a release.
+The core repository also holds a Docker Compose deployment (`deploy/`) that builds the images from the source tree and runs the engine, panel, resource-pack worker, PostgreSQL and Redis. The [self-hosting section](/self-hosting/overview/) describes it. It is not a release: there is no published image, and a production instance cannot yet distribute the plugin to your servers, because that arrives with the public release.
+
+This is a **target architecture**, not a statement that those deployment paths already work. Extension guides, and install paths backed by a release, will be added here when they can be verified.
 
 For product capabilities available today, visit the [Theatron website](https://www.theatronmc.com/). The GitHub organization lists all the repositories of the open-source ecosystem.
