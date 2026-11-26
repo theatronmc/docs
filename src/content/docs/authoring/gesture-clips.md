@@ -3,8 +3,7 @@ title: Authoring gesture clips
 description: Make your own gesture clip in Blockbench, check it, and load it on a self-hosted server.
 ---
 
-A self-hosted server can play gesture clips you author yourself, next to Theatron's own, which
-come from Central with Spark or Pro. This page takes you from the template to a clip your NPCs
+A self-hosted server can play gesture clips you author yourself, next to Theatron's own. This page takes you from the template to a clip your NPCs
 play. Yours are local: they stay on your server.
 
 ## What a clip is
@@ -102,7 +101,7 @@ Edit `manifest.json`. Every field is required, except `label`, which needs `sche
 | `licence` | The licence the bundle is under. |
 | `redistributionRights` | Exactly `true`. |
 | `publicPackAcknowledged` | Exactly `true`. |
-| `label` | Optional, `schemaVersion` 2 only. A display name of at most 40 characters, no control characters. A `label` in a version 1 manifest is refused. |
+| `label` | Optional, `schemaVersion` 2 only. A display name of at most 40 characters, no control or formatting characters. A `label` in a version 1 manifest is refused. |
 
 A resource pack is public, so the clip you ship becomes public with it. You must hold the rights to
 everything in the bundle: author the animation and any texture yourself, or take them from a source
@@ -125,7 +124,7 @@ bun packages/gesture-compiler/src/validate-cli.ts ./my-clip.zip
 
 It prints one JSON line. `"ok": true` means the bundle is accepted. Otherwise `reason` says why (see
 [Troubleshooting](#troubleshooting)) and `diagnostics` says what to fix. It exits 0 for an accepted
-and a refused bundle alike; exit 1 is a fault on your machine, not a verdict on the bundle.
+and a refused bundle alike; exit 1 is a fault on your machine, not a verdict on the bundle, and bad usage exits 2.
 
 ## Drop it in and reload
 
@@ -142,18 +141,20 @@ Then, in the console or in game as an operator:
 ```
 
 The plugin reads the `.zip` files in the folder (at most 16, 8 MiB each) when the server links and
-on every reload, sends the list to your engine, then uploads the bundles the engine asks for. `/theatron gestures` lists each file with its state, clip id, label, reason
-and first diagnostic. A bad bundle never stops the rest:
-it is skipped and the others are used. A bundle without a final verdict is sent again by the next
+on every reload, sends the list to your engine, then uploads the bundles the engine asks for. `/theatron gestures`
+lists each file with its state, clip id, label, reason and first diagnostic. A bad bundle never
+stops the rest: it is skipped and the others are used. A bundle without a final verdict is sent again by the next
 reload.
 
 Local clips belong to the server whose plugin sent them. Delete a file and reload to remove its clip.
 
 ## Publish to rebuild the pack
 
-Accepting a bundle does not change what players have. The pack only changes when you publish the
-server again; until then the panel shows the pending-publication notice. After the publish, the clip
-is listed with the local clips in the panel, and NPCs can play it from flows.
+Once the engine accepts a bundle, the clip appears in the panel's gesture picker, under "Local
+gestures" with a Local badge (the Theatron clips are under "Theatron gestures"). Accepting it does
+not change what players have: the pack only changes when you publish the server again, and the panel
+shows a notice that the server's local gestures changed, asking you to publish again. After the
+publish, NPCs can play the clip in game from flows.
 
 Dialogues play no gesture by themselves. To make an NPC gesture during a dialogue, add an explicit
 gesture node.
@@ -176,8 +177,8 @@ A refused bundle carries one of these reasons. `/theatron gestures` shows it nex
 | `rig_mismatch` | The rig is not the template's. | Start again from the template and change the animation only. |
 | `duplicate_id` | Another bundle already uses this clip id. The one listed first wins. | Give each clip its own id, or remove the duplicate file. |
 | `size_limit` | The archive is larger than `gesture.local.maxBundleBytes` (8 MiB at most). | Drop unused files and keep the skin small. |
-| `over_limit` | The bundle is valid but the pack is full. It shows only in the panel's clip list and in the review before publishing. | See [the 16-clip limit](#the-16-clip-limit). |
-| `sandbox_unavailable` | This is a multi-workspace instance and no sandbox is available, so local clips are refused and never compiled unsandboxed. | Set up the sandbox; see [Sandbox](/self-hosting/configuration/#sandbox). The clip is kept, and goes through once a sandbox is available, with no new upload. |
+| `over_limit` | The bundle is valid but the pack is full. `/theatron gestures` reports it for the 17th bundle onward; the panel picker and the review before publishing show it too. | See [the 16-clip limit](#the-16-clip-limit). |
+| `sandbox_unavailable` | This is a multi-workspace instance and the API has no sandbox, so local clips are refused and never compiled unsandboxed. Nothing is stored. | Set up the sandbox; see [Sandbox](/self-hosting/configuration/#sandbox). The plugin uploads the bundle again on a later reload or link. |
 | `processing_timeout` | Checking the bundle took longer than `gesture.local.validationTimeoutMs`. | Nothing is stored, and the plugin uploads the bundle again by itself. If it keeps happening, simplify the clip or raise the timeout. |
 
 When a check gives no verdict at all (the validator crashed or the engine could not reach it), the
@@ -189,13 +190,13 @@ clip to use it there.
 
 ## The 16-clip limit
 
-A pack holds at most 16 gesture clips. Clips you hold from Central come first and are never dropped.
+A pack holds at most 16 gesture clips. Theatron's catalog clips, when your engine build carries them, come first and are never dropped.
 Local clips fill the remaining slots in clip-id order. A local clip that does not fit is refused
 with `over_limit`: the panel's clip list marks it unavailable, and the review before publishing
 warns you.
 
-## Not available on Theatron Cloud
+## Not available on Apeyron Cloud
 
-Local gestures are a self-hosting feature. The routes do not exist on Theatron Cloud, so the plugin
+Local gestures are a self-hosting feature. The routes do not exist on Apeyron Cloud, so the plugin
 reports "This engine does not accept local gestures" in `/theatron gestures` and stops uploading for
 that session. The same happens on a self-hosted engine with `gesture.local.enabled` set to `false`.
