@@ -53,3 +53,60 @@ tests: do not use it on a real instance.
 
 `RESOURCE_PACK_WORKER_CONCURRENCY` sets parallel builds. Empty means as many as the container's memory
 limit allows at peak, or 2 without a limit.
+
+## Local gestures
+
+A self-hosted engine accepts gesture clips you author yourself. They are dropped into
+`plugins/Theatron/gestures/local/` on the Paper server; see
+[Authoring gesture clips](/authoring/gesture-clips/). The engine's `config.yml` has three keys under
+`gesture.local`. The default Compose setup mounts no `config.yml`: to change them, mount a full copy
+of `config.yml` into the containers and set `CONFIG_FILE` to its path. (`config.local.yml` applies
+only in a source checkout.) A file without these keys gets the defaults.
+
+| Key | Default | Allowed | Meaning |
+|---|---|---|---|
+| `enabled` | `true` | `true` or `false` | Accept local gesture bundles. With `false` the routes answer 404 and packs carry no local clip. |
+| `maxBundleBytes` | `8388608` | 1 to `8388608` | The largest bundle read, in bytes. 8 MiB is the validator's own ceiling, so you can only lower it. A larger bundle is refused with `size_limit`. |
+| `validationTimeoutMs` | `10000` | 1000 to 60000 | How long checking one bundle may take. A slower one gets `processing_timeout`, is not stored, and is uploaded again. |
+
+A value out of range stops the engine at boot and names the key.
+
+## Sandbox
+
+A local clip is a file an operator supplies, and the engine parses and compiles it. It is checked
+when the plugin uploads it and compiled when the pack is built, in an OS sandbox when the host has
+one. What happens without one depends on `instance.workspaces`.
+
+- **Single workspace.** `bwrap` is used when present, otherwise a bounded process (CPU time,
+  written-file and open-file limits, no engine environment) with a one-time warning, for both the
+  upload check and the build. The risk is lower than running a plugin jar: a clip is data that a
+  strict validator checks, not code.
+- **Multi workspace.** The sandbox is mandatory, in the API container as well as the worker,
+  because uploads are checked in the API. Without a working sandbox, local clips are refused with
+  `sandbox_unavailable` and are never compiled unsandboxed. When the API has none at upload,
+  nothing is stored and the plugin uploads the bundle again later.
+
+The sandbox is `/usr/bin/bwrap` (bubblewrap) with every namespace unshared, the system read-only
+and no environment. The engine finds out whether it works by running it, so what counts is that the
+host or container has a working `/usr/bin/bwrap` and can create user namespaces.
+
+### Under Docker
+
+Neither shipped image installs `bubblewrap`. A multi-workspace instance needs an image built on top
+of ours that adds it, used for both the API and the worker. In a container, `bwrap` also needs:
+
+- user namespaces allowed by the seccomp profile and by AppArmor;
+- an unmasked `/proc` (`systempaths=unconfined`).
+
+Each of these loosens the container that holds your database and S3 credentials, and user
+namespaces add kernel attack surface. Grant only these, keep `no-new-privileges` and
+`cap_drop: ALL`, and do not use `seccomp=unconfined` as a shortcut. If you prefer Docker's defaults,
+run in single-workspace mode and accept the bounded fallback. Both the API and the worker containers
+need the same setup in multi-workspace mode.
+
+Check the result by watching for the worker's `resource_pack.gesture_sandbox_missing` warning, or
+for `sandbox_unavailable` on a multi-workspace instance.
+
+The separate `gesture.sandbox` key is `false` by default. It turns the sandbox on for every pack,
+not only those with a local clip; the first-party sources are committed, so it is not needed for
+them.

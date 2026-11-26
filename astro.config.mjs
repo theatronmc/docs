@@ -26,6 +26,7 @@ export default defineConfig({
             { slug: 'self-hosting/operations' },
           ],
         },
+        { label: 'Authoring', items: [{ slug: 'authoring/gesture-clips' }] },
         { label: 'Documentation', items: [{ slug: 'editing-docs' }] },
       ],
     }),
