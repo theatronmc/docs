@@ -39,6 +39,10 @@ source publication). It is licensed CC0. It holds:
 It holds no clip. Copy the directory to `my-clip/`, rename `template.bbmodel` to `<name>.bbmodel`
 and keep `skin.png`.
 
+`packages/gesture-compiler/examples/talk/` is the worked example, also CC0: the template with one
+looping clip, `local:talk`, and a `schemaVersion` 2 manifest. Open `talk.bbmodel` next to the guide
+to see a finished clip, and package it like your own.
+
 ## The Blockbench workflow
 
 Open the model in [Blockbench](https://www.blockbench.net/) and add one animation. Name it after the
@@ -137,10 +141,11 @@ Then, in the console or in game as an operator:
 /theatron gestures reload
 ```
 
-The plugin reads every `.zip` in the folder and sends the list to your engine, which uploads and
-checks the bundles it has not seen. `/theatron gestures` lists each file with its state; a refused
-bundle shows the filename, the reason and the first diagnostic. A bad bundle never stops the rest:
-it is skipped and the others are used.
+The plugin reads the `.zip` files in the folder (at most 16, 8 MiB each) when the server links and
+on every reload, sends the list to your engine, then uploads the bundles the engine asks for. `/theatron gestures` lists each file with its state, clip id, label, reason
+and first diagnostic. A bad bundle never stops the rest:
+it is skipped and the others are used. A bundle without a final verdict is sent again by the next
+reload.
 
 Local clips belong to the server whose plugin sent them. Delete a file and reload to remove its clip.
 
@@ -148,15 +153,20 @@ Local clips belong to the server whose plugin sent them. Delete a file and reloa
 
 Accepting a bundle does not change what players have. The pack only changes when you publish the
 server again; until then the panel shows the pending-publication notice. After the publish, the clip
-appears in the gesture picker under "Local gestures", and NPCs can play it from flows and
-conversations.
+is listed with the local clips in the panel, and NPCs can play it from flows.
+
+Dialogues play no gesture by themselves. To make an NPC gesture during a dialogue, add an explicit
+gesture node.
+
+Compilation runs in a sandbox when the host has one; see
+[Sandbox](/self-hosting/configuration/#sandbox) for what that means on your instance.
 
 A shipped node that plays a local clip missing from the pack blocks publication with
 `gesture.local-clip-unavailable`. Add the bundle back, or pick another gesture.
 
 ## Troubleshooting
 
-A refused bundle carries one of these reasons.
+A refused bundle carries one of these reasons. `/theatron gestures` shows it next to the file.
 
 | Reason | What it means | Fix |
 |---|---|---|
@@ -164,20 +174,28 @@ A refused bundle carries one of these reasons.
 | `clip_count` | The bundle does not hold exactly one clip. | Keep one animation in the model. |
 | `clip_namespace` | The clip id does not match `^local:[a-z0-9_]{1,32}$`. | Set `theatron.clipId` to `local:` plus lowercase letters, digits and underscores. `theatron:` ids are refused. |
 | `rig_mismatch` | The rig is not the template's. | Start again from the template and change the animation only. |
-| `duplicate_id` | Another bundle already uses this clip id. The first one, by SHA-256, wins. | Give each clip its own id, or remove the duplicate file. |
-| `size_limit` | The archive is larger than `gesture.local.maxBundleBytes` (8 MiB by default). | Drop unused files and keep the skin small. |
-| `over_limit` | The bundle is valid but the pack is full (see below). | Remove a clip, or hold fewer Central clips. |
-| `processing_timeout` | Checking the bundle took longer than `gesture.local.validationTimeoutMs`. | Simplify the clip: fewer keyframes, fewer markers. |
+| `duplicate_id` | Another bundle already uses this clip id. The one listed first wins. | Give each clip its own id, or remove the duplicate file. |
+| `size_limit` | The archive is larger than `gesture.local.maxBundleBytes` (8 MiB at most). | Drop unused files and keep the skin small. |
+| `over_limit` | The bundle is valid but the pack is full. It shows only in the panel's clip list and in the review before publishing. | See [the 16-clip limit](#the-16-clip-limit). |
+| `sandbox_unavailable` | This is a multi-workspace instance and no sandbox is available, so local clips are refused and never compiled unsandboxed. | Set up the sandbox; see [Sandbox](/self-hosting/configuration/#sandbox). The clip is kept, and goes through once a sandbox is available, with no new upload. |
+| `processing_timeout` | Checking the bundle took longer than `gesture.local.validationTimeoutMs`. | Nothing is stored, and the plugin uploads the bundle again by itself. If it keeps happening, simplify the clip or raise the timeout. |
+
+When a check gives no verdict at all (the validator crashed or the engine could not reach it), the
+bundle stays `missing` and is retried automatically on the next link or reload.
+
+The review before publishing can also warn with `gesture.local-shadowed`: a local clip whose short
+name equals a Theatron clip's. The Theatron clip wins the name for `/theatron emote`; rename your
+clip to use it there.
 
 ## The 16-clip limit
 
 A pack holds at most 16 gesture clips. Clips you hold from Central come first and are never dropped.
 Local clips fill the remaining slots in clip-id order. A local clip that does not fit is refused
-with `over_limit`: the picker shows it as "not in the pack", and the review before publishing warns
-you.
+with `over_limit`: the panel's clip list marks it unavailable, and the review before publishing
+warns you.
 
 ## Not available on Theatron Cloud
 
 Local gestures are a self-hosting feature. The routes do not exist on Theatron Cloud, so the plugin
 reports "This engine does not accept local gestures" in `/theatron gestures` and stops uploading for
-that session. Flows that name a `local:` id are refused there.
+that session. The same happens on a self-hosted engine with `gesture.local.enabled` set to `false`.

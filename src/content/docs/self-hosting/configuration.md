@@ -59,10 +59,42 @@ limit allows at peak, or 2 without a limit.
 A self-hosted engine accepts gesture clips you author yourself. They are dropped into
 `plugins/Theatron/gestures/local/` on the Paper server; see
 [Authoring gesture clips](/authoring/gesture-clips/). The engine's `config.yml` has three keys under
-`gesture.local`:
+`gesture.local`. A `config.local.yml` replaces `config.yml` whole, and a file without these keys gets
+the defaults.
 
-| Key | Default | Meaning |
-|---|---|---|
-| `enabled` | `true` | Accept local gesture bundles. Set it to `false` to refuse them all. |
-| `maxBundleBytes` | `8388608` | The largest bundle accepted, in bytes (8 MiB). A larger one is refused with `size_limit`. |
-| `validationTimeoutMs` | `10000` | How long checking one bundle may take, in milliseconds. A slower one is refused with `processing_timeout`. |
+| Key | Default | Allowed | Meaning |
+|---|---|---|---|
+| `enabled` | `true` | `true` or `false` | Accept local gesture bundles. With `false` the routes answer 404 and packs carry no local clip. |
+| `maxBundleBytes` | `8388608` | 1 to `8388608` | The largest bundle read, in bytes. 8 MiB is the validator's own ceiling, so you can only lower it. A larger bundle is refused with `size_limit`. |
+| `validationTimeoutMs` | `10000` | 1000 to 60000 | How long checking one bundle may take. A slower one gets `processing_timeout`, is not stored, and is uploaded again. |
+
+A value out of range stops the engine at boot and names the key.
+
+## Sandbox
+
+A local clip is a file an operator supplies, and the engine parses and compiles it. It is compiled
+in an OS sandbox when the host has one, and what happens without one depends on `instance.workspaces`.
+
+- **Single workspace.** If `bwrap` is present, it is used. Otherwise the clip is compiled in a
+  bounded child process (CPU time, written-file and open-file limits, no engine environment) and the worker
+  logs a warning once. The risk is real but small: it is similar to installing a plugin jar from a
+  source you chose, and much smaller, since the clip is data checked by a strict validator rather
+  than code you run.
+- **Multi workspace.** The sandbox is mandatory. Without a working one, local clips are refused
+  with `sandbox_unavailable` and are never compiled unsandboxed. They are kept, and go through once a
+  worker with the sandbox is up.
+
+The sandbox is `/usr/bin/bwrap` (bubblewrap) with every namespace unshared, the system read-only
+and no environment. The engine finds out whether it works by running it, so what counts is that the
+host or container running the engine or the pack worker has a working `/usr/bin/bwrap` and can
+create user namespaces.
+
+Under Docker, user namespaces are blocked by the default seccomp profile. To use `bwrap` in a
+container, run it with a seccomp profile that allows user namespaces (`--security-opt
+seccomp=<profile.json>`, or `security_opt` in Compose). Check the result by watching for the
+worker's `resource_pack.gesture_sandbox_missing` warning, or for `sandbox_unavailable` on a
+multi-workspace instance.
+
+The separate `gesture.sandbox` key is `false` by default. It turns the sandbox on for every pack,
+not only those with a local clip; the first-party sources are committed, so it is not needed for
+them.
