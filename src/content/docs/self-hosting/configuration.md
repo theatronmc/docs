@@ -53,3 +53,16 @@ tests: do not use it on a real instance.
 
 `RESOURCE_PACK_WORKER_CONCURRENCY` sets parallel builds. Empty means as many as the container's memory
 limit allows at peak, or 2 without a limit.
+
+## Local gestures
+
+A self-hosted engine accepts gesture clips you author yourself. They are dropped into
+`plugins/Theatron/gestures/local/` on the Paper server; see
+[Authoring gesture clips](/authoring/gesture-clips/). The engine's `config.yml` has three keys under
+`gesture.local`:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `enabled` | `true` | Accept local gesture bundles. Set it to `false` to refuse them all. |
+| `maxBundleBytes` | `8388608` | The largest bundle accepted, in bytes (8 MiB). A larger one is refused with `size_limit`. |
+| `validationTimeoutMs` | `10000` | How long checking one bundle may take, in milliseconds. A slower one is refused with `processing_timeout`. |
