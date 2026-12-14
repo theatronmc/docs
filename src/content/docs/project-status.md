@@ -1,16 +1,10 @@
 ---
 title: Release status
-description: What is public today and what is still being prepared.
+description: What you can run from the public Theatron source.
 ---
 
-Theatron is a working hosted product. Apeyron is preparing the core for a useful self-hosted release. The [public core repository](https://github.com/theatronmc/theatron) now holds the source of the core: the NestJS engine and API, the React panel, the Paper plugin, the resource-pack compiler and the shared packages. It has no licence file yet, no release, and no published binary, package or image. The only way to run it today is to build it from source, as its README describes.
+The [Community preview](https://github.com/theatronmc/theatron) includes Studio, the engine, the Paper plugin, a resource pack compiler and the worker. You can [try the editor locally](/self-hosting/install/) without a hosted account. The sample server uses offline authentication. Keep the preview on your own machine and use sample data.
 
-The other repositories in the [GitHub organization](https://github.com/theatronmc) (launcher, relay, extension template and extension registry) contain a README only.
+The original Community code uses [AGPL-3.0-only](https://github.com/theatronmc/theatron/blob/main/LICENSE). The [notices](https://github.com/theatronmc/theatron/blob/main/NOTICES.md) describe third-party materials and branding.
 
-The planned self-hosted stack will let operators create and publish their own NPCs, quests, shops, items, Flows, and extensions without an Apeyron account. Apeyron Cloud will use the same public core. The optional Central store and payment service will remain separate.
-
-The core repository also holds a Docker Compose deployment (`deploy/`) that builds the images from the source tree and runs the engine, panel, resource-pack worker, PostgreSQL and Redis. The [self-hosting section](/self-hosting/overview/) describes it. It is not a release: there is no published image, and a production instance cannot yet distribute the plugin to your servers, because that arrives with the public release.
-
-This is a **target architecture**, not a statement that those deployment paths already work. Extension guides, and install paths backed by a release, will be added here when they can be verified.
-
-For product capabilities available today, visit the [Theatron website](https://www.theatronmc.com/). The GitHub organization lists all the repositories of the open-source ecosystem.
+[Theatron Cloud](https://www.theatronmc.com/) builds on the same public Core. Managed accounts, billing and store operations run separately. Follow each [companion repository](https://github.com/theatronmc) for its own release status.

@@ -2,7 +2,7 @@
 
 This repository contains Theatron's documentation site, built with [Astro Starlight](https://starlight.astro.build/). It covers the product, self-hosting, world authoring, extensions, operations, and contributing.
 
-> **Availability:** The site source builds locally but is not deployed. The self-hosting pages describe building and running the core from source with Docker Compose; there is no release, published image or released install command yet.
+The Community guide covers the source preview and a local Paper server. Each guide links to the Core revision it describes.
 
 ## Run locally
 
