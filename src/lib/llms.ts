@@ -33,7 +33,7 @@ const SITE_TITLE: Labels = {
 const GROUPS: readonly Group[] = [
   {
     label: { en: "Overview", it: "Panoramica", de: "Überblick", fr: "Aperçu", es: "Resumen" },
-    members: { slugs: ["project-status", "how-it-works"] },
+    members: { slugs: ["what-is-theatron", "project-status", "how-it-works"] },
   },
   {
     label: {
