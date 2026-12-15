@@ -104,12 +104,6 @@ site-search dialog {
   --sl-content-width: 68rem;
 }
 
-.hero {
-  position: relative;
-  isolation: isolate;
-  padding-block: 2.5rem 0;
-}
-
 [data-has-hero] .content-panel {
   padding: 0;
 }
@@ -119,21 +113,6 @@ site-search dialog {
   margin-inline: 0;
 }
 
-.home-hero .hero {
-  grid-template-columns: 100%;
-  justify-items: center;
-  padding: 0;
-}
-
-.home-hero .stack {
-  align-items: center;
-  text-align: center;
-}
-
-.home-hero .actions {
-  justify-content: center;
-}
-
 [data-has-hero] .sl-markdown-content {
   max-inline-size: var(--sl-content-width);
   margin-inline: auto;
@@ -141,20 +120,10 @@ site-search dialog {
   text-align: center;
 }
 
-.hero h1 {
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-  text-wrap: balance;
-}
-
-.hero .tagline {
-  color: var(--muted);
-  line-height: 1.6;
-}
-
 .sl-link-button {
+  min-inline-size: 8rem;
+  justify-content: center;
+  padding: 0.7rem 1.5rem;
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--surface-2);
