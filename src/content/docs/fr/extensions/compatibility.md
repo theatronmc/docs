@@ -3,7 +3,7 @@ title: Compatibilité
 description: Cibles Paper, ABI d'exécution, versions de Java et de Kotlin, et prérequis du serveur qu'une extension doit respecter pour se charger.
 sidebar:
   order: 4
-sourceHash: 137d2848f527
+sourceHash: cd4f429c85fc
 ---
 
 Une extension ne se charge que si sa compilation correspond au serveur. Cette page explique ce qui doit correspondre.
@@ -71,3 +71,9 @@ Uniquement vos classes, `extension.json` et `theatron-extension-runtime.json`. N
 - la cible sélectionnée ne fait pas partie des cibles déclarées du module.
 
 La compilation échoue aussi quand le descripteur du blueprint n'est pas valide, quand l'identifiant de l'extension ne commence pas par le `namespace` du module, et quand votre Kotlin est plus ancien que celui de l'hôte.
+
+## Suite
+
+- [Créer votre première extension](/fr/extensions/quickstart/) pour les étapes de compilation et d'installation.
+- [Cycle de vie et threads](/fr/extensions/lifecycle-and-threading/) pour ce qui bloque une extension sur le serveur.
+- [Fournisseurs et licences](/fr/extensions/providers-and-licensing/) pour les plugins, comme LuckPerms, qu'une extension appelle.

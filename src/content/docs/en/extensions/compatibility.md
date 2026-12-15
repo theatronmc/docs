@@ -70,3 +70,9 @@ Only your classes, `extension.json` and `theatron-extension-runtime.json`. Do no
 - the selected target is not one of the module's declared targets.
 
 The build also fails when the blueprint descriptor does not validate, when the extension id does not start with the module's `namespace`, and when your Kotlin is older than the host's.
+
+## Next
+
+- [Build your first extension](/en/extensions/quickstart/) for the build and install steps.
+- [Lifecycle and threading](/en/extensions/lifecycle-and-threading/) for what blocks an extension on the server.
+- [Providers and licensing](/en/extensions/providers-and-licensing/) for plugins such as LuckPerms that an extension calls.

@@ -3,7 +3,7 @@ title: Compatibilidad
 description: Objetivos de Paper, la ABI de ejecución, versiones de Java y Kotlin y requisitos del servidor que debe cumplir una extensión para cargarse.
 sidebar:
   order: 4
-sourceHash: 137d2848f527
+sourceHash: cd4f429c85fc
 ---
 
 Una extensión solo se carga cuando su compilación coincide con el servidor. Esta página explica qué debe coincidir.
@@ -71,3 +71,9 @@ Solo tus clases, `extension.json` y `theatron-extension-runtime.json`. No incluy
 - el objetivo seleccionado no es uno de los objetivos declarados del módulo.
 
 La compilación también falla cuando el descriptor del blueprint no valida, cuando el id de la extensión no empieza por el `namespace` del módulo y cuando tu Kotlin es más antiguo que el del host.
+
+## Siguiente
+
+- [Crea tu primera extensión](/es/extensions/quickstart/) para ver los pasos de compilación e instalación.
+- [Ciclo de vida e hilos](/es/extensions/lifecycle-and-threading/) para saber qué bloquea una extensión en el servidor.
+- [Proveedores y licencias](/es/extensions/providers-and-licensing/) para los plugins, como LuckPerms, a los que llama una extensión.

@@ -3,7 +3,7 @@ title: Ciclo de vida e hilos
 description: Cómo carga, activa, recarga y detiene Theatron una extensión, qué hilo ejecuta tu código y qué bloquea una extensión.
 sidebar:
   order: 3
-sourceHash: 6b6ed6618413
+sourceHash: 40f5b5d7a9ab
 ---
 
 El código de una extensión se ejecuta dentro del proceso de Paper con los mismos derechos que cualquier plugin. Theatron comprueba la estructura, la ABI, los objetivos y los proveedores declarados de un JAR antes de cargarlo. No limita lo que hace el código.
@@ -49,3 +49,9 @@ Un `initialize` que lanza una excepción o se excede bloquea la extensión como 
 Una extensión bloqueada, y toda extensión que dependa de ella, no se carga. Las demás siguen funcionando. Los grafos que usan una extensión bloqueada se omiten y se informa de ello. `/theatron extensions reload` vuelve a intentar cargar una extensión local bloqueada. Si un plugin proveedor se deshabilita en ejecución, los grafos de la extensión se detienen, se ejecuta su `shutdown` y aparece como `provider_missing`.
 
 Los JAR que no pasan las comprobaciones de carga aparecen como `refused` con un motivo, como un id duplicado o un id que pertenece a una extensión propia de Theatron.
+
+## Siguiente
+
+- [Proveedores y licencias](/es/extensions/providers-and-licensing/) para declarar un plugin proveedor y gestionar uno que falta.
+- [Compatibilidad](/es/extensions/compatibility/) para la ABI y los objetivos de Paper que deben coincidir.
+- [Solución de problemas](/es/troubleshooting/#una-extensión-no-se-carga) cuando una extensión no se carga.

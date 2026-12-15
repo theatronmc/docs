@@ -48,3 +48,9 @@ An `initialize` that throws or overruns blocks the extension as `activation_fail
 A blocked extension, and every extension that depends on it, does not load. The others keep running. Graphs that use a blocked extension are skipped and reported. `/theatron extensions reload` retries a blocked local extension. If a provider plugin is disabled at runtime, the extension's graphs stop, its `shutdown` runs, and it shows as `provider_missing`.
 
 JARs that fail the load checks are listed as `refused` with a reason, such as a duplicate id or an id that belongs to a first-party extension.
+
+## Next
+
+- [Providers and licensing](/en/extensions/providers-and-licensing/) for how to declare a provider plugin and handle a missing one.
+- [Compatibility](/en/extensions/compatibility/) for the ABI and Paper targets that must match.
+- [Troubleshooting](/en/troubleshooting/#an-extension-does-not-load) when an extension does not load.

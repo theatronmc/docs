@@ -7,7 +7,7 @@ sidebar:
 
 An extension is a Kotlin library that adds entries to Flow: events, conditions, values, actions and behaviors. Creators then wire those entries in Studio like any built-in node.
 
-Extensions can also bridge Flow to other Minecraft plugins. The [starter template](https://github.com/theatronmc/extension-template) includes an example that calls the LuckPerms API.
+Extensions can also bridge Flow to other Minecraft plugins. The [starter template](https://github.com/theatronmc/extension-template) includes an example that calls the LuckPerms API. Read [providers and licensing](/en/extensions/providers-and-licensing/) to declare such a plugin and to check license terms.
 
 ## How an extension is built
 
@@ -37,3 +37,4 @@ The `theatron:` namespace is reserved for first-party extensions. Choose a names
 - [Build your first extension](/en/extensions/quickstart/)
 - [Lifecycle and threading](/en/extensions/lifecycle-and-threading/)
 - [Compatibility](/en/extensions/compatibility/)
+- [Providers and licensing](/en/extensions/providers-and-licensing/)

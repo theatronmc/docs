@@ -21,3 +21,9 @@ If interrupted, preserve `.local/owner.next` privately before retrying. It may c
 ## Check a failed download
 
 Retry `bun run paper:fetch` after a network interruption. If a local file fails verification, move the mismatched file aside before retrying. Keep the checksums in place.
+
+## Next
+
+- [Local services](/en/self-hosting/configuration/) lists the ports and the command that starts each service.
+- [Connect Paper](/en/self-hosting/linking-servers/) walks through the setup for a linked local server.
+- [Troubleshooting](/en/troubleshooting/) covers a published change that does not appear.

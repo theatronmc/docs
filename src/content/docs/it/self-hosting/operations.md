@@ -4,7 +4,7 @@ description: Riapri la preview, reimposta la password del proprietario locale e 
 verifiedAgainst: 99b5ae6
 sidebar:
   order: 5
-sourceHash: 7de9549de64e
+sourceHash: 3f7b9bbd6efb
 ---
 
 ## Ferma e riavvia
@@ -22,3 +22,9 @@ Se l'operazione si interrompe, conserva `.local/owner.next` in privato prima di 
 ## Controlla un download fallito
 
 Riprova `bun run paper:fetch` dopo un'interruzione di rete. Se un file locale non supera la verifica, sposta da parte il file non corrispondente prima di riprovare. Lascia al loro posto i checksum.
+
+## Prossimi passi
+
+- [Servizi locali](/it/self-hosting/configuration/) elenca le porte e il comando che avvia ogni servizio.
+- [Collega Paper](/it/self-hosting/linking-servers/) descrive la configurazione di un server locale collegato.
+- [Risoluzione dei problemi](/it/troubleshooting/) tratta una modifica pubblicata che non compare.

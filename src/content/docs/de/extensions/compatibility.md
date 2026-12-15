@@ -3,7 +3,7 @@ title: Kompatibilität
 description: Paper-Targets, die Runtime-ABI, Java- und Kotlin-Versionen und die Serveranforderungen, die eine Erweiterung zum Laden erfüllen muss.
 sidebar:
   order: 4
-sourceHash: 137d2848f527
+sourceHash: cd4f429c85fc
 ---
 
 Eine Erweiterung wird nur geladen, wenn ihr Build zum Server passt. Diese Seite erklärt, was übereinstimmen muss.
@@ -71,3 +71,9 @@ Nur deine Klassen, `extension.json` und `theatron-extension-runtime.json`. Bünd
 - das gewählte Target nicht zu den deklarierten Targets des Moduls gehört.
 
 Der Build schlägt außerdem fehl, wenn der Blueprint-Deskriptor nicht validiert, wenn die Erweiterungs-ID nicht mit dem `namespace` des Moduls beginnt und wenn dein Kotlin älter ist als das des Hosts.
+
+## Weiter
+
+- [Baue deine erste Erweiterung](/de/extensions/quickstart/) für die Schritte zum Bauen und Installieren.
+- [Lebenszyklus und Threading](/de/extensions/lifecycle-and-threading/) dazu, was eine Erweiterung auf dem Server blockiert.
+- [Provider und Lizenzen](/de/extensions/providers-and-licensing/) für Plugins wie LuckPerms, die eine Erweiterung aufruft.

@@ -3,7 +3,7 @@ title: Ciclo di vita e thread
 description: Come Theatron carica, attiva, ricarica e ferma un'estensione, quale thread esegue il tuo codice e cosa blocca un'estensione.
 sidebar:
   order: 3
-sourceHash: 6b6ed6618413
+sourceHash: 40f5b5d7a9ab
 ---
 
 Il codice di un'estensione gira dentro il processo Paper con gli stessi diritti di qualsiasi plugin. Theatron controlla la struttura, l'ABI, i target e i provider dichiarati di un JAR prima di caricarlo. Non limita ciò che fa il codice.
@@ -49,3 +49,9 @@ Un `initialize` che lancia un'eccezione o sfora il budget blocca l'estensione co
 Un'estensione bloccata, e ogni estensione che dipende da lei, non viene caricata. Le altre continuano a girare. I grafi che usano un'estensione bloccata vengono saltati e segnalati. `/theatron extensions reload` riprova un'estensione locale bloccata. Se un plugin provider viene disabilitato durante l'esecuzione, i grafi dell'estensione si fermano, il suo `shutdown` viene eseguito e l'estensione compare come `provider_missing`.
 
 I JAR che non superano i controlli di caricamento sono elencati come `refused` con un motivo, per esempio un id duplicato o un id che appartiene a un'estensione first-party.
+
+## Prossimi passi
+
+- [Provider e licenze](/it/extensions/providers-and-licensing/) per dichiarare un plugin provider e gestire quello mancante.
+- [Compatibilità](/it/extensions/compatibility/) per l'ABI e i target Paper che devono corrispondere.
+- [Risoluzione dei problemi](/it/troubleshooting/#unestensione-non-si-carica) quando un'estensione non si carica.
