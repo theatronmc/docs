@@ -121,6 +121,19 @@ export default defineConfig([
     },
   },
   {
+    // Astro names dynamic routes with brackets, as in `src/pages/[locale]/[...slug].md.ts`.
+    files: ["src/pages/**/*.ts"],
+    plugins: { "check-file": checkFile },
+    rules: {
+      "check-file/filename-naming-convention": [
+        "error",
+        { "src/pages/**/!([[]*).ts": "KEBAB_CASE" },
+        { ignoreMiddleExtensions: true },
+      ],
+      "check-file/folder-naming-convention": ["error", { "src/pages/**/!([[]*)": "KEBAB_CASE" }],
+    },
+  },
+  {
     files: ["src/components/**/*.astro", "src/layouts/**/*.astro"],
     plugins: { "check-file": checkFile },
     rules: {

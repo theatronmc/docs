@@ -30,7 +30,7 @@
   "ignoreRegExpList": ["/(sourceHash|verifiedAgainst):\\s*\\w+/"],
   "overrides": [
     {
-      "filename": "**/astro.config.mjs",
+      "filename": "**/{astro.config.mjs,src/lib/llms.ts}",
       "language": "en,it,de,fr,es",
       "dictionaries": ["it-it", "de-de", "fr-fr", "es-es"]
     },

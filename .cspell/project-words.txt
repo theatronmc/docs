@@ -120,6 +120,7 @@ knockback
 kotlin
 lectura
 lettura
+llms
 lokalen
 luckperms
 markdownlint
