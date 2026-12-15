@@ -1,8 +1,12 @@
 .sl-markdown-content :is(h1, h2, h3, h4) {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  color: var(--fg);
+  font-weight: 650;
+  letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.sl-markdown-content h2 {
+  margin-block-start: 2.5rem;
 }
 
 .sl-markdown-content p {
@@ -10,7 +14,8 @@
 }
 
 .sl-markdown-content strong {
-  color: var(--foreground);
+  color: var(--fg);
+  font-weight: 600;
 }
 
 .sl-markdown-content a:not(.sl-link-button, .sl-link-card) {
@@ -19,47 +24,63 @@
 }
 
 .sl-markdown-content :is(ul, ol) > li + li {
-  margin-block-start: 0.65em;
+  margin-block-start: 0.5em;
 }
 
 .sl-markdown-content :not(pre) > code {
-  border: 1px solid var(--border);
-  border-radius: 0.45rem;
-  padding: 0.1em 0.4em;
-  font-size: 0.88em;
+  border: 0;
+  border-radius: 0.35rem;
+  padding: 0.12em 0.4em;
+  font-size: 0.875em;
 }
 
 .sl-markdown-content :is(img, video) {
-  border: 1px solid var(--border);
   border-radius: var(--radius);
 }
 
 .sl-markdown-content blockquote {
-  border-inline-start: 3px solid var(--accent);
-  color: var(--muted-foreground);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  color: var(--muted);
+}
+
+/* Tables: a tinted header and alternate rows, with no lines */
+.sl-markdown-content table {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 .sl-markdown-content :is(th, td) {
-  border-color: var(--border);
+  border: 0;
+  padding: 0.65rem 0.9rem;
 }
 
 .sl-markdown-content th {
+  background: var(--surface-2);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.sl-markdown-content tbody tr:nth-child(even) {
   background: var(--surface);
-  color: var(--foreground);
 }
 
 .sl-markdown-content hr {
-  border-color: var(--border);
+  border: 0;
+  border-block-start: 4px solid var(--surface);
 }
 
 .starlight-aside {
+  border: 0;
   border-radius: var(--radius-sm);
 }
 
 .sl-markdown-content kbd {
-  border: 1px solid var(--border);
-  border-radius: 0.4rem;
-  background: var(--surface);
+  border: 0;
+  border-radius: 0.35rem;
+  background: var(--surface-2);
   padding: 0.1em 0.45em;
   font-size: 0.85em;
 }

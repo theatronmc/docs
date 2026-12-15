@@ -1,202 +1,149 @@
 body {
-  background: var(--background);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--accent-foreground);
+  color: var(--accent-fg);
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 4px;
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
-/* Header */
-.page > .header {
-  border-block-end: 1px solid var(--border);
-  backdrop-filter: blur(14px);
-}
-
+/* Header: same surface as the page, so the page reads as one sheet */
 .site-title {
-  font-family: var(--font-display);
-  font-size: var(--sl-text-xl);
-  font-weight: 600;
+  font-size: var(--sl-text-lg);
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 site-search > button {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border: 0;
+  border-radius: var(--radius-sm);
   background: var(--surface);
-}
-
-site-search dialog {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: 0 2rem 7rem rgb(0 0 0 / 55%);
-}
-
-site-search dialog::backdrop {
-  backdrop-filter: blur(5px);
 }
 
 /* On this page */
+starlight-toc a {
+  color: var(--muted);
+}
+
 starlight-toc a[aria-current="true"] {
-  color: var(--accent);
+  color: var(--fg);
+  font-weight: 600;
 }
 
 mobile-starlight-toc nav {
   border-radius: var(--radius-sm);
 }
 
+.sidebar-content a {
+  border-radius: var(--radius-sm);
+  color: var(--fg-soft);
+}
+
+site-search dialog {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 35%);
+}
+
 /* Home page */
-.hero {
-  position: relative;
-  isolation: isolate;
-}
-
-.hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: -4rem -50vw auto;
-  height: 32rem;
-  background: radial-gradient(
-    50% 60% at 50% 0%,
-    color-mix(in oklab, var(--violet) 32%, transparent),
-    transparent
-  );
-  content: "";
-  pointer-events: none;
-}
-
 .hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6vw, 5.25rem);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 0.96;
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
   text-wrap: balance;
 }
 
 .hero .tagline {
-  color: color-mix(in oklab, var(--foreground) 76%, var(--muted-foreground));
+  color: var(--muted);
   line-height: 1.6;
 }
 
 .sl-link-button {
-  min-height: 3rem;
-  align-items: center;
-  border: 1px solid color-mix(in oklab, var(--foreground) 24%, transparent);
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 6%);
-  color: var(--foreground);
-  font-weight: 750;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--fg);
+  font-weight: 600;
 }
 
 .sl-link-button.primary {
-  border-color: var(--accent);
   background: var(--accent);
-  color: var(--accent-foreground);
+  color: var(--accent-fg);
 }
 
-/* Cards */
 .card,
 .sl-link-card {
-  border-color: var(--border);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pagination-links a {
+  border: 0;
   border-radius: var(--radius);
   background: var(--surface);
 }
 
 .pagination-links .link-title {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.sidebar-pane {
-  border-inline-end: 1px solid var(--border);
-}
-
-.sidebar-content .large {
-  color: var(--accent);
-  font-size: var(--sl-text-2xs);
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-/* Links, in two passes so that every resting state comes before the hover states */
-.social-icons a,
-.pagination-links a,
-.sidebar-content a {
-  border-color: var(--border);
+  font-weight: 600;
 }
 
 .social-icons a {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
 }
 
-.pagination-links a {
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.sidebar-content a {
-  border-radius: var(--radius-pill);
-  padding-inline: 1rem;
+.social-icons a:hover,
+site-search > button:hover,
+.sl-link-card:hover,
+.pagination-links a:hover {
+  background: var(--surface-2);
+  color: var(--fg);
 }
 
 .sl-link-button:hover {
-  border-color: color-mix(in oklab, var(--foreground) 44%, transparent);
-  background: rgb(255 255 255 / 10%);
+  background: color-mix(in oklab, var(--surface-2) 85%, var(--fg));
 }
 
 .sl-link-button.primary:hover {
-  transform: translateY(-2px);
-  background: color-mix(in oklab, var(--accent) 88%, white);
+  background: color-mix(in oklab, var(--accent) 88%, var(--fg));
 }
 
-site-search > button:hover {
-  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
-  background: var(--surface-strong);
-}
-
-.sl-link-card:hover,
-.pagination-links a:hover {
-  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
-  background: color-mix(in oklab, var(--surface) 92%, var(--surface-strong));
-}
-
-.social-icons a:hover {
-  background: var(--surface);
-  color: var(--accent);
+/* Sidebar: its own surface, no divider line */
+.sidebar-content .large {
+  color: var(--muted);
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
 }
 
 .sidebar-content a:hover {
-  background: var(--surface);
-  color: var(--foreground);
+  background: var(--surface-2);
+  color: var(--fg);
 }
 
 .sidebar-content a[aria-current="page"],
 .sidebar-content a[aria-current="page"]:hover {
-  background: color-mix(in oklab, var(--accent) 14%, var(--background));
-  color: var(--accent);
-  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--fg);
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   site-search > button,
   .sidebar-content a,
   .sl-link-button,
-  .card,
   .sl-link-card,
   .pagination-links a {
     transition:
-      border-color 0.2s ease,
-      background-color 0.2s ease,
-      color 0.2s ease,
-      transform 0.2s ease;
+      background-color 0.15s ease,
+      color 0.15s ease;
   }
 }

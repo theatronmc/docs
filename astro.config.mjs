@@ -8,18 +8,11 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Onest",
-      cssVariable: "--font-onest",
+      name: "Inter",
+      cssVariable: "--font-inter",
       weights: ["100 900"],
       styles: ["normal"],
-      subsets: ["latin"],
-    },
-    {
-      provider: fontProviders.fontshare(),
-      name: "Chillax",
-      cssVariable: "--font-chillax",
-      weights: [600],
-      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
     },
   ],
   integrations: [
@@ -38,15 +31,13 @@ export default defineConfig({
       components: {
         Head: "./src/components/Head.astro",
         PageTitle: "./src/components/PageTitle.astro",
-        ThemeProvider: "./src/components/ThemeProvider.astro",
-        ThemeSelect: "./src/components/ThemeSelect.astro",
       },
       expressiveCode: {
-        themes: ["github-dark-default"],
+        themes: ["github-dark", "github-light"],
         styleOverrides: {
-          borderRadius: "1rem",
-          borderColor: "#303746",
-          codeBackground: "#0b0c10",
+          borderWidth: "0",
+          borderRadius: "0.75rem",
+          codeBackground: ({ theme }) => (theme.type === "dark" ? "#171a21" : "#f4f5f8"),
         },
       },
       defaultLocale: "en",
@@ -61,7 +52,6 @@ export default defineConfig({
         { icon: "github", label: "GitHub", href: "https://github.com/theatronmc" },
         { icon: "discord", label: "Discord", href: "https://discord.gg/theatronmc" },
       ],
-      editLink: { baseUrl: "https://github.com/theatronmc/docs/edit/main/" },
       plugins: [
         starlightLinksValidator({
           errorOnFallbackPages: false,

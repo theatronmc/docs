@@ -1,79 +1,68 @@
-/* The palette mirrors apps/theatron-mc/src/styles/global.css in Astronave; change both together. */
+/* Surfaces separate regions. Borders are off: every Starlight hairline is transparent. */
 :root {
-  color-scheme: dark;
-
-  --background: #0f1116;
-  --surface: #171a22;
-  --surface-strong: #202531;
-  --foreground: #f8f7f4;
-  --muted-foreground: #aeb4c2;
-  --border: #303746;
-  --accent: #a7f06f;
-  --accent-foreground: #10200b;
-  --focus: #c7ff9e;
-  --violet: #8d68ff;
-  --azure: #62c6ff;
-  --gold: #ffd86a;
-  --warning: #ffc45c;
-  --danger: #ff7878;
-  --hero-background: #10131a;
-  --footer-background: #0b0c10;
-  --radius: 1.75rem;
-  --radius-lg: 2.25rem;
-  --radius-sm: 1rem;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
   --radius-pill: 9999px;
-  --font-sans: var(--font-onest), system-ui, sans-serif;
-  --font-display: var(--font-chillax), var(--font-sans);
-}
 
-:root,
-:root[data-theme="light"],
-:root[data-theme="dark"] {
+  /* Dark theme, the default */
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-2: #212630;
+  --fg: #eceef2;
+  --fg-soft: #c9ced8;
+  --muted: #a3abb9;
+  --accent: #a7f06f;
+  --accent-fg: #0b1a06;
+  --accent-tint: color-mix(in oklab, var(--accent) 14%, var(--bg));
+  --focus: #c7ff9e;
   --sl-font: var(--font-sans);
-  --sl-color-white: var(--foreground);
-  --sl-color-gray-1: color-mix(in oklab, var(--foreground) 92%, var(--muted-foreground));
-  --sl-color-gray-2: color-mix(in oklab, var(--foreground) 88%, var(--muted-foreground));
-  --sl-color-gray-3: var(--muted-foreground);
-  --sl-color-gray-4: color-mix(in oklab, var(--muted-foreground) 55%, var(--background));
-  --sl-color-gray-5: var(--border);
+  --sl-text-body: 1rem;
+  --sl-text-h1: clamp(2rem, 3.4vw, 2.5rem);
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.2rem;
+  --sl-text-h4: 1.05rem;
+  --sl-line-height: 1.7;
+  --sl-line-height-headings: 1.25;
+  --sl-nav-height: 3.75rem;
+  --sl-content-width: 44rem;
+  --sl-sidebar-width: 17rem;
+  --sl-color-white: var(--fg);
+  --sl-color-gray-1: var(--fg-soft);
+  --sl-color-gray-2: var(--fg-soft);
+  --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: #7b8494;
+  --sl-color-gray-5: var(--surface-2);
   --sl-color-gray-6: var(--surface);
-  --sl-color-black: var(--background);
-  --sl-color-accent-low: color-mix(in oklab, var(--accent) 16%, var(--background));
+  --sl-color-gray-7: var(--surface);
+  --sl-color-black: var(--bg);
+  --sl-color-accent-low: var(--accent-tint);
   --sl-color-accent: var(--accent);
   --sl-color-accent-high: var(--accent);
-  --sl-color-green-low: color-mix(in oklab, var(--accent) 16%, var(--background));
-  --sl-color-green: var(--accent);
-  --sl-color-green-high: var(--focus);
-  --sl-color-blue-low: color-mix(in oklab, var(--azure) 16%, var(--background));
-  --sl-color-blue: var(--azure);
-  --sl-color-blue-high: color-mix(in oklab, var(--azure) 55%, white);
-  --sl-color-purple-low: color-mix(in oklab, var(--violet) 22%, var(--background));
-  --sl-color-purple: var(--violet);
-  --sl-color-purple-high: color-mix(in oklab, var(--violet) 50%, white);
-  --sl-color-orange-low: color-mix(in oklab, var(--warning) 16%, var(--background));
-  --sl-color-orange: var(--warning);
-  --sl-color-orange-high: color-mix(in oklab, var(--gold) 70%, white);
-  --sl-color-red-low: color-mix(in oklab, var(--danger) 16%, var(--background));
-  --sl-color-red: var(--danger);
-  --sl-color-red-high: color-mix(in oklab, var(--danger) 55%, white);
-  --sl-color-text: var(--sl-color-gray-2);
+  --sl-color-text: var(--fg-soft);
   --sl-color-text-accent: var(--accent);
-  --sl-color-text-invert: var(--accent-foreground);
-  --sl-color-bg: var(--background);
-  --sl-color-bg-nav: color-mix(in oklab, var(--background) 72%, transparent);
-  --sl-color-bg-sidebar: var(--background);
-  --sl-color-bg-inline-code: var(--surface-strong);
+  --sl-color-text-invert: var(--accent-fg);
+  --sl-color-bg: var(--bg);
+  --sl-color-bg-nav: var(--bg);
+  --sl-color-bg-sidebar: var(--surface);
+  --sl-color-bg-inline-code: var(--surface-2);
   --sl-color-bg-accent: var(--accent);
-  --sl-color-hairline-light: var(--border);
-  --sl-color-hairline: var(--border);
-  --sl-color-hairline-shade: var(--footer-background);
-  --sl-color-backdrop-overlay: rgb(0 0 0 / 70%);
-  --sl-text-body: 1.0625rem;
-  --sl-text-h1: clamp(2.25rem, 4vw, 3.5rem);
-  --sl-text-h2: clamp(1.65rem, 2.4vw, 2rem);
-  --sl-text-h3: 1.4rem;
-  --sl-line-height: 1.8;
-  --sl-line-height-headings: 1.1;
-  --sl-nav-height: 4rem;
-  --sl-content-width: 46rem;
+  --sl-color-hairline-light: transparent;
+  --sl-color-hairline: transparent;
+  --sl-color-hairline-shade: transparent;
+  --sl-color-backdrop-overlay: rgb(0 0 0 / 60%);
+}
+
+:root[data-theme="light"] {
+  --bg: #fff;
+  --surface: #f4f5f8;
+  --surface-2: #e9ebf0;
+  --fg: #15181e;
+  --fg-soft: #2a2f3a;
+  --muted: #576070;
+  --accent: #237a0e;
+  --accent-fg: #fff;
+  --focus: #237a0e;
+  --sl-color-gray-4: #6b7384;
+  --sl-color-backdrop-overlay: rgb(20 24 32 / 40%);
 }

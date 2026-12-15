@@ -1,9 +1,7 @@
 ACMR
 Apeyron
-Astronave
 Autoalojamiento
 Bukkit
-Chillax
 Fontshare
 Frontmatter
 Gradle
@@ -12,7 +10,6 @@ Kotlin
 Lesezeit
 LuckPerms
 Mojang
-Onest
 Pagefind
 Paper
 Ptheatron
@@ -23,7 +20,6 @@ Willkommensnachricht
 apeyron
 astro
 astrojs
-chillax
 cspell
 eula
 fontshare
@@ -43,7 +39,6 @@ minecraft
 mjs
 nvmrc
 oklab
-onest
 rescans
 respawn
 respawning

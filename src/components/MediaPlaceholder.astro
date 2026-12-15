@@ -24,33 +24,30 @@ const labels = { screenshot: "Screenshot", gif: "GIF", video: "Video" } as const
     min-block-size: 14rem;
     margin-block: 1.5rem;
     padding: 1.5rem;
-    border: 2px dashed var(--border);
-    border-radius: var(--radius-sm);
-    background: color-mix(in oklab, var(--surface) 70%, var(--background));
+    border-radius: var(--radius);
+    background: var(--surface);
     text-align: center;
   }
 
   .kind {
-    padding: 0.2rem 0.75rem;
+    padding: 0.2rem 0.65rem;
     border-radius: var(--radius-pill);
-    background: var(--sl-color-accent-low);
+    background: var(--surface-2);
     color: var(--accent);
     font-size: var(--sl-text-xs);
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-weight: 700;
   }
 
   .title {
     max-inline-size: 36rem;
-    color: var(--foreground);
+    color: var(--fg);
     font-size: var(--sl-text-base);
     line-height: 1.5;
     text-wrap: balance;
   }
 
   .file {
-    color: var(--muted-foreground);
+    color: var(--muted);
     font-size: var(--sl-text-xs);
   }
 </style>
