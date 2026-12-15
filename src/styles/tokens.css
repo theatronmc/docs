@@ -1,0 +1,79 @@
+/* The palette mirrors apps/theatron-mc/src/styles/global.css in Astronave; change both together. */
+:root {
+  color-scheme: dark;
+
+  --background: #0f1116;
+  --surface: #171a22;
+  --surface-strong: #202531;
+  --foreground: #f8f7f4;
+  --muted-foreground: #aeb4c2;
+  --border: #303746;
+  --accent: #a7f06f;
+  --accent-foreground: #10200b;
+  --focus: #c7ff9e;
+  --violet: #8d68ff;
+  --azure: #62c6ff;
+  --gold: #ffd86a;
+  --warning: #ffc45c;
+  --danger: #ff7878;
+  --hero-background: #10131a;
+  --footer-background: #0b0c10;
+  --radius: 1.75rem;
+  --radius-lg: 2.25rem;
+  --radius-sm: 1rem;
+  --radius-pill: 9999px;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-chillax), var(--font-sans);
+}
+
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --sl-font: var(--font-sans);
+  --sl-color-white: var(--foreground);
+  --sl-color-gray-1: color-mix(in oklab, var(--foreground) 92%, var(--muted-foreground));
+  --sl-color-gray-2: color-mix(in oklab, var(--foreground) 88%, var(--muted-foreground));
+  --sl-color-gray-3: var(--muted-foreground);
+  --sl-color-gray-4: color-mix(in oklab, var(--muted-foreground) 55%, var(--background));
+  --sl-color-gray-5: var(--border);
+  --sl-color-gray-6: var(--surface);
+  --sl-color-black: var(--background);
+  --sl-color-accent-low: color-mix(in oklab, var(--accent) 16%, var(--background));
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: var(--accent);
+  --sl-color-green-low: color-mix(in oklab, var(--accent) 16%, var(--background));
+  --sl-color-green: var(--accent);
+  --sl-color-green-high: var(--focus);
+  --sl-color-blue-low: color-mix(in oklab, var(--azure) 16%, var(--background));
+  --sl-color-blue: var(--azure);
+  --sl-color-blue-high: color-mix(in oklab, var(--azure) 55%, white);
+  --sl-color-purple-low: color-mix(in oklab, var(--violet) 22%, var(--background));
+  --sl-color-purple: var(--violet);
+  --sl-color-purple-high: color-mix(in oklab, var(--violet) 50%, white);
+  --sl-color-orange-low: color-mix(in oklab, var(--warning) 16%, var(--background));
+  --sl-color-orange: var(--warning);
+  --sl-color-orange-high: color-mix(in oklab, var(--gold) 70%, white);
+  --sl-color-red-low: color-mix(in oklab, var(--danger) 16%, var(--background));
+  --sl-color-red: var(--danger);
+  --sl-color-red-high: color-mix(in oklab, var(--danger) 55%, white);
+  --sl-color-text: var(--sl-color-gray-2);
+  --sl-color-text-accent: var(--accent);
+  --sl-color-text-invert: var(--accent-foreground);
+  --sl-color-bg: var(--background);
+  --sl-color-bg-nav: color-mix(in oklab, var(--background) 72%, transparent);
+  --sl-color-bg-sidebar: var(--background);
+  --sl-color-bg-inline-code: var(--surface-strong);
+  --sl-color-bg-accent: var(--accent);
+  --sl-color-hairline-light: var(--border);
+  --sl-color-hairline: var(--border);
+  --sl-color-hairline-shade: var(--footer-background);
+  --sl-color-backdrop-overlay: rgb(0 0 0 / 70%);
+  --sl-text-body: 1.0625rem;
+  --sl-text-h1: clamp(2.25rem, 4vw, 3.5rem);
+  --sl-text-h2: clamp(1.65rem, 2.4vw, 2rem);
+  --sl-text-h3: 1.4rem;
+  --sl-line-height: 1.8;
+  --sl-line-height-headings: 1.1;
+  --sl-nav-height: 4rem;
+  --sl-content-width: 46rem;
+}

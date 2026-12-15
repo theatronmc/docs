@@ -1,0 +1,21 @@
+extends: capitalization
+message: "Use sentence case in headings: '%s'."
+level: error
+scope: heading
+match: $sentence
+indicators:
+  - ":"
+exceptions:
+  - Bedrock
+  - Bun
+  - Docker
+  - Flow
+  - Gradle
+  - Java
+  - Kotlin
+  - LuckPerms
+  - Minecraft
+  - Node.js
+  - Paper
+  - Studio
+  - Theatron

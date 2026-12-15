@@ -15,9 +15,17 @@ npm run dev
 
 The local address is printed by Astro. Run `npm run build` to check the static output in `dist/`.
 
+## Quality checks
+
+`npm run gate` runs every check that CI runs: formatting, ESLint, Stylelint, type checking,
+Markdown and content checks, translation freshness, spelling, dead code, prose style with
+[Vale](https://vale.sh/) (`brew install vale`) and the build with its link validation. A git hook
+runs the checks that apply to your staged files. See [AGENTS.md](AGENTS.md) for each command and
+[WRITING.md](WRITING.md) for the writing rules.
+
 ## Where content lives
 
-- `src/content/docs/` — documentation pages in Markdown or MDX.
+- `src/content/docs/<locale>/` — documentation pages in Markdown or MDX. English (`en`) is the source; `it`, `de`, `fr` and `es` are translations.
 - `astro.config.mjs` — Starlight navigation, branding, and social links.
 - `src/assets/theatron-mark.png` — the original Theatron mark used in the site header. `public/favicon.png` is its favicon.
 
@@ -29,4 +37,3 @@ The [core repository](https://github.com/theatronmc/theatron) holds the applicat
 - [Launcher](https://github.com/theatronmc/launcher)
 - [Relay](https://github.com/theatronmc/relay)
 - [Extension template](https://github.com/theatronmc/extension-template)
-- [Extension registry](https://github.com/theatronmc/extension-registry)

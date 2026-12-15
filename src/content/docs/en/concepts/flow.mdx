@@ -1,0 +1,66 @@
+---
+title: Flow
+description: The idea behind Flow, the rule graph of Theatron. Covers the Flow Book, nodes, story states and pages.
+sidebar:
+  order: 2
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Flow is where you describe what happens in your world. A trigger starts a rule, and the nodes you connect decide what happens next. A rule reads like a sentence: when one thing happens, do another.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="A Flow page with a trigger, a condition and two actions connected."
+  file="src/assets/media/flow-page-overview.png"
+/>
+
+## Chapters and pages
+
+Your Flow is a book. The Flow Book holds chapters, and each chapter holds pages. A page is a set of connected nodes. Keep one job on each page, such as one quest or the behavior of one NPC.
+
+Connections never cross pages. To start something on another page, use a trigger that refers to it, such as **Quest completed**.
+
+Select **Save page** to save. A saved page is a [draft](/en/concepts/drafts-and-publishing/) until you publish it. If a page has an invalid reference, you can still save it, but you cannot publish.
+
+## Nodes
+
+Select **Add node** to open the list. Nodes come in groups:
+
+| Group                                  | What it holds                                                                                                                                                                    |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Trigger**                            | Something a player does or that happens in the world, such as **Player join**, **Right click** on an NPC, **Item pickup**, **Block break**, **Region enter** or **Player dies**. |
+| **NPC**                                | A character, its place and its dialogues.                                                                                                                                        |
+| **Conditions**                         | Questions with a yes or no answer: **Condition**, **If / Else**, **All true**, **At least one true** and **Invert result**.                                                      |
+| **Actions**                            | Things that happen, such as **Send message**, **Give item**, **Give experience**, **Teleport player**, **Open dialogue** and **Run command**.                                    |
+| **Data**                               | Values that other nodes read.                                                                                                                                                    |
+| **Quest**, **Objectives**, **Rewards** | The pieces of a quest. See [quests](/en/creating-worlds/quests/).                                                                                                                |
+
+Drag from the dot on the right of a node to the dot on the left of the next. Actions run in the order you connect them. **If / Else** takes a trigger and a **Condition** on the same input, and continues on the **True** or **False** branch.
+
+## Story states
+
+A story state is something that your story remembers. Pages read it and change it, and a trigger can start when one changes.
+
+Each story state has a type:
+
+- **Yes / No**
+- **Whole number**
+- **Decimal number**
+- **List**, a set of named values
+
+Each also has a scope that decides who shares it:
+
+- **Per player.** Each player has their own value. Use it for progress, such as "talked to the guard".
+- **Shared across the server.** One value for everyone. Use it for shared facts, such as "the bridge is repaired".
+
+A story state can start at a value that you choose. The **Change story state** action sets a value or adds an amount. The **Condition** node compares a story state with a value. You manage story states in the story state catalog, where you can also reset the saved values.
+
+## Where nodes come from
+
+The nodes you see depend on your server. Some nodes need a feature that your server does not have yet, or come from an [extension](/en/extensions/overview/) you installed. Studio keeps such a node in your draft, but you cannot publish it until your server can run it.
+
+## Related
+
+- [Flow basics](/en/creating-worlds/flow-basics/), your first rule
+- [NPCs and dialogue](/en/creating-worlds/npcs-and-dialogue/), conversations that read story states

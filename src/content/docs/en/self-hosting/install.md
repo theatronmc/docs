@@ -1,6 +1,9 @@
 ---
 title: Run Studio locally
 description: Start the Community editor and sign in to a local workspace.
+verifiedAgainst: 99b5ae6
+sidebar:
+  order: 2
 ---
 
 Use macOS or Linux with Git, Bun 1.4.2, Node.js 24 and a running Docker engine with Compose v2 on a local Unix socket.
@@ -17,4 +20,4 @@ Open [Studio](http://127.0.0.1:3391/login). Sign in as `owner@example.test` usin
 
 Press Ctrl+C to stop the API and Studio. Run `bun run dev:stop` to stop the local services. From the same checkout, `bun run dev` reopens your workspace.
 
-Next, [connect a local Paper server](/self-hosting/linking-servers/) or [check the ports](/self-hosting/configuration/).
+Next, [connect a local Paper server](/en/self-hosting/linking-servers/) or [check the ports](/en/self-hosting/configuration/).

@@ -1,0 +1,102 @@
+---
+title: Custom items
+description: Create an item with its own look, recipe and mechanics, and publish it to your server.
+sidebar:
+  order: 4
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+A custom item has a name, a look, an optional recipe and optional mechanics. Open **Items** in Studio to see your catalog. Only workspace admins can create or edit items.
+
+## The catalog
+
+The catalog lists your custom items. Search by name, filter by rarity (**None**, **Common**, **Uncommon**, **Rare** or **Epic**), and switch between **All**, **Created** and **Redeemed**. An item that is not published yet says so.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The item catalog with a few items, the search box and the rarity filter."
+  file="src/assets/media/items-catalog.png"
+/>
+
+## Create an item
+
+Select **Create item**. The editor has three steps.
+
+### Appearance
+
+| Field                | What it does                                               |
+| -------------------- | ---------------------------------------------------------- |
+| **Name**             | What players see.                                          |
+| **Base Minecraft**   | The Minecraft item that your item builds on.               |
+| **Max stack**        | How many fit in one slot.                                  |
+| **Description**      | The text players read on the item.                         |
+| **Appearance files** | Upload a **ZIP**, or a **JSON + PNG** model with textures. |
+
+Textures are PNG files of up to 2 MB, and a model accepts up to 32 images. Studio keeps all the textures of the model and ignores conditional texture switches. It lists the ones it ignored. Use the preview to rotate and zoom the result. The texture list shows which textures are **Ready** and which are **Missing**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The Appearance step with the 3D preview and the texture list."
+  file="src/assets/media/items-appearance.png"
+/>
+
+### Crafting
+
+Arrange ingredients on a grid of up to 3 by 3, like a crafting table, and set how many items the recipe makes. An item does not need a recipe. Without one, players can still get it through commands and rewards. Studio checks the recipe before you save. An item cannot use itself as an ingredient, and a custom item that is not on the server cannot be an ingredient either.
+
+### Gameplay
+
+Add mechanics to give the item a behavior. See [mechanics](#mechanics).
+
+Select **Save changes**. A new item reaches the server when you [publish](/en/concepts/drafts-and-publishing/). In the catalog, **Add to server** and **Remove from server** decide whether the item is part of the next publication.
+
+## Mechanics
+
+Select **Add mechanic** and choose from the list. The list can differ between servers. If Studio marks a mechanic as needing a fix, correct it and revalidate.
+
+| Mechanic                | When it runs                                | What it does                                                      |
+| ----------------------- | ------------------------------------------- | ----------------------------------------------------------------- |
+| **Attack**              | Left click, main hand                       | A single strike or an area sweep.                                 |
+| **Area sweep**          | Left click, main hand                       | Hits the targets in front of the player.                          |
+| **On-hit effect**       | After a hit that deals damage               | Applies poison, slowness, weakness, wither, blindness or glowing. |
+| **On-hit knockback**    | After a hit that deals damage               | Knocks the target back.                                           |
+| **Lightning**           | Right click while aiming at a block         | Calls lightning onto the block.                                   |
+| **Projectile**          | Right click, main hand                      | Launches a plain or explosive projectile.                         |
+| **Charged thrust**      | Right click to charge, left click to thrust | A straight thrust with a charge time.                             |
+| **Bleeding**            | After a hit that deals damage               | Damage over time.                                                 |
+| **Combo**               | After consecutive hits on the same target   | Chains hits and knocks the target back.                           |
+| **Life leech**          | After a hit that deals damage               | Regains health.                                                   |
+| **Area mining**         | When the player breaks a block              | Digs the blocks around it.                                        |
+| **Harvest and replant** | Right click on a block                      | Harvests crops and can replant them.                              |
+
+Each mechanic has its own fields, such as range, damage, duration and **Cooldown**.
+
+## Official items
+
+An item with the **Official item** badge is a locked copy of an item from the Theatron catalog. Its mechanics are the same on every server. Only the name, the name style and the recipe are yours.
+
+## Give an item to a player
+
+In the editor, select **Copy command** to copy this command:
+
+```text
+/theatron give <player> <item> 1
+```
+
+Run it in the game or in the console after you publish the item.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The custom item in a player's hand in the game, with its name and description visible."
+  file="src/assets/media/items-in-game.png"
+/>
+
+## Bedrock players
+
+Custom items show for [Bedrock players](/en/managing-servers/server-settings/#bedrock-players). New items appear after a server restart.
+
+## Related
+
+- [Drafts and publishing](/en/concepts/drafts-and-publishing/#resource-packs), how textures reach players
+- [Server settings](/en/managing-servers/server-settings/), where you upload a full resource pack

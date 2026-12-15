@@ -1,0 +1,103 @@
+---
+title: The map
+description: Place NPCs, points of interest, the spawn and regions on a live map of your world, and watch players move on it.
+sidebar:
+  order: 0
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+The **Map** is where you place things in your world. It shows the terrain of your server, the players who are online and everything you have placed. You need a [linked server](/en/getting-started/link-minecraft/).
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The map of a world with the toolbar, a few NPCs, a region and players online."
+  file="src/assets/media/map-overview.png"
+/>
+
+## The terrain
+
+Pick the world at the top: **Main world**, **Nether** or **End**. Studio draws the terrain that your server has rendered.
+
+- **Generate map** starts the first render. A full render can use a lot of server resources and keeps running in the background, so Studio asks you to confirm.
+- **Complete map** renders the parts that are still missing. If nothing happens, there is nothing left to render.
+- **Stop render** cancels a render in progress.
+
+Chunks of terrain appear as soon as they are ready. If the server is offline, Studio cannot show live terrain, but you can still place things on the grid. If Studio asks you to update the plugin, update the Theatron plugin on your server to see the live map.
+
+Zoom with the controls or the scroll wheel, drag to pan, and select **Show the whole world** to see everything. **Refresh map** reloads the view.
+
+## Tools
+
+Pick a tool from the toolbar, then click or draw on the map.
+
+| Tool       | What it places                                       |
+| ---------- | ---------------------------------------------------- |
+| **Move**   | Nothing. Drag the map and select an item to edit it. |
+| **NPC**    | A character that stands here, outside any region.    |
+| **Point**  | A place that announces itself when a player arrives. |
+| **Spawn**  | Where players appear.                                |
+| **Region** | A named area.                                        |
+
+### NPCs
+
+Click with the **NPC** tool to create a character. Save your map changes first. Then select the NPC to set its name and the direction it faces. Select **Open NPC sheet** to edit its profile, or **Open Flow** to give it behavior. See [NPCs and dialogue](/en/creating-worlds/npcs-and-dialogue/).
+
+To move an NPC to where a player stands, select **Move to a player…** and choose the player. Studio asks you to confirm, and the NPC keeps the direction it faces. You cannot pick a player who is offline, in another world, in spectator mode or off the ground.
+
+### Points of interest
+
+A point announces itself when a player arrives. You set:
+
+| Setting             | What it does                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| **Radius**          | How close a player has to get, in blocks. Height does not count.                                   |
+| **Message**         | The text players see. When empty, players see the name of the point.                               |
+| **Where it shows**  | **Above the hotbar**, **In chat** or **On screen**.                                                |
+| **Sound**           | **None**, **Chime**, **Bell**, **Level up**, **Portal** or **Pop**.                                |
+| **First time only** | Each player sees the point once, like a discovery. The server forgets who saw it when it restarts. |
+
+Select **Open Flow** to start rules from the point.
+
+<MediaPlaceholder
+  kind="gif"
+  title="A player walks into a point of interest and sees its message above the hotbar."
+  file="src/assets/media/map-point-in-game.gif"
+/>
+
+### Spawn
+
+The spawn is where players appear. A world has only one.
+
+### Regions
+
+Pick the **Region** tool and click to add points around the area. Click the first point to close the shape. A region needs at least 3 points and at most 64. The points must be different from each other, the area cannot be empty and the sides cannot cross.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Draw a region point by point and close it on the first point."
+  file="src/assets/media/map-draw-region.gif"
+/>
+
+Select a region to set:
+
+| Setting           | What it does                                                                        |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| **Name**          | What you see on the map and in Flow.                                                |
+| **Preset**        | **Standard**, **PvP**, **Safe**, **Protected** or **Custom**.                       |
+| **Color**         | The color of the area on the map.                                                   |
+| **Parent region** | A region can sit inside another one and must stay inside it.                        |
+| **Priority**      | Where regions overlap, the one with the higher priority decides the explicit rules. |
+| **Settings**      | The rules of the region. See [regions and behaviors](/en/creating-worlds/regions/). |
+
+Drag the points to resize a region. Use **Flow** to react to players who enter or leave, and **Behaviors** to give the region crowds, mobs and effects.
+
+## Save, undo and publish
+
+Changes on the map are drafts. Save the map before you open the Flow or the behaviors of an item, and before you create an NPC. Until you leave the editor, press Ctrl+Z or Cmd+Z to bring back something you deleted. Deleting a region removes its rules, Flow and behaviors with it. Deleting a parent region unlinks its children.
+
+If you switch to another world, Studio asks before it discards unsaved changes. Positions in a world that your server no longer has are kept but cannot be published. Choose **Reassign** to move them to an available world. Then [publish](/en/concepts/drafts-and-publishing/).
+
+## Players on the map
+
+Online players show on the map and in the **Map legend**, next to NPCs, the spawn, points of interest and regions. Select a player to see their details and moderate them. See [players and moderation](/en/managing-servers/players/).

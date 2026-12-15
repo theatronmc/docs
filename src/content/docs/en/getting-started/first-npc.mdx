@@ -1,0 +1,78 @@
+---
+title: Build your first NPC
+description: Place a character on the map, give it a name and a skin, make it talk when a player clicks it, and publish.
+sidebar:
+  order: 3
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+In this walkthrough you put one character in your world and make it say hello. You need a [linked server](/en/getting-started/link-minecraft/).
+
+## Place the character
+
+1. Open **Map** in Studio.
+2. Pick the **NPC** tool, then click the map where the character should stand. Choose a place where players pass, such as the spawn or the entrance of a village.
+3. Open the NPC to edit it.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Pick the NPC tool and click the map to place a character."
+  file="src/assets/media/first-npc-place.gif"
+/>
+
+## Set up the profile
+
+1. Enter a **Name** that players can repeat in chat, such as Aldo.
+2. Choose a skin. Enter the Minecraft username of a player whose skin you want, or select **Open skin catalog**.
+3. Under **Movement**, choose **Still** so players always find the character in the same place.
+4. Select **Save**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The NPC profile with a name, a skin and Movement set to Still."
+  file="src/assets/media/first-npc-profile.png"
+/>
+
+## Make it speak
+
+The profile has an **Interactions** section. Select **Open this NPC's Flow**. Flow is where you tell the character what to do.
+
+1. Add the trigger **Right click**. It starts when a player right-clicks this NPC.
+2. Add the action **Open dialogue** and connect the trigger to it. Drag from the dot on the right of the trigger to the dot on the left of the action.
+3. In **Open dialogue**, choose **New dialogue**, then select **Edit dialogue**.
+4. Add an **NPC message** with one short greeting. For example: "Welcome to the village. I'm Aldo. Come back when you have a few coins."
+5. Select **Save page**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The Flow page with the Right click trigger connected to the Open dialogue action."
+  file="src/assets/media/first-npc-flow.png"
+/>
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The dialogue editor with a single NPC message."
+  file="src/assets/media/first-npc-dialogue.png"
+/>
+
+To learn what triggers and actions are, read [Flow](/en/concepts/flow/).
+
+## Publish
+
+1. Open **Publish**. Studio lists what you added and changed, and shows whether it is **Ready**.
+2. Select **Publish**. You can add a message to name the version.
+3. Join the server and right-click the character.
+
+<MediaPlaceholder
+  kind="video"
+  title="In the game, a player right-clicks the NPC and reads the greeting in chat."
+  file="src/assets/media/first-npc-result.mp4"
+/>
+
+You do not restart the server for most changes, and players do not log out. If the server is off when you publish, the change arrives when it returns.
+
+## Next
+
+- Learn more about [NPCs and dialogue](/en/creating-worlds/npcs-and-dialogue/).
+- Add a rule with [Flow basics](/en/creating-worlds/flow-basics/).

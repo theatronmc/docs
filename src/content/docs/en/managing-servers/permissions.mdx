@@ -1,0 +1,57 @@
+---
+title: Permissions
+description: Manage server roles, tracks and presets in Studio and keep them in step with LuckPerms on your server.
+sidebar:
+  order: 3
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Open **Permissions** in Studio to decide who can do what on your server. You build roles in a draft, and Theatron applies them through [LuckPerms](https://luckperms.net/), a permissions plugin that your server needs. Without it, Studio says that permission management is not available.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The Permissions page with the list of server roles and the role editor."
+  file="src/assets/media/permissions-roles.png"
+/>
+
+## Server roles
+
+A server role is a named set of permissions. Select **New role** and set:
+
+- **Role name**
+- **Inherits from**, to take all the permissions of another role
+- **Default role**, which new players receive automatically
+
+The role editor has four sections: **General**, **Permissions**, **Appearance** and **Advanced**. The list shows the weight of each role and how many permissions it holds.
+
+In **Permissions**, each permission is **Allow** or **Deny**. You can limit a permission to a context or to a date. Studio marks critical permissions and the ones a role inherits, and it lists the wildcards that a role uses.
+
+## Tracks
+
+A track is an ordered list of roles that players move through. Select **New track**, name it and choose the roles in the order of promotion. Then you can promote or demote a player one step at a time.
+
+## Presets
+
+**Presets** add a ready set of roles and tracks to your draft. A preset that needs something your server does not have is marked as not available.
+
+## Keep in step with the server
+
+Studio compares your draft with what runs on the server and tells you what to do:
+
+| Message                             | What to do                                                                                                        |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| An existing configuration was found | Select **Import configuration**. Importing reads roles, tracks and assignments and changes nothing on the server. |
+| Sync never completed                | Select **Sync from server**. You cannot publish until Theatron has read the current setup.                        |
+| Repair required                     | Select **Inspect and repair**. Changes pause until everything is consistent again.                                |
+| Theatron and the server are in sync | Nothing. Select **Refresh from server** after you change permissions outside Theatron.                            |
+
+Imports, refreshes and repairs run in the background, so you can keep working.
+
+## Retire a role
+
+Select **Retire** on a role to remove it. Studio shows how many players, child roles and tracks it affects. Then you move those players to another role, or remove their access. **Delete role** removes the role from your draft together with its references in tracks and inheritance, and it does not relink other roles. You cannot retire the default role. Choose another default first.
+
+## Publish
+
+Publish permission changes like any other change. See [drafts and publishing](/en/concepts/drafts-and-publishing/).

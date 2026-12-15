@@ -1,0 +1,58 @@
+---
+title: Drafts and publishing
+description: What a draft is, what publishing does, how to read the delivery states and which features are not available yet.
+sidebar:
+  order: 1
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Studio keeps two versions of your content: a draft and a published version. Players see only what you published.
+
+## Draft
+
+When you save a page, a character or an item, you save a draft. The **Publish** item in the sidebar shows how many changes wait to be published. A draft does not affect the game, so you can leave it half done.
+
+## Publish
+
+Open **Publish** to review your changes and send them to the linked server.
+
+1. Studio lists what you **Added**, **Modified** and **Removed**, with a status of **Ready**, **No changes** or **Blocked**.
+2. If the status is **Blocked**, Studio lists **Problems to fix**, each with where to find it, such as a Flow page or a node.
+3. Select **Publish**. You can add a **Version message** to recognize the version later, or publish without one.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The Publish page with Added, Modified and Removed changes and a Ready status."
+  file="src/assets/media/publish-review.png"
+/>
+
+Only workspace admins can publish. Players stay online while it happens. If the server is offline, the change arrives when it returns.
+
+## Delivery states
+
+The sidebar and the history show where a publication is:
+
+| State                  | What to do                                                                               |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| Waiting for the server | Nothing. The change arrives when the server is back online.                              |
+| Restart needed         | Restart the Minecraft server. Delivery resumes on its own, and you do not publish again. |
+| Delivery failed        | Retry the delivery from the history, then read [troubleshooting](/en/troubleshooting/).  |
+| Live                   | This version is the one running on the server.                                           |
+
+A change that uses an extension can need a restart first. Until the server loads the extension, that publication fails.
+
+The history lists earlier publications with their messages. Open it to see which version is **Live**.
+
+## Resource packs
+
+Custom assets, such as item textures, need a resource pack. When a publication changes assets, Theatron builds a new pack. Players download it when they join and must accept it. Wait for the delivery to finish before you test a change that includes a pack.
+
+## Features not available yet
+
+Studio shows some features with a **Coming soon** badge: Economy (currencies and prices), Scenarios, Marketplace and Social. They are not ready to use, so these docs do not cover them.
+
+## Related
+
+- [How Theatron works](/en/how-it-works/)
+- [Troubleshooting](/en/troubleshooting/) when a published change does not appear

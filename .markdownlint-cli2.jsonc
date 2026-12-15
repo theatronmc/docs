@@ -1,0 +1,24 @@
+{
+  "globs": ["src/content/docs/**/*.{md,mdx}", "*.md"],
+  "ignores": ["node_modules/**", "CLAUDE.md"],
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD024": { "siblings_only": true },
+    "MD033": {
+      "allowed_elements": [
+        "Aside",
+        "Badge",
+        "Card",
+        "CardGrid",
+        "FileTree",
+        "LinkCard",
+        "MediaPlaceholder",
+        "Steps",
+        "TabItem",
+        "Tabs",
+      ],
+    },
+    "MD041": false,
+  },
+}

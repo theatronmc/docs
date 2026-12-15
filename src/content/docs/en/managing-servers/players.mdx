@@ -1,0 +1,46 @@
+---
+title: Players and moderation
+description: See who is online, look at a player's details, and kick, ban, mute, teleport or change the game mode of a player from Studio.
+sidebar:
+  order: 2
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Studio shows the players who are on your server right now. The server must be [linked](/en/getting-started/link-minecraft/) and online.
+
+## Players online
+
+Open **Players** to see the list. It updates every 2 seconds. Search by name, and read each card for health, armor, game mode and ping. If Studio says that presence is not available on this server, update the Theatron plugin.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The Players page with a few online players and their cards."
+  file="src/assets/media/players-online.png"
+/>
+
+## Player details
+
+On the [map](/en/creating-worlds/map/), select a player to open their details: world and position, game mode, ping, XP level, whether they are flying or sneaking, and their inventory with equipment and durability.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The player details panel on the map with the inventory and the moderation buttons."
+  file="src/assets/media/players-details.png"
+/>
+
+## Actions
+
+| Action                | What it does                                                                                                                                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Kick**              | Disconnects the player.                                                                                                                                                             |
+| **Ban**               | Disconnects the player and blocks them from joining again. You can add a reason that the player sees. A ban is permanent. To lift it, remove the player from the server's ban list. |
+| **Mute** / **Unmute** | Mutes the player, or lifts the mute.                                                                                                                                                |
+| **Game mode**         | Changes the game mode of the player.                                                                                                                                                |
+| **Teleport**          | Moves the player to a position on the map after you confirm. If there is no safe place there, the player does not move.                                                             |
+
+Studio records a ban in the audit log. When the player leaves the server, the actions are no longer available. If the server is offline, Studio tells you that the command was not delivered.
+
+## Server roles
+
+The details also list the player's server roles. You can add a role, or promote and demote the player along a track. This works after you have published a permissions setup. See [permissions](/en/managing-servers/permissions/).

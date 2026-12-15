@@ -1,0 +1,202 @@
+body {
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* Header */
+.page > .header {
+  border-block-end: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: var(--sl-text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+site-search > button {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+site-search dialog {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 2rem 7rem rgb(0 0 0 / 55%);
+}
+
+site-search dialog::backdrop {
+  backdrop-filter: blur(5px);
+}
+
+/* On this page */
+starlight-toc a[aria-current="true"] {
+  color: var(--accent);
+}
+
+mobile-starlight-toc nav {
+  border-radius: var(--radius-sm);
+}
+
+/* Home page */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: -4rem -50vw auto;
+  height: 32rem;
+  background: radial-gradient(
+    50% 60% at 50% 0%,
+    color-mix(in oklab, var(--violet) 32%, transparent),
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.hero .tagline {
+  color: color-mix(in oklab, var(--foreground) 76%, var(--muted-foreground));
+  line-height: 1.6;
+}
+
+.sl-link-button {
+  min-height: 3rem;
+  align-items: center;
+  border: 1px solid color-mix(in oklab, var(--foreground) 24%, transparent);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 6%);
+  color: var(--foreground);
+  font-weight: 750;
+}
+
+.sl-link-button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Cards */
+.card,
+.sl-link-card {
+  border-color: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pagination-links .link-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.sidebar-pane {
+  border-inline-end: 1px solid var(--border);
+}
+
+.sidebar-content .large {
+  color: var(--accent);
+  font-size: var(--sl-text-2xs);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Links, in two passes so that every resting state comes before the hover states */
+.social-icons a,
+.pagination-links a,
+.sidebar-content a {
+  border-color: var(--border);
+}
+
+.social-icons a {
+  border-radius: var(--radius-pill);
+}
+
+.pagination-links a {
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.sidebar-content a {
+  border-radius: var(--radius-pill);
+  padding-inline: 1rem;
+}
+
+.sl-link-button:hover {
+  border-color: color-mix(in oklab, var(--foreground) 44%, transparent);
+  background: rgb(255 255 255 / 10%);
+}
+
+.sl-link-button.primary:hover {
+  transform: translateY(-2px);
+  background: color-mix(in oklab, var(--accent) 88%, white);
+}
+
+site-search > button:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+  background: var(--surface-strong);
+}
+
+.sl-link-card:hover,
+.pagination-links a:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+  background: color-mix(in oklab, var(--surface) 92%, var(--surface-strong));
+}
+
+.social-icons a:hover {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.sidebar-content a:hover {
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover {
+  background: color-mix(in oklab, var(--accent) 14%, var(--background));
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  site-search > button,
+  .sidebar-content a,
+  .sl-link-button,
+  .card,
+  .sl-link-card,
+  .pagination-links a {
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+}

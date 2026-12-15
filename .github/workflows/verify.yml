@@ -1,0 +1,38 @@
+name: Verify docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VALE_VERSION: 3.31.0
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install Vale
+        run: |
+          archive="vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
+          base="https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}"
+          curl --fail --silent --show-error --location --remote-name "${base}/${archive}"
+          curl --fail --silent --show-error --location --remote-name "${base}/vale_${VALE_VERSION}_checksums.txt"
+          grep " ${archive}\$" "vale_${VALE_VERSION}_checksums.txt" | sha256sum --check -
+          mkdir -p "${RUNNER_TEMP}/vale"
+          tar -xzf "${archive}" -C "${RUNNER_TEMP}/vale" vale
+          echo "${RUNNER_TEMP}/vale" >> "${GITHUB_PATH}"
+      - run: npm ci
+      - run: npm run gate

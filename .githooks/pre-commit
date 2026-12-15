@@ -1,0 +1,75 @@
+#!/bin/sh
+# Pre-commit guardrails. Skip with `git commit --no-verify` when you must.
+# Installed by `npm install` (the "prepare" script sets core.hooksPath).
+set -u
+
+fail() {
+  echo "" >&2
+  echo "pre-commit: $1 (bypass with: git commit --no-verify)" >&2
+  exit 1
+}
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+pick() {
+  printf '%s\n' "$staged" | grep -E "$1" | grep -v -e '^package-lock\.json$' -e '^CLAUDE\.md$' || true
+}
+
+run_on() {
+  # run_on <files> <command...>: pass the files NUL-separated to the command.
+  files=$1
+  shift
+  printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 "$@"
+}
+
+formattable=$(pick '\.(ts|mjs|astro|css|md|mdx|json|jsonc|yml|yaml)$')
+if [ -n "$formattable" ]; then
+  echo "pre-commit: prettier"
+  run_on "$formattable" npx prettier --check || fail "files are not formatted (run: npm run format)"
+fi
+
+scripts=$(pick '\.(ts|mjs|astro)$')
+if [ -n "$scripts" ]; then
+  echo "pre-commit: eslint (zero warnings)"
+  npx astro sync >/dev/null 2>&1
+  run_on "$scripts" npx eslint --max-warnings 0 || fail "eslint errors or warnings in staged files"
+fi
+
+styles=$(pick '\.(css|astro)$')
+if [ -n "$styles" ]; then
+  echo "pre-commit: stylelint"
+  run_on "$styles" npx stylelint --max-warnings 0 || fail "stylelint errors in staged files"
+fi
+
+markdown=$(pick '\.(md|mdx)$')
+if [ -n "$markdown" ]; then
+  echo "pre-commit: markdownlint"
+  run_on "$markdown" npx markdownlint-cli2 || fail "markdownlint errors in staged files"
+fi
+
+if [ -n "$formattable" ]; then
+  echo "pre-commit: spelling"
+  run_on "$formattable" npx cspell --no-progress --no-summary --no-must-find-files || fail "unknown words (add real ones to .cspell/project-words.txt)"
+fi
+
+if printf '%s\n' "$staged" | grep -q '^src/content/docs/'; then
+  echo "pre-commit: content, translations, prose"
+  npm run --silent check:content || fail "content checks failed"
+  npm run --silent check:translations || fail "translations are missing a sourceHash or are stale"
+  npm run --silent lint:prose || fail "prose style errors"
+fi
+
+if printf '%s\n' "$staged" | grep -qE '\.(ts|astro)$|(^|/)tsconfig[^/]*\.json$|^astro\.config\.mjs$|^src/content/'; then
+  echo "pre-commit: typecheck"
+  npm run --silent typecheck || fail "typecheck failed"
+fi
+
+if printf '%s\n' "$staged" | grep -qE '\.(ts|mjs|astro|json|jsonc)$'; then
+  echo "pre-commit: dead code (knip)"
+  npm run --silent check:dead-code || fail "knip found unused files, exports or dependencies"
+fi
+
+exit 0

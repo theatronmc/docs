@@ -1,6 +1,9 @@
 ---
 title: Restart and recover
 description: Reopen the preview, reset the local owner password and check Paper dependencies.
+verifiedAgainst: 99b5ae6
+sidebar:
+  order: 5
 ---
 
 ## Stop and restart

@@ -1,0 +1,73 @@
+---
+title: NPCs and dialogue
+description: Set up a character's look, movement and combat, and write a dialogue with replies and conditions.
+sidebar:
+  order: 1
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+A character turns a place to build into a place where someone lives. For a first walkthrough, see [build your first NPC](/en/getting-started/first-npc/).
+
+## Create characters
+
+On the [map](/en/creating-worlds/map/), the **NPC** tool places one character where you click. To fill a whole area with inhabitants instead, add a **Population** to a [region](/en/creating-worlds/regions/). Open a character from the **NPC** section to edit it.
+
+## The profile
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="A full NPC profile: type, name, skin, movement, interactions and inventory."
+  file="src/assets/media/npc-profile.png"
+/>
+
+| Setting      | What it does                                                                                                                              |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| NPC type     | The species of the character. Search the list.                                                                                            |
+| Name         | A name players can repeat, such as Greta or old Bruno. Avoid placeholders like `NPC_01`.                                                  |
+| Skin         | The skin of a Minecraft player, by username, or one from the catalog. Search the catalog by name or category.                             |
+| Movement     | **Still**, **Roams** or **Patrol**. Roaming has a radius in blocks. A patrol follows a route that you draw. Both set a speed and a pause. |
+| Interactions | What happens when a player talks to the character. You build it in the character's Flow: select **Open this NPC's Flow**.                 |
+| Inventory    | What the character holds and wears.                                                                                                       |
+
+Under **Properties** you can add a glowing outline, visual effects, sounds and a different size. You can also decide whether the character blocks the way, how much health it has, and whether it can be targeted or ridden. The options depend on the NPC type.
+
+## Combat
+
+A character has one combat stance: **Peaceful**, **Defends itself** or **Hunts**. A hunting character notices targets within a range that you set. You can also decide whether the character can be hurt, whether it comes back after it dies, and how long that takes.
+
+A character that belongs to a Population follows the orders of its region unless you give it its own.
+
+## Write a dialogue
+
+A dialogue belongs to a character. A Flow action called **Open dialogue** starts it. [Build your first NPC](/en/getting-started/first-npc/) shows how to connect the two.
+
+The dialogue editor builds a tree:
+
+- **NPC message** is what the character says.
+- **Player reply** is a choice the player can click.
+- **Action** does something when the conversation reaches it.
+- **Condition** splits the conversation into **True** and **False**. It compares a [story state](/en/concepts/flow/#story-states) with a value, so a character can answer differently when a player already helped.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="A dialogue tree with an NPC message, two player replies and a condition."
+  file="src/assets/media/npc-dialogue-editor.png"
+/>
+
+Move between nodes with the arrow keys. You can export a dialogue and import one. An import replaces the whole dialogue you are editing. You can save a dialogue that still has problems, but you must fix them before you publish.
+
+Three tips for the text:
+
+- **Use short sentences.** Players read in chat while they do something else.
+- **Name one detail from your world.** A place or another character makes the server feel lived in.
+- **Give a reason to return.** "Come back when you have coins" is the smallest quest there is.
+
+## Publish your changes
+
+A saved character is a draft. [Publish](/en/concepts/drafts-and-publishing/) to show it in the game.
+
+## Related
+
+- [Flow basics](/en/creating-worlds/flow-basics/)
+- [Quests](/en/creating-worlds/quests/)

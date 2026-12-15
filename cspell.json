@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en",
+  "import": [
+    "@cspell/dict-it-it/cspell-ext.json",
+    "@cspell/dict-de-de/cspell-ext.json",
+    "@cspell/dict-fr-fr/cspell-ext.json",
+    "@cspell/dict-es-es/cspell-ext.json"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": ".cspell/project-words.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": ["project-words"],
+  "files": [
+    "*.{md,json,jsonc,mjs,ini}",
+    "src/**/*.{md,mdx,astro,ts,css}",
+    "scripts/**/*.ts",
+    ".github/**/*.{yml,md}",
+    ".githooks/*",
+    ".vale/styles/**/*.yml"
+  ],
+  "ignorePaths": ["node_modules", "dist", ".astro", "package-lock.json", "CLAUDE.md", "public"],
+  "ignoreRegExpList": ["/(sourceHash|verifiedAgainst):\\s*\\w+/"],
+  "overrides": [
+    {
+      "filename": "**/astro.config.mjs",
+      "language": "en,it,de,fr,es",
+      "dictionaries": ["it-it", "de-de", "fr-fr", "es-es"]
+    },
+    {
+      "filename": "**/src/content/docs/it/**",
+      "language": "it,en",
+      "dictionaries": ["it-it"]
+    },
+    {
+      "filename": "**/src/content/docs/de/**",
+      "language": "de,en",
+      "dictionaries": ["de-de"]
+    },
+    {
+      "filename": "**/src/content/docs/fr/**",
+      "language": "fr,en",
+      "dictionaries": ["fr-fr"]
+    },
+    {
+      "filename": "**/src/content/docs/es/**",
+      "language": "es,en",
+      "dictionaries": ["es-es"]
+    }
+  ]
+}

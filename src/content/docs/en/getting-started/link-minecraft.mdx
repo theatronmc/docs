@@ -1,0 +1,53 @@
+---
+title: Link Minecraft
+description: Install the Theatron plugin on your Paper server and connect it to Studio with one command.
+sidebar:
+  order: 2
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Linking installs the plugin and tells Studio which server to send your content to. You need a [server in Studio](/en/getting-started/create-a-server/) first.
+
+## Steps
+
+1. In Studio, download the plugin for your Minecraft version. It is the only file you install.
+2. Copy the plugin into the `plugins` folder of your server and restart the server.
+3. Run the command that Studio shows. Run it in the server console, or in the game as an operator:
+
+   ```text
+   /theatron link <token>
+   ```
+
+4. Wait a moment. Theatron downloads the rest on its own. Administrators who are online can follow the progress in a bar at the top of the screen.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The Studio page that shows the plugin download and the link command with its copy button."
+  file="src/assets/media/link-minecraft-command.png"
+/>
+
+Studio watches for your server. It moves from **Listening** to **connected**, and then shows the Minecraft version, the plugin version and the players online. The server now appears as **Online** in your server list.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Studio changes from Listening to connected while the command runs in the server console."
+  file="src/assets/media/link-minecraft-connected.gif"
+/>
+
+## The command expires
+
+A command works for 15 minutes. Select **New command** to get a fresh one. Keep the command private until you use it.
+
+## If the server does not connect
+
+Check these causes:
+
+- The server runs Paper. Spigot and vanilla servers cannot load the plugin.
+- The plugin is in the `plugins` folder, and you restarted the server after adding it.
+- You ran the command in the console, or in the game as an operator.
+- The server can reach the internet. [Troubleshooting](/en/troubleshooting/) covers firewalls.
+
+## Next
+
+When the server is connected, Studio suggests your next steps. Continue with [your first NPC](/en/getting-started/first-npc/).

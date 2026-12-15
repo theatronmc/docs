@@ -1,9 +1,12 @@
 ---
 title: Connect Paper
 description: Link a local Paper 1.21.4 server and publish a welcome message.
+verifiedAgainst: 99b5ae6
+sidebar:
+  order: 4
 ---
 
-First [create a workspace](/self-hosting/install/). Install JDK 21 and set `JAVA_HOME` and your path in both terminals. Stop the editor with Ctrl+C. From the repository root run
+First [create a workspace](/en/self-hosting/install/). Install JDK 21 and set `JAVA_HOME` and your path in both terminals. Stop the editor with Ctrl+C. From the repository root run
 
 ```sh
 bun run dev:packs
@@ -26,4 +29,4 @@ Read the [Minecraft EULA](https://www.minecraft.net/eula). If you agree, create 
 4. Open **Publish**, review the changes and select **Publish without a message**. Wait for the update to apply.
 5. Join `127.0.0.1:25579` with Minecraft Java 1.21.4 and accept the resource pack. Look for your greeting in chat.
 
-See [operations](/self-hosting/operations/) to stop and restart this setup.
+See [operations](/en/self-hosting/operations/) to stop and restart this setup.

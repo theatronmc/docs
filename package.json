@@ -3,14 +3,58 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "sync": "astro sync",
+    "lint": "astro sync && eslint --max-warnings 0 .",
+    "lint:css": "stylelint --max-warnings 0 --allow-empty-input \"src/**/*.{css,astro}\"",
+    "lint:content": "markdownlint-cli2",
+    "lint:prose": "node scripts/run-vale.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "spell": "cspell --no-progress --no-summary",
+    "check:content": "node scripts/check-content.ts",
+    "check:translations": "node scripts/check-translations.ts",
+    "check:dead-code": "knip",
+    "gate": "npm run format:check && npm run lint && npm run lint:css && npm run typecheck && npm run lint:content && npm run check:content && npm run check:translations && npm run spell && npm run check:dead-code && npm run lint:prose && npm run build"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.42.11",
-    "astro": "^7.3.6",
-    "sharp": "^0.35.3"
+    "@astrojs/starlight": "0.43.3",
+    "astro": "7.5.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@cspell/dict-de-de": "4.1.5",
+    "@cspell/dict-es-es": "3.0.10",
+    "@cspell/dict-fr-fr": "2.3.3",
+    "@cspell/dict-it-it": "3.1.8",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "cspell": "10.7.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "eslint-plugin-check-file": "3.3.2",
+    "eslint-plugin-jsx-a11y-x": "0.2.1",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "globals": "17.15.0",
+    "knip": "6.56.0",
+    "markdownlint-cli2": "0.24.2",
+    "postcss-html": "2.0.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "starlight-links-validator": "0.27.2",
+    "stylelint": "18.2.0",
+    "stylelint-config-html": "2.0.0",
+    "stylelint-config-standard": "41.1.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
   }
 }

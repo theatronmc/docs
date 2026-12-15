@@ -1,0 +1,65 @@
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.sl-markdown-content p {
+  text-wrap: pretty;
+}
+
+.sl-markdown-content strong {
+  color: var(--foreground);
+}
+
+.sl-markdown-content a:not(.sl-link-button, .sl-link-card) {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.sl-markdown-content :is(ul, ol) > li + li {
+  margin-block-start: 0.65em;
+}
+
+.sl-markdown-content :not(pre) > code {
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  padding: 0.1em 0.4em;
+  font-size: 0.88em;
+}
+
+.sl-markdown-content :is(img, video) {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sl-markdown-content blockquote {
+  border-inline-start: 3px solid var(--accent);
+  color: var(--muted-foreground);
+}
+
+.sl-markdown-content :is(th, td) {
+  border-color: var(--border);
+}
+
+.sl-markdown-content th {
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.sl-markdown-content hr {
+  border-color: var(--border);
+}
+
+.starlight-aside {
+  border-radius: var(--radius-sm);
+}
+
+.sl-markdown-content kbd {
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  padding: 0.1em 0.45em;
+  font-size: 0.85em;
+}

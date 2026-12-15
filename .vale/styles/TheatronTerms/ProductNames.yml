@@ -1,0 +1,14 @@
+extends: substitution
+message: "Write the product name as '%s', not '%s'."
+level: error
+ignorecase: true
+swap:
+  theatron: Theatron
+  minecraft: Minecraft
+  luckperms: LuckPerms
+  kotlin: Kotlin
+  gradle: Gradle
+  github: GitHub
+  docker: Docker
+  postgresql: PostgreSQL
+  apeyron cloud: Theatron Cloud

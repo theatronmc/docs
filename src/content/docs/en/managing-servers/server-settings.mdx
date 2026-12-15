@@ -1,0 +1,64 @@
+---
+title: Server settings
+description: Set who can join, the game rules, Bedrock support and a full resource pack for your server from Studio.
+sidebar:
+  order: 1
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Open **Settings** in Studio to change how your Minecraft server behaves. You need a [linked server](/en/getting-started/link-minecraft/). Changes are drafts until you [publish](/en/concepts/drafts-and-publishing/).
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The Settings page with the Access and Game rules sections."
+  file="src/assets/media/settings-overview.png"
+/>
+
+## Access
+
+| Setting                              | What it does                       |
+| ------------------------------------ | ---------------------------------- |
+| **Whitelist enabled**                | Only listed players can join.      |
+| **Enforce the whitelist right away** | Applies the whitelist immediately. |
+| **Max players**                      | How many players the server holds. |
+
+## Game rules
+
+Choose the **Difficulty**, from **Peaceful** to **Hard**, and the **Server game mode**: **Survival**, **Creative**, **Adventure** or **Spectator**. Then adjust the rules that change the pace of your server, such as:
+
+- **Global PvP** and **Keep inventory on death**
+- **Day/night cycle** and **Weather cycle**
+- **Mob spawning** and **Mobs can change the world**
+- **Natural regeneration**, **Immediate respawn** and **Show death messages**
+- **Fall damage**, **Fire damage** and **Drowning damage**
+- **Players needed to skip the night (%)**
+
+**Advanced gameplay** holds powerful rules for specific game modes. **Performance** sets **View distance** and **Simulation distance**. Higher values put more load on the server.
+
+A [region](/en/creating-worlds/regions/) can override some of these rules inside its area.
+
+## Bedrock players
+
+Turn on **Bedrock Support** to let players on phones, consoles and Windows join. Save the change and restart the Minecraft server.
+
+Studio shows the state of the support:
+
+| State                             | What it means                                                                           |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| Not available on this version yet | No compatible release exists for your version. It turns on by itself once one is ready. |
+| Restart the server to turn it on  | The Bedrock parts install on the next start.                                            |
+| Update ready: restart the server  | Up-to-date Bedrock players can join after the next start.                               |
+| Bedrock is not working            | A Bedrock part did not start. Read the server console.                                  |
+| Active                            | Bedrock players can join. Studio shows the port and the versions it accepts.            |
+
+Custom items show for Bedrock players, and new ones appear after a restart. Furniture placed in the world, gestures and the HUD only work for Java players. When Theatron prepares a resource pack for Bedrock, Studio reports what it converted and what it skipped, such as shaders, custom menus, fonts and animated item textures.
+
+## Full resource pack
+
+Upload a Java Edition ZIP of up to 32 MB. Your plan can set a lower limit, and Studio shows it. Uploading starts a publication by itself. Studio shows the state of the pack: **Pending**, **Building**, **Verified**, **Failed** or **Superseded**. Select **Retry pack** after a failure.
+
+## Related
+
+- [Custom items](/en/creating-worlds/items/), textures for a single item
+- [Drafts and publishing](/en/concepts/drafts-and-publishing/#resource-packs)

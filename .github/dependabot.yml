@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*", "starlight-*", "sharp"]
+      lint:
+        patterns:
+          [
+            "eslint*",
+            "@eslint/*",
+            "typescript*",
+            "stylelint*",
+            "postcss-html",
+            "prettier*",
+            "markdownlint*",
+            "cspell",
+            "@cspell/*",
+            "knip",
+            "globals",
+          ]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

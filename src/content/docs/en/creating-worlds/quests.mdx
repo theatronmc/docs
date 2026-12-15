@@ -1,0 +1,71 @@
+---
+title: Quests
+description: Build a quest in the guided editor with a start, objectives and rewards, and refine it in Flow.
+sidebar:
+  order: 3
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+A quest gives players something to do and something to win. You build it in a guided editor, and you can open it in [Flow](/en/concepts/flow/) when you need more control.
+
+## How a quest works
+
+A quest is a set of rules that the server keeps checking. It is not a card that says "mission accepted".
+
+- It starts when its **start conditions** are true.
+- It ends when its **end conditions** are true. When the quest has objectives, it ends when the player completes all of them.
+- Conditions read [story states](/en/concepts/flow/#story-states), which change when a player does something. For example, a dialogue changes a story state when the player accepts the quest.
+
+## Create a quest
+
+Open **Quests** in Studio and select **Create Quest**. Enter a title. Players read it, so it cannot be empty.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The quest editor with a title, start conditions, two objectives and a reward."
+  file="src/assets/media/quests-editor.png"
+/>
+
+### When it starts
+
+**When it starts** lists the story states that make the quest active. For example, add a **Yes / No** state called "accepted the quest" that is off at the start. Then turn it on from a dialogue or a rule when the player accepts.
+
+### Objectives
+
+**Objectives** are what the player sees and does. Add only the progress that the player needs to see. Choose a type:
+
+| Type                    | Completes when                                    |
+| ----------------------- | ------------------------------------------------- |
+| **Talk to an NPC**      | The player interacts with the chosen NPC.         |
+| **Reach a location**    | The player reaches a region or point of interest. |
+| **Defeat enemies**      | The player defeats the set number of a creature.  |
+| **Check a story state** | The chosen story state becomes true.              |
+
+Each objective has a name and a text for the player. Use the move buttons to order them.
+
+If a quest has no objectives, it stays visible on screen until it is completed. In that case, **Text shown in the HUD** sets the line players see. When you leave it empty, players see the quest title.
+
+### When it ends
+
+**When it ends** lists the story states that finish the quest. When objectives exist, the quest ends when all of them are complete.
+
+### Rewards
+
+**Rewards** are what the player receives. Choose **Minecraft item** with an amount, or **Experience** in points or levels. A quest can have one experience reward and no rewards at all. Players receive rewards in the order shown when the quest ends.
+
+Studio tells you what is missing before you publish, for example the name of an objective or the item of a reward.
+
+## Refine it in Flow
+
+Select **Open in Flow** to see the quest as nodes. A quest that uses advanced shapes is edited in Flow only, and the guided editor shows it read-only. In Flow, the **Quest completed** trigger starts consequences when a quest ends, even from another page.
+
+<MediaPlaceholder
+  kind="video"
+  title="In the game, a player accepts a quest, completes an objective and receives the reward."
+  file="src/assets/media/quests-in-game.mp4"
+/>
+
+## Limits
+
+Quests belong to the whole Flow. A quest that uses nodes from several pages can only be removed from Flow.

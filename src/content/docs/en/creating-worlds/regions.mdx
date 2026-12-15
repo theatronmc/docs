@@ -1,0 +1,94 @@
+---
+title: Regions and behaviors
+description: Give an area of your map its own rules and life with region settings and behaviors such as crowds, mobs, effects and entry rules.
+sidebar:
+  order: 5
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+A region is a named area on the [map](/en/creating-worlds/map/). It does two jobs. It holds rules for the space, and it starts [Flow](/en/concepts/flow/) rules when a player enters or leaves.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="A region drawn on the map with its name and color."
+  file="src/assets/media/regions-on-map.png"
+/>
+
+## Region settings
+
+Open a region to edit its settings. They are grouped in sections:
+
+| Section                      | What it controls                                                 |
+| ---------------------------- | ---------------------------------------------------------------- |
+| **Permissions**              | Who can perform actions in the region.                           |
+| **Actions and items**        | Which actions are allowed for players and items.                 |
+| **Combat and damage**        | Combat, invulnerability and damage sources.                      |
+| **Creatures and explosions** | Creatures, spawning, explosions and griefing.                    |
+| **Environment**              | Natural phenomena, fluids and environmental changes.             |
+| **Player status**            | Regeneration, hunger and periodic effects.                       |
+| **Messages**                 | Chat, notices and the text players see when they enter or leave. |
+
+A setting can be set to **Inherit**. It then takes its value from the parent region, or from the server when there is none.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The region settings with the Combat and damage section open."
+  file="src/assets/media/regions-settings.png"
+/>
+
+## Behaviors
+
+A behavior gives a region something that stays active. Open the behaviors of a region and select **Add behavior**. You can remove a behavior at any time. The change applies when you publish.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The behaviors panel of a region with the Add behavior list open."
+  file="src/assets/media/regions-behaviors.png"
+/>
+
+### Bring the space to life
+
+| Behavior        | Settings                                                                                                                               |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Population**  | How many NPCs are out at once, and when: always, by day, by night, at dawn and dusk, or at custom hours. Large crowds slow the server. |
+| **Animals**     | The animal, how many at once, whether they can breed and whether they roam. An animal that does not roam stands still.                 |
+| **Mob spawner** | The mob, the most that can be alive, how often the spawner checks, and whether it runs only at night.                                  |
+| **Mob waves**   | Successive waves of monsters, like a wave arena.                                                                                       |
+
+### Change the rules
+
+| Behavior              | What it does                                                                                                                                         |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Entry requirement** | Anyone entering must have one of the chosen roles or an item, or they are pushed back. With both set, the player needs both.                         |
+| **Allowed items**     | Decides which items can be used or placed: everything, nothing, only a list, or everything except a list. Overlapping regions combine restrictively. |
+| **Keep inventory**    | Players keep their inventory, levels and experience when they die in the region.                                                                     |
+
+### Change the player
+
+| Behavior            | What it does                                                                                        |
+| ------------------- | --------------------------------------------------------------------------------------------------- |
+| **Potion effect**   | An effect and a level that stay while the player is in the region and end shortly after they leave. |
+| **Flight**          | Players can fly inside the region. They lose it when they leave, except in Creative or Spectator.   |
+| **Checkpoint**      | Sets the respawn point for anyone who enters.                                                       |
+| **Launch on entry** | Launches the player when they enter, with a strength and a direction: up, forward or backward.      |
+
+### Set the mood
+
+| Behavior          | What it does                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| **Particles**     | Effects such as flames, smoke, hearts or notes around players in the region, at an intensity you pick. |
+| **Ambient sound** | A repeating sound: cave, water, fire, birds, wind or a music box.                                      |
+
+### Keep it running
+
+Minecraft only runs the parts of the world near a player. When nobody is around, inhabitants stop walking and spawners stop. **Keep chunks loaded** keeps the region running all the time. This costs server performance for as long as it is on, so use it for the main village and not for every hut. Very large regions are refused.
+
+## Not active yet
+
+The list also shows **Boss** and **Capture point**. The server does not run them yet, so do not rely on them.
+
+## Related
+
+- [NPCs and dialogue](/en/creating-worlds/npcs-and-dialogue/), characters you place one at a time
+- [Flow basics](/en/creating-worlds/flow-basics/), rules that start when a player enters a region

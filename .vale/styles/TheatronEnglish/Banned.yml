@@ -1,0 +1,14 @@
+extends: existence
+message: "Avoid '%s'. It tells readers a step is easy when it may not be."
+level: error
+ignorecase: true
+tokens:
+  - just
+  - simply
+  - easy
+  - easily
+  - obviously
+  - trivial
+  - trivially
+  - of course
+  - please note

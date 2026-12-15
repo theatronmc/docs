@@ -1,0 +1,59 @@
+---
+title: Flow basics
+description: Build your first world rule in Flow, a message that a player receives on joining, and learn what to add next.
+sidebar:
+  order: 2
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Flow is where you write the rules of your world. In this walkthrough you build one rule: when a player joins, they receive a message. To understand the idea behind it, read [Flow](/en/concepts/flow/).
+
+## Before you start
+
+You need a [linked server](/en/getting-started/link-minecraft/). The first time you open Flow, it offers a short tour.
+
+## Build the rule
+
+1. In Studio, open **Flow**. If it is empty, select **Create the first page**. Otherwise select **Add page**.
+2. Select **Add node**.
+3. Add the trigger **Player join**. It starts the rule when a player joins the server.
+4. Add the action **Send message**. It sends a message to that player.
+5. Enter the text of the message, for example `Welcome to the village`.
+6. Drag from the dot on the right of **Player join** to the dot on the left of **Send message**.
+7. Select **Save page**.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Add the Player join trigger and the Send message action, connect them and save the page."
+  file="src/assets/media/flow-basics-build.gif"
+/>
+
+A page with unsaved changes says so. A saved page is not on the server yet.
+
+## Publish and test
+
+1. Open **Publish** and review the changes.
+2. Select **Publish**. You can add a message to name the version.
+3. Wait for the server to apply the update.
+4. Leave the server and join again. The message appears in chat.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="The welcome message in the game chat after joining."
+  file="src/assets/media/flow-basics-result.png"
+/>
+
+## Add more
+
+Nodes are grouped as **Trigger**, **NPC**, **Conditions**, **Actions** and **Data**. Try these next:
+
+- **Give item** or **Give experience** to reward the player.
+- **Show title** or **Show action bar** for a message on the screen.
+- **Teleport player**, **Apply effect** or **Play sound**.
+- **If / Else** with a **Condition** to react differently depending on a [story state](/en/concepts/flow/#story-states).
+- Other triggers, such as **Block break**, **Item pickup**, **Region enter** or **Player dies**.
+
+To make a rule remember what a player did, use a story state and the **Change story state** action. For something that spans several steps, see [quests](/en/creating-worlds/quests/).
+
+A node you expect may be missing. Some nodes appear only when your server has the feature they need. See [where nodes come from](/en/concepts/flow/#where-nodes-come-from).

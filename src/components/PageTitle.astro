@@ -1,0 +1,70 @@
+---
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const { t } = Astro.locals;
+
+const WORDS_PER_MINUTE = 210;
+
+type SidebarEntry = (typeof sidebar)[number];
+const containsCurrentPage = (item: SidebarEntry): boolean =>
+  item.type === "link" ? item.isCurrent : item.entries.some(containsCurrentPage);
+
+const section = sidebar.find((item) => item.type === "group" && containsCurrentPage(item))?.label;
+const words = entry.body?.split(/\s+/).filter(Boolean).length ?? 0;
+const minutes = Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+const { title, description } = entry.data;
+---
+
+<div class="page-title">
+  <p class="meta">
+    {section !== undefined && <span class="eyebrow">{section}</span>}
+    <span>{t("theatron.readingMinutes", { count: minutes })}</span>
+  </p>
+  <h1 id="_top">{title}</h1>
+  {description !== undefined && <p class="lead">{description}</p>}
+</div>
+
+<style>
+  .page-title {
+    display: grid;
+    gap: 1rem;
+    margin-block-end: 1rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: var(--sl-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: 0.15em;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: var(--sl-text-h1);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 40rem;
+    margin: 0;
+    color: color-mix(in oklab, var(--foreground) 76%, var(--muted-foreground));
+    font-size: var(--sl-text-lg);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+</style>
