@@ -17,6 +17,10 @@
   --accent-tint: color-mix(in oklab, var(--accent) 16%, var(--bg));
   --accent-soft: color-mix(in oklab, var(--accent) 12%, var(--surface));
   --focus: #c7ff9e;
+  --footer-bg: #0b0c10;
+  --footer-fg: #f8f7f4;
+  --footer-muted: #aeb4c2;
+  --footer-accent: #a7f06f;
   --sl-font: var(--font-sans);
   --sl-text-body: 1rem;
   --sl-text-h1: clamp(2rem, 3.4vw, 2.5rem);
@@ -67,6 +71,10 @@
   --accent: #237a0e;
   --accent-fg: #fff;
   --focus: #237a0e;
+  --footer-bg: var(--surface);
+  --footer-fg: var(--fg);
+  --footer-muted: var(--muted);
+  --footer-accent: var(--accent);
   --accent-soft: color-mix(in oklab, var(--accent) 14%, var(--bg));
   --sl-color-gray-4: #6b7384;
   --sl-color-backdrop-overlay: rgb(20 24 32 / 40%);

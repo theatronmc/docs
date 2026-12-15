@@ -44,15 +44,9 @@ const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
 
 <style>
   .site-footer {
-    --footer-fg: #f8f7f4;
-    --footer-muted: #aeb4c2;
-    --footer-accent: #a7f06f;
-
     position: relative;
-    z-index: 8;
     overflow: hidden;
-    margin-block-start: 4rem;
-    background: #0b0c10;
+    background: var(--footer-bg);
     color: var(--footer-fg);
   }
 

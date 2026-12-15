@@ -27,6 +27,45 @@ body {
   display: none;
 }
 
+:root[data-theme="light"] .site-footer .wordmark {
+  filter: invert(1);
+}
+
+:root[data-theme="light"] .site-footer .skyline {
+  display: none;
+}
+
+/* Footer after the page: the sidebars end with the content and scroll away with it */
+.page {
+  position: relative;
+}
+
+.main-frame {
+  padding-block-end: 3rem;
+}
+
+@media (width >= 50rem) {
+  .sidebar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--sl-sidebar-width);
+  }
+
+  .sidebar-pane {
+    position: sticky;
+    inset-block: var(--sl-nav-height) auto;
+    height: calc(100vh - var(--sl-nav-height));
+  }
+}
+
+@media (width >= 72rem) {
+  .right-sidebar {
+    position: sticky;
+    inset-block-start: 0;
+  }
+}
+
 :root[data-theme="light"] .theme-toggle .moon,
 :root:not([data-theme="light"]) .theme-toggle .sun {
   display: none;
