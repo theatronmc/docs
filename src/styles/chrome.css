@@ -104,20 +104,14 @@ site-search dialog {
   --sl-content-width: 68rem;
 }
 
+html[data-has-hero] body {
+  overflow-x: clip;
+}
+
 .hero {
   position: relative;
   isolation: isolate;
   padding-block: 2.5rem 0;
-}
-
-.hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: -4rem -50vw auto;
-  height: 28rem;
-  background: radial-gradient(50% 60% at 50% 0%, var(--accent-tint), transparent);
-  content: "";
-  pointer-events: none;
 }
 
 .home-hero .stack {
