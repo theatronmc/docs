@@ -11,6 +11,7 @@
         "Badge",
         "Card",
         "CardGrid",
+        "FaqJsonLd",
         "FileTree",
         "LinkCard",
         "MediaPlaceholder",

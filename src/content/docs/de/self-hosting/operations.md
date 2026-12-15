@@ -4,7 +4,7 @@ description: Öffne die Vorschau wieder, setze das lokale Owner-Passwort zurück
 verifiedAgainst: 99b5ae6
 sidebar:
   order: 5
-sourceHash: 7de9549de64e
+sourceHash: 3f7b9bbd6efb
 ---
 
 ## Stoppen und neu starten
@@ -22,3 +22,9 @@ Wird der Vorgang unterbrochen, bewahre `.local/owner.next` privat auf, bevor du 
 ## Einen fehlgeschlagenen Download prüfen
 
 Wiederhole `bun run paper:fetch` nach einer Netzwerkunterbrechung. Besteht eine lokale Datei die Verifizierung nicht, verschiebe die abweichende Datei, bevor du es erneut versuchst. Lass die Prüfsummen an ihrem Platz.
+
+## Weiter
+
+- [Lokale Dienste](/de/self-hosting/configuration/) listet die Ports und den Befehl auf, der jeden Dienst startet.
+- [Paper verbinden](/de/self-hosting/linking-servers/) führt durch das Setup eines verbundenen lokalen Servers.
+- [Fehlerbehebung](/de/troubleshooting/) behandelt eine veröffentlichte Änderung, die nicht erscheint.

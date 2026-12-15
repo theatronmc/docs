@@ -3,12 +3,12 @@ title: Resumen de las extensiones
 description: Qué es una extensión de Theatron, qué puede añadir a Flow y cómo se compilan, instalan y se confía en las extensiones.
 sidebar:
   order: 1
-sourceHash: 772d4ef3c7e9
+sourceHash: 150d686b8820
 ---
 
 Una extensión es una biblioteca de Kotlin que añade entradas a Flow: eventos, condiciones, valores, acciones y comportamientos. Luego los creadores conectan esas entradas en Studio como cualquier nodo integrado.
 
-Las extensiones también pueden conectar Flow con otros plugins de Minecraft. La [plantilla inicial](https://github.com/theatronmc/extension-template) incluye un ejemplo que llama a la API de LuckPerms.
+Las extensiones también pueden conectar Flow con otros plugins de Minecraft. La [plantilla inicial](https://github.com/theatronmc/extension-template) incluye un ejemplo que llama a la API de LuckPerms. Lee [proveedores y licencias](/es/extensions/providers-and-licensing/) para declarar un plugin así y comprobar sus condiciones de licencia.
 
 ## Cómo se construye una extensión
 
@@ -38,3 +38,4 @@ El espacio de nombres `theatron:` está reservado para las extensiones propias d
 - [Crea tu primera extensión](/es/extensions/quickstart/)
 - [Ciclo de vida e hilos](/es/extensions/lifecycle-and-threading/)
 - [Compatibilidad](/es/extensions/compatibility/)
+- [Proveedores y licencias](/es/extensions/providers-and-licensing/)

@@ -4,7 +4,7 @@ description: Reabre la preview, restablece la contraseña del propietario local 
 verifiedAgainst: 99b5ae6
 sidebar:
   order: 5
-sourceHash: 7de9549de64e
+sourceHash: 3f7b9bbd6efb
 ---
 
 ## Detén y reinicia
@@ -22,3 +22,9 @@ Si se interrumpe, conserva `.local/owner.next` de forma privada antes de reinten
 ## Comprueba una descarga fallida
 
 Vuelve a ejecutar `bun run paper:fetch` tras una interrupción de la red. Si un archivo local no supera la verificación, aparta el archivo que no coincide antes de reintentar. Deja las sumas de comprobación en su sitio.
+
+## Siguiente
+
+- [Servicios locales](/es/self-hosting/configuration/) enumera los puertos y el comando que inicia cada servicio.
+- [Conecta Paper](/es/self-hosting/linking-servers/) explica la configuración de un servidor local vinculado.
+- [Solución de problemas](/es/troubleshooting/) trata un cambio publicado que no aparece.

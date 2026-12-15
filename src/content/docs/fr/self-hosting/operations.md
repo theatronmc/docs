@@ -4,7 +4,7 @@ description: Rouvrez la preview, réinitialisez le mot de passe du propriétaire
 verifiedAgainst: 99b5ae6
 sidebar:
   order: 5
-sourceHash: 7de9549de64e
+sourceHash: 3f7b9bbd6efb
 ---
 
 ## Arrêter et redémarrer
@@ -22,3 +22,9 @@ En cas d'interruption, conservez `.local/owner.next` en privé avant de réessay
 ## Vérifier un téléchargement échoué
 
 Relancez `bun run paper:fetch` après une interruption du réseau. Si un fichier local échoue à la vérification, mettez le fichier non conforme de côté avant de réessayer. Laissez les sommes de contrôle en place.
+
+## Suite
+
+- [Services locaux](/fr/self-hosting/configuration/) liste les ports et la commande qui démarre chaque service.
+- [Relier Paper](/fr/self-hosting/linking-servers/) décrit la configuration d'un serveur local relié.
+- [Dépannage](/fr/troubleshooting/) traite un changement publié qui n'apparaît pas.

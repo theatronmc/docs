@@ -3,7 +3,7 @@ title: Lebenszyklus und Threading
 description: Wie Theatron eine Erweiterung lädt, aktiviert, neu lädt und stoppt, welcher Thread deinen Code ausführt und was eine Erweiterung blockiert.
 sidebar:
   order: 3
-sourceHash: 6b6ed6618413
+sourceHash: 40f5b5d7a9ab
 ---
 
 Erweiterungscode läuft im Paper-Prozess mit denselben Rechten wie jedes Plugin. Theatron prüft vor dem Laden Struktur, ABI, Targets und deklarierte Provider eines JARs. Es begrenzt nicht, was der Code tut.
@@ -49,3 +49,9 @@ Ein `initialize`, das eine Ausnahme wirft oder das Budget überschreitet, blocki
 Eine blockierte Erweiterung und jede Erweiterung, die von ihr abhängt, wird nicht geladen. Die anderen laufen weiter. Graphen, die eine blockierte Erweiterung nutzen, werden übersprungen und gemeldet. `/theatron extensions reload` versucht eine blockierte lokale Erweiterung erneut. Wird ein Provider-Plugin zur Laufzeit deaktiviert, stoppen die Graphen der Erweiterung, ihr `shutdown` läuft, und sie erscheint als `provider_missing`.
 
 JARs, die die Ladeprüfungen nicht bestehen, werden als `refused` mit einem Grund aufgelistet, etwa einer doppelten ID oder einer ID, die zu einer Erweiterung von Theatron selbst gehört.
+
+## Weiter
+
+- [Provider und Lizenzen](/de/extensions/providers-and-licensing/), um ein Provider-Plugin zu deklarieren und mit einem fehlenden umzugehen.
+- [Kompatibilität](/de/extensions/compatibility/) für die ABI und die Paper-Targets, die übereinstimmen müssen.
+- [Fehlerbehebung](/de/troubleshooting/#eine-erweiterung-wird-nicht-geladen), wenn eine Erweiterung nicht geladen wird.

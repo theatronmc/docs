@@ -3,7 +3,7 @@ title: Compatibilità
 description: Target Paper, ABI del runtime, versioni di Java e Kotlin e requisiti del server che un'estensione deve rispettare per essere caricata.
 sidebar:
   order: 4
-sourceHash: 137d2848f527
+sourceHash: cd4f429c85fc
 ---
 
 Un'estensione viene caricata solo se la sua build corrisponde al server. Questa pagina spiega cosa deve corrispondere.
@@ -71,3 +71,9 @@ Solo le tue classi, `extension.json` e `theatron-extension-runtime.json`. Non in
 - il target selezionato non è tra i target dichiarati del modulo.
 
 La build fallisce anche quando il descrittore del blueprint non si convalida, quando l'id dell'estensione non inizia con il `namespace` del modulo e quando il tuo Kotlin è più vecchio di quello dell'host.
+
+## Prossimi passi
+
+- [Crea la tua prima estensione](/it/extensions/quickstart/) per i passaggi di build e installazione.
+- [Ciclo di vita e thread](/it/extensions/lifecycle-and-threading/) per ciò che blocca un'estensione sul server.
+- [Provider e licenze](/it/extensions/providers-and-licensing/) per i plugin, come LuckPerms, che un'estensione chiama.

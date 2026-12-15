@@ -3,7 +3,7 @@ title: Cycle de vie et threads
 description: Comment Theatron charge, active, recharge et arrête une extension, quel thread exécute votre code, et ce qui bloque une extension.
 sidebar:
   order: 3
-sourceHash: 6b6ed6618413
+sourceHash: 40f5b5d7a9ab
 ---
 
 Le code d'une extension s'exécute dans le processus Paper avec les mêmes droits que n'importe quel plugin. Theatron vérifie la structure, l'ABI, les cibles et les fournisseurs déclarés d'un JAR avant de le charger. Il ne limite pas ce que fait le code.
@@ -49,3 +49,9 @@ Un `initialize` qui lève une exception ou dépasse le budget bloque l'extension
 Une extension bloquée, et toute extension qui en dépend, ne se charge pas. Les autres continuent de fonctionner. Les graphes qui utilisent une extension bloquée sont ignorés et signalés. `/theatron extensions reload` relance une extension locale bloquée. Si un plugin fournisseur est désactivé en cours d'exécution, les graphes de l'extension s'arrêtent, son `shutdown` s'exécute, et elle apparaît comme `provider_missing`.
 
 Les JAR qui échouent aux vérifications de chargement sont listés comme `refused` avec une raison, par exemple un identifiant en double ou un identifiant qui appartient à une extension officielle.
+
+## Suite
+
+- [Fournisseurs et licences](/fr/extensions/providers-and-licensing/) pour déclarer un plugin fournisseur et gérer un fournisseur absent.
+- [Compatibilité](/fr/extensions/compatibility/) pour l'ABI et les cibles Paper qui doivent correspondre.
+- [Dépannage](/fr/troubleshooting/#une-extension-ne-se-charge-pas) quand une extension ne se charge pas.

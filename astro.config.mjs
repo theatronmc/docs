@@ -69,7 +69,11 @@ export default defineConfig({
         {
           label: "Overview",
           translations: { it: "Panoramica", de: "Überblick", fr: "Aperçu", es: "Resumen" },
-          items: [{ slug: "project-status" }, { slug: "how-it-works" }],
+          items: [
+            { slug: "what-is-theatron" },
+            { slug: "project-status" },
+            { slug: "how-it-works" },
+          ],
         },
         {
           label: "Getting started",

@@ -3,12 +3,12 @@ title: Übersicht über Erweiterungen
 description: Was eine Theatron-Erweiterung ist, was sie zu Flow hinzufügen kann und wie Erweiterungen gebaut, installiert und als vertrauenswürdig eingestuft werden.
 sidebar:
   order: 1
-sourceHash: 772d4ef3c7e9
+sourceHash: 150d686b8820
 ---
 
 Eine Erweiterung ist eine Kotlin-Bibliothek, die Flow Einträge hinzufügt: Ereignisse, Bedingungen, Werte, Aktionen und Verhalten. Creator verdrahten diese Einträge dann in Studio wie jeden eingebauten Knoten.
 
-Erweiterungen können Flow auch mit anderen Minecraft-Plugins verbinden. Die [Starter-Vorlage](https://github.com/theatronmc/extension-template) enthält ein Beispiel, das die LuckPerms-API aufruft.
+Erweiterungen können Flow auch mit anderen Minecraft-Plugins verbinden. Die [Starter-Vorlage](https://github.com/theatronmc/extension-template) enthält ein Beispiel, das die LuckPerms-API aufruft. Lies [Provider und Lizenzen](/de/extensions/providers-and-licensing/), um ein solches Plugin zu deklarieren und die Lizenzbedingungen zu prüfen.
 
 ## So wird eine Erweiterung gebaut
 
@@ -38,3 +38,4 @@ Der Namensraum `theatron:` ist für Erweiterungen von Theatron selbst reserviert
 - [Baue deine erste Erweiterung](/de/extensions/quickstart/)
 - [Lebenszyklus und Threading](/de/extensions/lifecycle-and-threading/)
 - [Kompatibilität](/de/extensions/compatibility/)
+- [Provider und Lizenzen](/de/extensions/providers-and-licensing/)

@@ -3,12 +3,12 @@ title: Panoramica delle estensioni
 description: Cos'è un'estensione di Theatron, cosa può aggiungere a Flow e come si creano, si installano e si considerano affidabili le estensioni.
 sidebar:
   order: 1
-sourceHash: 772d4ef3c7e9
+sourceHash: 150d686b8820
 ---
 
 Un'estensione è una libreria Kotlin che aggiunge voci a Flow: eventi, condizioni, valori, azioni e comportamenti. Poi chi crea il mondo collega queste voci in Studio come qualsiasi nodo integrato.
 
-Le estensioni possono anche collegare Flow ad altri plugin di Minecraft. Il [template di partenza](https://github.com/theatronmc/extension-template) include un esempio che chiama l'API di LuckPerms.
+Le estensioni possono anche collegare Flow ad altri plugin di Minecraft. Il [template di partenza](https://github.com/theatronmc/extension-template) include un esempio che chiama l'API di LuckPerms. Leggi [provider e licenze](/it/extensions/providers-and-licensing/) per dichiarare un plugin di questo tipo e controllarne i termini di licenza.
 
 ## Come si costruisce un'estensione
 
@@ -38,3 +38,4 @@ Il namespace `theatron:` è riservato alle estensioni first-party. Scegli un nam
 - [Crea la tua prima estensione](/it/extensions/quickstart/)
 - [Ciclo di vita e thread](/it/extensions/lifecycle-and-threading/)
 - [Compatibilità](/it/extensions/compatibility/)
+- [Provider e licenze](/it/extensions/providers-and-licensing/)
