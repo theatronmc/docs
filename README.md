@@ -25,10 +25,26 @@ runs the checks that apply to your staged files. See [AGENTS.md](AGENTS.md) for 
 
 ## Site URL
 
-Set `SITE_URL` to the address the site is deployed at, for example `https://docs.example.com`.
+The deployed site lives at `https://docs.theatronmc.com`, and `.github/workflows/verify.yml` sets
+`SITE_URL` to that address. For a local build set it yourself, for example `https://docs.example.com`.
 Astro reads it as `site` and uses it for canonical and hreflang links, the sitemap, `robots.txt`,
 the social image and structured data. Without it the site still builds, but those parts are left
 out, so every deploy must set it. See [AGENTS.md](AGENTS.md) for what produces each part.
+
+## Deploying
+
+Every push to `main` runs the full gate with `SITE_URL` set, then publishes `dist/` to GitHub Pages. A
+pull request runs the same gate and publishes nothing. One-time setup, done by an organization admin:
+
+1. Verify `theatronmc.com` for the organization under Settings, Pages, Verified domains. GitHub shows a TXT record to add
+   to the DNS zone.
+2. Add a `CNAME` record named `docs` that points to `theatronmc.github.io.` in the DNS zone of `theatronmc.com`.
+3. In the repository, open Settings, Pages. Set the source to GitHub Actions and the custom domain to
+   `docs.theatronmc.com`. Turn on Enforce HTTPS once the certificate is ready.
+4. After the first deploy, add the domain in Google Search Console and Bing Webmaster Tools and submit
+   `https://docs.theatronmc.com/sitemap-index.xml`.
+
+GitHub Pages cannot set response headers, and `/` redirects to `/en/` with a meta refresh, not a 301.
 
 ## Where content lives
 
