@@ -22,6 +22,7 @@ Use Node.js 24 (`.nvmrc`) and npm. `npm install` also points git at `.githooks/`
 | `npm run spell`                                         | cspell, with the Italian, German, French and Spanish dictionaries per locale.       |
 | `npm run lint:prose`                                    | Vale: terminology for every language, plus style rules for English. Needs `vale`.   |
 | `npm run check:dead-code`                               | knip: unused files, exports and dependencies.                                       |
+| `npm run check:seo`                                     | Scans `dist/` for titles, descriptions, one h1, og:image, JSON-LD, canonical tags.  |
 | `npm run check:translations -- --stamp <locale>/<page>` | Record that a translation matches the current English page.                         |
 
 The pre-commit hook runs the checks that apply to the staged files. Bypass it with `--no-verify`
@@ -59,3 +60,22 @@ English is the source. A translated page lives at the same path under its locale
 `sourceHash`, a fingerprint of the English title, description, body and other frontmatter. When the
 English page changes, `check:translations` fails for every translation until it is updated and
 stamped again. Pages without a translation fall back to English with Starlight's notice.
+
+## Site URL and SEO
+
+`SITE_URL` is the absolute address of the deployed site, for example `https://docs.example.com`.
+`astro.config.mjs` reads it into `site`. Without it the build still passes, but it leaves out
+everything that needs an absolute URL: canonical and hreflang links, the sitemap, the `Sitemap:`
+line in `robots.txt`, and the URLs in the JSON-LD and in `og:image`. **A deploy must set
+`SITE_URL`.** To inspect the full output locally, run
+`SITE_URL=https://docs.example.test npm run build`; never commit that value.
+
+- `src/lib/seo.ts`, applied from `src/route-data.ts`, completes each page head: `og:type`,
+  `og:locale`, the social image and JSON-LD. Starlight already writes canonical, hreflang and
+  `x-default`; do not add them again.
+- `src/pages/robots.txt.ts` writes `robots.txt`. It allows all crawlers and names the AI crawlers.
+- `public/og.jpg` is the social image, the same file as the landing page. If it changes, update
+  its size in `src/lib/seo.ts`; `check:seo` fails when the two disagree.
+- `check:seo` runs after the build in `gate`. Run it with `SITE_URL` set to also check canonical
+  and hreflang links.
+- Page dates come from git history, so a CI checkout needs `fetch-depth: 0`.

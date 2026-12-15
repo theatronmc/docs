@@ -23,10 +23,19 @@ Markdown and content checks, translation freshness, spelling, dead code, prose s
 runs the checks that apply to your staged files. See [AGENTS.md](AGENTS.md) for each command and
 [WRITING.md](WRITING.md) for the writing rules.
 
+## Site URL
+
+Set `SITE_URL` to the address the site is deployed at, for example `https://docs.example.com`.
+Astro reads it as `site` and uses it for canonical and hreflang links, the sitemap, `robots.txt`,
+the social image and structured data. Without it the site still builds, but those parts are left
+out, so every deploy must set it. See [AGENTS.md](AGENTS.md) for what produces each part.
+
 ## Where content lives
 
 - `src/content/docs/<locale>/` — documentation pages in Markdown or MDX. English (`en`) is the source; `it`, `de`, `fr` and `es` are translations.
 - `astro.config.mjs` — Starlight navigation, branding, and social links.
+- `src/lib/seo.ts`, `src/pages/robots.txt.ts` — search and social metadata, structured data and `robots.txt`.
+- `public/og.jpg` — the social preview image, the same file as on the landing page.
 - `src/assets/theatron-wordmark.webp` — the Theatron wordmark in the site header, copied from the landing page brand folder.
 - `src/assets/theatron-mark.png` — the original Theatron mark. `public/favicon.png` is its favicon.
 
