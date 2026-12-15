@@ -71,7 +71,65 @@ starlight-toc a[aria-current="true"] {
 }
 
 mobile-starlight-toc nav {
+  border-top: 0;
   border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+mobile-starlight-toc summary {
+  border-bottom: 0;
+}
+
+mobile-starlight-toc .toggle {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg-soft);
+}
+
+mobile-starlight-toc .display-current {
+  color: var(--fg);
+}
+
+mobile-starlight-toc details .toggle:hover,
+mobile-starlight-toc details[open] .toggle {
+  background: var(--surface-2);
+  color: var(--fg);
+}
+
+mobile-starlight-toc .dropdown {
+  margin-block-start: 0;
+  border: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+@media (width < 50rem) {
+  :root {
+    --sl-menu-button-size: 2.5rem;
+  }
+
+  site-search > button {
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0;
+  }
+
+  .sl-menu-button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: none;
+  }
+
+  .sl-menu-button:has(~ :popover-open) {
+    background: var(--surface-2);
+  }
 }
 
 .sidebar-content a {
