@@ -1,0 +1,127 @@
+---
+title: Was ist Theatron
+description: Theatron ist ein visueller Arbeitsbereich für Minecraft-Welten, mit Editor im Browser und Plugin für Paper-Server. Erfahre, was es ist und was nicht.
+sidebar:
+  order: 0
+sourceHash: a9ac4f293902
+---
+
+import FaqJsonLd from "../../../components/FaqJsonLd.astro";
+
+Theatron ist ein visueller Arbeitsbereich, um eine Welt auf einem Minecraft-Server zu bauen: Charaktere, Regeln, Quests, Items und Regionen. Es besteht aus zwei Teilen. **Studio** ist der Editor, den du im Browser öffnest. Das **Theatron-Plugin** läuft auf deinem Paper-Minecraft-Server und bringt das, was du baust, ins Spiel.
+
+## So funktioniert es
+
+Du baust in Studio und veröffentlichst. Studio sendet die Änderung an deinen Server, und das Plugin wendet sie an. In den meisten Fällen sehen Spieler die Änderung ohne Neustart. [So funktioniert Theatron](/de/how-it-works/) begleitet eine Änderung vom Editor ins Spiel.
+
+## Was Theatron nicht ist
+
+- **Kein Server-Hosting.** Theatron hostet deinen Minecraft-Server nicht. Dein Server bleibt, wo er ist, und Theatron liefert deine Inhalte an ihn aus.
+- **Nicht für jede Server-Software.** Theatron braucht Paper. Spigot- und Vanilla-Server funktionieren nicht. Prüfe die [unterstützten Versionen](/de/extensions/compatibility/#paper-targets).
+
+## Für wen es gedacht ist
+
+- **Serverbetreiber und Creator**, die einen Minecraft-Java-Server mit Paper haben, egal ob sie ihn selbst betreiben oder mieten, und Inhalte dafür im Browser bauen möchten.
+- **Entwickler**, die [Erweiterungen](/de/extensions/overview/) in Kotlin schreiben, um Flow um Ereignisse, Bedingungen, Werte, Aktionen und Verhalten zu ergänzen.
+- **Alle, die es auf dem eigenen Rechner ausprobieren möchten.** Die [Community preview](/de/self-hosting/overview/) läuft lokal.
+
+## Was du bauen kannst
+
+- [Charaktere und Dialoge](/de/creating-worlds/npcs-and-dialogue/), die sprechen, laufen und kämpfen.
+- [Regeln](/de/creating-worlds/flow-basics/), die auf das reagieren, was Spieler tun.
+- [Quests](/de/creating-worlds/quests/) mit Zielen und Belohnungen.
+- [Eigene Items](/de/creating-worlds/items/) mit eigenem Aussehen und eigenen Fähigkeiten.
+- [Regionen](/de/creating-worlds/regions/) mit eigenen Regeln, Menschenmengen und Stimmung, platziert auf der [Karte](/de/creating-worlds/map/).
+
+## Community preview und Lizenz
+
+Die Community preview ist der öffentliche Theatron-Quellcode. Sie enthält Studio, die Engine, das Paper-Plugin, einen Ressourcenpaket-Compiler und den Worker. Du kannst den [Editor lokal ausprobieren](/de/self-hosting/install/), ohne ein gehostetes Konto. Für öffentliche Server hat das [gehostete Produkt](https://www.theatronmc.com/) ein eigenes Setup.
+
+Der ursprüngliche Community-Code steht unter AGPL-3.0-only. Der [Release-Status](/de/project-status/) nennt die Lizenz, die Hinweise und was lokal bleiben sollte. Erweiterungen haben eigene Bedingungen, beschrieben unter [Provider und Lizenzen](/de/extensions/providers-and-licensing/).
+
+## Wo du anfängst
+
+1. [Erstelle einen Server](/de/getting-started/create-a-server/) in Studio.
+2. [Verbinde Minecraft](/de/getting-started/link-minecraft/) mit einem Befehl.
+3. [Baue deinen ersten NPC](/de/getting-started/first-npc/).
+
+Lies [Entwürfe und Veröffentlichen](/de/concepts/drafts-and-publishing/) und [Flow](/de/concepts/flow/), um die dahinterliegenden Ideen zu verstehen. Wenn etwas nicht funktioniert, siehe [Fehlerbehebung](/de/troubleshooting/).
+
+## FAQ
+
+### Hostet Theatron meinen Minecraft-Server?
+
+Nein. Theatron hostet deinen Server nicht. Es liefert deine Inhalte an den Server, den du bereits betreibst, wie [So funktioniert Theatron](/de/how-it-works/) erklärt.
+
+### Welche Server-Software braucht Theatron?
+
+Theatron braucht Paper. Spigot- und Vanilla-Server funktionieren nicht. Das Plugin unterstützt bestimmte Paper-Versionen, von 1.21.4 bis 26.3, die unter [unterstützte Versionen](/de/extensions/compatibility/#paper-targets) aufgeführt sind.
+
+### Brauche ich ein gehostetes Konto, um Theatron auszuprobieren?
+
+Nein. Du kannst den [Editor lokal ausprobieren](/de/self-hosting/install/), und zwar aus der Community preview, ohne ein gehostetes Konto. Um für deinen eigenen Server zu bauen, legt die [Einstiegsanleitung](/de/getting-started/create-a-server/) ein Konto in Studio an.
+
+### Was kann ich mit Theatron bauen?
+
+Du kannst Charaktere mit Dialogen bauen, Regeln, die auf das reagieren, was Spieler tun, Quests mit Zielen und Belohnungen, eigene Items und Regionen mit eigenen Regeln. [So funktioniert Theatron](/de/how-it-works/#was-du-bauen-kannst) verweist auf je eine Anleitung.
+
+### Was passiert, wenn ich eine Änderung veröffentliche?
+
+Studio sendet die Änderung an deinen Server, und das Plugin wendet sie an. In den meisten Fällen startest du den Server nicht neu und Spieler werden nicht abgemeldet. Eine Änderung mit eigenen Assets baut ein Ressourcenpaket, das Spieler annehmen müssen, wie [Entwürfe und Veröffentlichen](/de/concepts/drafts-and-publishing/) erklärt.
+
+### Welche Lizenz hat die Preview?
+
+Der ursprüngliche Community-Code steht unter AGPL-3.0-only. Die Hinweise beschreiben Materialien Dritter und das Branding, und der [Release-Status](/de/project-status/) verlinkt beides.
+
+### Kann ich eine eigene Erweiterung schreiben?
+
+Ja. Eine Erweiterung ist eine Kotlin-Bibliothek, die Flow Ereignisse, Bedingungen, Werte, Aktionen und Verhalten hinzufügt, und Creator verdrahten sie in Studio wie jeden eingebauten Knoten. Beginne mit [Baue deine erste Erweiterung](/de/extensions/quickstart/) und lies [Provider und Lizenzen](/de/extensions/providers-and-licensing/) für die Lizenzbedingungen.
+
+### Kann ich die Community preview für einen öffentlichen Server nutzen?
+
+Behalte die Community preview auf deinem eigenen Rechner. Ihr Beispielserver nutzt Offline-Authentifizierung, und jeder auf deinem Computer kann beitreten. Für öffentliche Server hat das [gehostete Produkt](https://www.theatronmc.com/) ein eigenes Setup, wie die [Anleitung zur Community preview](/de/self-hosting/overview/) erklärt.
+
+<FaqJsonLd
+  items={[
+    {
+      question: "Hostet Theatron meinen Minecraft-Server?",
+      answer:
+        "Nein. Theatron hostet deinen Server nicht. Es liefert deine Inhalte an den Server, den du bereits betreibst, wie So funktioniert Theatron erklärt.",
+    },
+    {
+      question: "Welche Server-Software braucht Theatron?",
+      answer:
+        "Theatron braucht Paper. Spigot- und Vanilla-Server funktionieren nicht. Das Plugin unterstützt bestimmte Paper-Versionen, von 1.21.4 bis 26.3, die unter unterstützte Versionen aufgeführt sind.",
+    },
+    {
+      question: "Brauche ich ein gehostetes Konto, um Theatron auszuprobieren?",
+      answer:
+        "Nein. Du kannst den Editor lokal ausprobieren, und zwar aus der Community preview, ohne ein gehostetes Konto. Um für deinen eigenen Server zu bauen, legt die Einstiegsanleitung ein Konto in Studio an.",
+    },
+    {
+      question: "Was kann ich mit Theatron bauen?",
+      answer:
+        "Du kannst Charaktere mit Dialogen bauen, Regeln, die auf das reagieren, was Spieler tun, Quests mit Zielen und Belohnungen, eigene Items und Regionen mit eigenen Regeln. So funktioniert Theatron verweist auf je eine Anleitung.",
+    },
+    {
+      question: "Was passiert, wenn ich eine Änderung veröffentliche?",
+      answer:
+        "Studio sendet die Änderung an deinen Server, und das Plugin wendet sie an. In den meisten Fällen startest du den Server nicht neu und Spieler werden nicht abgemeldet. Eine Änderung mit eigenen Assets baut ein Ressourcenpaket, das Spieler annehmen müssen, wie Entwürfe und Veröffentlichen erklärt.",
+    },
+    {
+      question: "Welche Lizenz hat die Preview?",
+      answer:
+        "Der ursprüngliche Community-Code steht unter AGPL-3.0-only. Die Hinweise beschreiben Materialien Dritter und das Branding, und der Release-Status verlinkt beides.",
+    },
+    {
+      question: "Kann ich eine eigene Erweiterung schreiben?",
+      answer:
+        "Ja. Eine Erweiterung ist eine Kotlin-Bibliothek, die Flow Ereignisse, Bedingungen, Werte, Aktionen und Verhalten hinzufügt, und Creator verdrahten sie in Studio wie jeden eingebauten Knoten. Beginne mit Baue deine erste Erweiterung und lies Provider und Lizenzen für die Lizenzbedingungen.",
+    },
+    {
+      question: "Kann ich die Community preview für einen öffentlichen Server nutzen?",
+      answer:
+        "Behalte die Community preview auf deinem eigenen Rechner. Ihr Beispielserver nutzt Offline-Authentifizierung, und jeder auf deinem Computer kann beitreten. Für öffentliche Server hat das gehostete Produkt ein eigenes Setup, wie die Anleitung zur Community preview erklärt.",
+    },
+  ]}
+/>
