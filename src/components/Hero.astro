@@ -30,16 +30,27 @@ import Default from "@astrojs/starlight/components/Hero.astro";
 </script>
 
 <style>
+  .home-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-block-size: calc(100svh - var(--sl-nav-height) - 3rem);
+    padding-block-end: 2rem;
+  }
+
   .home-video {
+    position: relative;
+    flex: 1 1 0;
     overflow: hidden;
-    margin-block-start: 2rem;
+    min-block-size: 16rem;
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: 0 2rem 5rem -1.5rem color-mix(in oklab, var(--accent) 35%, transparent);
-    aspect-ratio: 1920 / 822;
   }
 
   .home-video video {
+    position: absolute;
+    inset: 0;
     display: block;
     inline-size: 100%;
     block-size: 100%;

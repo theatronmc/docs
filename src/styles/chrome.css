@@ -120,6 +120,20 @@ site-search dialog {
   pointer-events: none;
 }
 
+.home-hero .stack {
+  align-items: center;
+  text-align: center;
+}
+
+.home-hero .actions {
+  justify-content: center;
+}
+
+[data-has-hero] .sl-markdown-content {
+  padding-block: 4rem 1rem;
+  text-align: center;
+}
+
 .hero h1 {
   font-size: clamp(2.5rem, 5vw, 3.75rem);
   font-weight: 700;
