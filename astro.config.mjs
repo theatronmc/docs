@@ -1,10 +1,12 @@
 // @ts-check
 import starlight from "@astrojs/starlight";
+import process from "node:process";
 import { defineConfig, fontProviders } from "astro/config";
 import starlightLinksValidator from "starlight-links-validator";
 import { LOCALES } from "./src/lib/locales.ts";
 
 export default defineConfig({
+  site: process.env.SITE_URL,
   redirects: { "/": "/en/" },
   fonts: [
     {
@@ -28,6 +30,7 @@ export default defineConfig({
       description: "Documentation for creating and running Minecraft worlds with Theatron.",
       logo: { src: "./src/assets/theatron-wordmark.webp", alt: "Theatron", replacesTitle: true },
       favicon: "/favicon.png",
+      lastUpdated: true,
       customCss: ["./src/styles/tokens.css", "./src/styles/chrome.css", "./src/styles/content.css"],
       components: {
         Head: "./src/components/Head.astro",
