@@ -37,14 +37,15 @@ export default defineConfig({
         PageTitle: "./src/components/PageTitle.astro",
         Sidebar: "./src/components/Sidebar.astro",
         SiteTitle: "./src/components/SiteTitle.astro",
+        ThemeProvider: "./src/components/ThemeProvider.astro",
         ThemeSelect: "./src/components/ThemeSelect.astro",
       },
       expressiveCode: {
-        themes: ["github-dark", "github-light"],
+        themes: ["github-dark"],
         styleOverrides: {
           borderWidth: "0",
           borderRadius: "0.75rem",
-          codeBackground: ({ theme }) => (theme.type === "dark" ? "#171a22" : "#f4f5f8"),
+          codeBackground: "#171a22",
         },
       },
       routeMiddleware: "./src/route-data.ts",

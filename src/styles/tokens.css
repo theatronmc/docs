@@ -1,5 +1,7 @@
 /* Dark surfaces and text mirror the landing page global.css in the landing repository; change both together. Borders are off: every Starlight hairline is transparent. */
 :root {
+  color-scheme: dark;
+
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --radius: 0.75rem;
   --radius-sm: 0.5rem;
@@ -59,23 +61,4 @@
   --sl-color-hairline: transparent;
   --sl-color-hairline-shade: transparent;
   --sl-color-backdrop-overlay: rgb(0 0 0 / 60%);
-}
-
-:root[data-theme="light"] {
-  --bg: #fff;
-  --surface: #f4f5f8;
-  --surface-2: #e9ebf0;
-  --fg: #15181e;
-  --fg-soft: #2a2f3a;
-  --muted: #576070;
-  --accent: #237a0e;
-  --accent-fg: #fff;
-  --focus: #237a0e;
-  --footer-bg: var(--surface);
-  --footer-fg: var(--fg);
-  --footer-muted: var(--muted);
-  --footer-accent: var(--accent);
-  --accent-soft: color-mix(in oklab, var(--accent) 14%, var(--bg));
-  --sl-color-gray-4: #6b7384;
-  --sl-color-backdrop-overlay: rgb(20 24 32 / 40%);
 }

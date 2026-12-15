@@ -27,7 +27,7 @@ runs the checks that apply to your staged files. See [AGENTS.md](AGENTS.md) for 
 
 - `src/content/docs/<locale>/` — documentation pages in Markdown or MDX. English (`en`) is the source; `it`, `de`, `fr` and `es` are translations.
 - `astro.config.mjs` — Starlight navigation, branding, and social links.
-- `src/assets/theatron-wordmark.webp` — the Theatron wordmark in the site header, copied from the landing page brand folder. It is white, so the light theme inverts it with CSS.
+- `src/assets/theatron-wordmark.webp` — the Theatron wordmark in the site header, copied from the landing page brand folder.
 - `src/assets/theatron-mark.png` — the original Theatron mark. `public/favicon.png` is its favicon.
 
 The [core repository](https://github.com/theatronmc/theatron) holds the application and versioned contracts. Documentation here describes those interfaces and links to their source.

@@ -19,16 +19,8 @@ body {
   width: auto;
 }
 
-:root[data-theme="light"] .site-title img {
-  filter: invert(1);
-}
-
 .social-icons::after {
   display: none;
-}
-
-:root[data-theme="light"] .site-footer .wordmark {
-  filter: invert(1);
 }
 
 /* Footer after the page: the sidebars end with the content and scroll away with it */
@@ -60,11 +52,6 @@ body {
     position: sticky;
     inset-block-start: 0;
   }
-}
-
-:root[data-theme="light"] .theme-toggle .moon,
-:root:not([data-theme="light"]) .theme-toggle .sun {
-  display: none;
 }
 
 site-search > button {
@@ -114,10 +101,7 @@ site-search dialog {
 }
 
 [data-has-hero] .sl-markdown-content {
-  max-inline-size: var(--sl-content-width);
-  margin-inline: auto;
-  padding: 4rem 1.5rem 1rem;
-  text-align: center;
+  padding: 0;
 }
 
 .sl-link-button {
