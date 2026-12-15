@@ -1,0 +1,37 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  current: boolean;
+}
+
+const { href, label, current } = Astro.props;
+---
+
+<li>
+  <a href={href} lang={Astro.props.href.split("/")[1]} aria-current={current ? "true" : undefined}>
+    {label}
+  </a>
+</li>
+
+<style>
+  a {
+    display: block;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--fg-soft);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+
+  a[aria-current="true"] {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>

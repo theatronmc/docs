@@ -51,10 +51,19 @@
   color: var(--muted);
 }
 
-/* Tables: a tinted header and alternate rows, with no lines */
+/* Tables: full width, a tinted header and alternate rows, with no lines */
 .sl-markdown-content table {
+  display: table;
+  width: 100%;
   border-radius: var(--radius-sm);
   overflow: hidden;
+}
+
+@media (width < 50rem) {
+  .sl-markdown-content table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 .sl-markdown-content :is(th, td) {

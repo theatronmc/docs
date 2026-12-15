@@ -2,6 +2,7 @@
 import starlight from "@astrojs/starlight";
 import { defineConfig, fontProviders } from "astro/config";
 import starlightLinksValidator from "starlight-links-validator";
+import { LOCALES } from "./src/lib/locales.ts";
 
 export default defineConfig({
   redirects: { "/": "/en/" },
@@ -25,14 +26,16 @@ export default defineConfig({
         es: "Documentación de Theatron",
       },
       description: "Documentation for creating and running Minecraft worlds with Theatron.",
-      logo: { src: "./src/assets/theatron-mark.png", alt: "Theatron" },
+      logo: { src: "./src/assets/theatron-wordmark.webp", alt: "Theatron", replacesTitle: true },
       favicon: "/favicon.png",
       customCss: ["./src/styles/tokens.css", "./src/styles/chrome.css", "./src/styles/content.css"],
       components: {
         Head: "./src/components/Head.astro",
+        LanguageSelect: "./src/components/LanguageSelect.astro",
         PageTitle: "./src/components/PageTitle.astro",
         Sidebar: "./src/components/Sidebar.astro",
         SiteTitle: "./src/components/SiteTitle.astro",
+        ThemeSelect: "./src/components/ThemeSelect.astro",
       },
       expressiveCode: {
         themes: ["github-dark", "github-light"],
@@ -44,13 +47,7 @@ export default defineConfig({
       },
       routeMiddleware: "./src/route-data.ts",
       defaultLocale: "en",
-      locales: {
-        en: { label: "English", lang: "en" },
-        it: { label: "Italiano", lang: "it" },
-        de: { label: "Deutsch", lang: "de" },
-        fr: { label: "Français", lang: "fr" },
-        es: { label: "Español", lang: "es" },
-      },
+      locales: Object.fromEntries(LOCALES.map(({ code, label }) => [code, { label, lang: code }])),
       social: [
         { icon: "github", label: "GitHub", href: "https://github.com/theatronmc" },
         { icon: "discord", label: "Discord", href: "https://discord.gg/theatronmc" },

@@ -14,10 +14,22 @@ body {
 }
 
 /* Header: same surface as the page, so the page reads as one sheet */
-.site-title {
-  font-size: var(--sl-text-lg);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.site-title img {
+  height: 1.75rem;
+  width: auto;
+}
+
+:root[data-theme="light"] .site-title img {
+  filter: invert(1);
+}
+
+.social-icons::after {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .moon,
+:root:not([data-theme="light"]) .theme-toggle .sun {
+  display: none;
 }
 
 site-search > button {
@@ -137,6 +149,12 @@ site-search > button:hover,
 }
 
 /* Sidebar: its own surface, no divider line */
+.sidebar-content a.large {
+  color: var(--fg-soft);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+}
+
 .sidebar-content summary .large {
   color: var(--accent);
   font-size: var(--sl-text-xs);
