@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import { LinkButton } from "@astrojs/starlight/components";
-import wordmark from "../assets/theatron-wordmark.webp";
+import wordmark from "../assets/theatron-wordmark.svg";
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { t } = Astro.locals;
@@ -26,7 +25,7 @@ const secondary = actions.at(1);
     </div>
     <div class="content">
       <h1 id="_top" data-page-title>
-        <Image src={wordmark} alt="Theatron" width={288} class="wordmark" loading="eager" />
+        <img src={wordmark.src} alt="Theatron" width="600" height="207" class="wordmark" />
         <span class="eyebrow">{t("theatron.sectionDocs")}</span>
       </h1>
       {tagline && <p class="tagline" set:html={tagline} />}
@@ -155,16 +154,16 @@ const secondary = actions.at(1);
   }
 
   .wordmark {
-    inline-size: clamp(13rem, 22vw, 18rem);
+    inline-size: clamp(16rem, 34vw, 28rem);
     block-size: auto;
     filter: drop-shadow(0 0.5rem 2rem rgb(0 0 0 / 35%));
   }
 
   .eyebrow {
     color: var(--accent);
-    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-size: clamp(0.75rem, 1vw, 0.9rem);
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
