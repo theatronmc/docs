@@ -104,14 +104,25 @@ site-search dialog {
   --sl-content-width: 68rem;
 }
 
-html[data-has-hero] body {
-  overflow-x: clip;
-}
-
 .hero {
   position: relative;
   isolation: isolate;
   padding-block: 2.5rem 0;
+}
+
+[data-has-hero] .content-panel {
+  padding: 0;
+}
+
+[data-has-hero] .sl-container {
+  max-inline-size: none;
+  margin-inline: 0;
+}
+
+.home-hero .hero {
+  grid-template-columns: 100%;
+  justify-items: center;
+  padding: 0;
 }
 
 .home-hero .stack {
@@ -124,7 +135,9 @@ html[data-has-hero] body {
 }
 
 [data-has-hero] .sl-markdown-content {
-  padding-block: 4rem 1rem;
+  max-inline-size: var(--sl-content-width);
+  margin-inline: auto;
+  padding: 4rem 1.5rem 1rem;
   text-align: center;
 }
 

@@ -2,32 +2,52 @@
 import Default from "@astrojs/starlight/components/Hero.astro";
 ---
 
-<div class="home-hero">
-  <div class="home-video">
-    <video
-      muted
-      loop
-      playsinline
-      preload="none"
-      poster="/media/home-poster.webp"
-      aria-hidden="true"
-    >
-      <source src="/media/home.mp4" type="video/mp4" />
-    </video>
+<section class="home-hero" data-home-hero>
+  <div class="frame">
+    <div class="media">
+      <img src="/media/home-poster.webp" alt="" width="1920" height="822" fetchpriority="high" />
+      <video
+        data-src="/media/home.mp4"
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+      ></video>
+      <div class="shade"></div>
+    </div>
+    <div class="content">
+      <Default />
+    </div>
   </div>
-  <div class="home-copy">
-    <Default />
-  </div>
-</div>
+</section>
 
 <script>
-  const video = document.querySelector<HTMLVideoElement>(".home-video video");
-  if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) void video.play();
-      else video.pause();
-    });
-    observer.observe(video);
+  const hero = document.querySelector<HTMLElement>("[data-home-hero]");
+  const video = hero?.querySelector<HTMLVideoElement>("video[data-src]");
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const shouldLoad =
+    video &&
+    matchMedia("(min-width: 48rem)").matches &&
+    !connection?.saveData &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (shouldLoad) {
+    addEventListener(
+      "load",
+      () => {
+        video.src = video.dataset.src ?? "";
+        video.addEventListener(
+          "canplay",
+          () => {
+            hero?.classList.add("is-video-ready");
+            void video.play().catch(() => undefined);
+          },
+          { once: true },
+        );
+        video.load();
+      },
+      { once: true },
+    );
   }
 </script>
 
@@ -48,42 +68,55 @@ import Default from "@astrojs/starlight/components/Hero.astro";
     --sl-color-accent: var(--accent);
 
     position: relative;
-    display: grid;
-    place-items: center;
-    inline-size: 100vw;
-    min-block-size: calc(100svh - var(--sl-nav-height));
-    margin-inline: calc(50% - 50vw);
-    margin-block-start: -1.5rem;
-    overflow: hidden;
+    inline-size: 100%;
+    block-size: calc(100svh - var(--sl-nav-height));
+    min-block-size: 32rem;
     color: var(--fg);
   }
 
-  .home-video {
+  .frame {
     position: absolute;
     inset: 0;
-    background: #0f1116;
+    margin: 1rem;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #11151c;
   }
 
-  .home-video::after {
+  .media,
+  .shade {
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(ellipse at center, rgb(15 17 22 / 62%), rgb(15 17 22 / 28%) 75%),
-      linear-gradient(to bottom, transparent 70%, rgb(15 17 22 / 55%));
-    content: "";
   }
 
-  .home-video video {
-    display: block;
+  .media img,
+  .media video {
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
   }
 
-  .home-copy {
-    position: relative;
-    inline-size: 100%;
-    max-inline-size: var(--sl-content-width);
-    padding-inline: 1.5rem;
+  .media video {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .is-video-ready .media video {
+    opacity: 1;
+  }
+
+  .shade {
+    background: linear-gradient(0deg, rgb(3 5 7 / 80%), transparent 65%), rgb(3 5 7 / 32%);
+  }
+
+  .content {
+    position: absolute;
+    z-index: 2;
+    inset-inline: clamp(1.5rem, 6vw, 6rem);
+    inset-block-end: clamp(3rem, 8vh, 6rem);
+    display: grid;
+    justify-items: center;
   }
 </style>
