@@ -3,5 +3,8 @@
   "theatron.sections": "Secciones",
   "theatron.sectionDocs": "Documentación",
   "theatron.sectionSelfHosting": "Autoalojamiento",
-  "theatron.sectionExtensions": "Extensiones"
+  "theatron.sectionExtensions": "Extensiones",
+  "theatron.footerTagline": "La herramienta web para construir un mundo de Minecraft entero y tuyo, y ponerlo en escena en tu propio servidor.",
+  "theatron.footerCommunity": "Comunidad",
+  "theatron.footerDisclaimer": "© {{year}} Apeyron. No es un producto oficial de Minecraft. No está aprobado por Mojang ni asociado a Mojang."
 }

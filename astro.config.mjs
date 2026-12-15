@@ -32,6 +32,7 @@ export default defineConfig({
       components: {
         Head: "./src/components/Head.astro",
         LanguageSelect: "./src/components/LanguageSelect.astro",
+        PageFrame: "./src/components/PageFrame.astro",
         PageTitle: "./src/components/PageTitle.astro",
         Sidebar: "./src/components/Sidebar.astro",
         SiteTitle: "./src/components/SiteTitle.astro",

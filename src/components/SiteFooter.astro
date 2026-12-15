@@ -1,0 +1,142 @@
+---
+import { Image } from "astro:assets";
+import skyline from "../assets/footer-skyline.webp";
+import wordmark from "../assets/theatron-wordmark.webp";
+import { SECTIONS } from "../lib/sections";
+
+const { locale } = Astro.locals.starlightRoute;
+const { t } = Astro.locals;
+const lang = locale ?? "en";
+const year = new Date().getFullYear();
+const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
+  href: `/${lang}/${section.start}/`,
+  text: t(section.label),
+}));
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="lead">
+      <Image src={wordmark} alt="Theatron" height={48} class="wordmark" />
+      <p>{t("theatron.footerTagline")}</p>
+    </div>
+    <div class="columns">
+      <nav aria-labelledby="footer-sections">
+        <h2 id="footer-sections">{t("theatron.sections")}</h2>
+        <a href={docs.href}>{docs.text}</a>
+        <a href={selfHosting.href}>{selfHosting.text}</a>
+        <a href={extensions.href}>{extensions.text}</a>
+      </nav>
+      <nav aria-labelledby="footer-community">
+        <h2 id="footer-community">{t("theatron.footerCommunity")}</h2>
+        <a href="https://github.com/theatronmc">GitHub</a>
+        <a href="https://discord.gg/theatronmc">Discord</a>
+      </nav>
+      <nav aria-labelledby="footer-theatron">
+        <h2 id="footer-theatron">Theatron</h2>
+        <a href="https://theatronmc.com">theatronmc.com</a>
+      </nav>
+    </div>
+    <p class="legal">{t("theatron.footerDisclaimer", { year })}</p>
+  </div>
+  <Image src={skyline} alt="" width={1920} class="skyline" loading="lazy" />
+</footer>
+
+<style>
+  .site-footer {
+    --footer-fg: #f8f7f4;
+    --footer-muted: #aeb4c2;
+    --footer-accent: #a7f06f;
+
+    position: relative;
+    z-index: 8;
+    overflow: hidden;
+    margin-block-start: 4rem;
+    background: #0b0c10;
+    color: var(--footer-fg);
+  }
+
+  .inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 3rem;
+    padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 4vw, 4rem) 3rem;
+  }
+
+  .lead {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+
+  .lead p {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--footer-muted);
+    font-size: var(--sl-text-base);
+    line-height: 1.65;
+  }
+
+  .columns {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  nav {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.7rem;
+  }
+
+  h2 {
+    margin: 0 0 0.35rem;
+    color: var(--footer-muted);
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  nav a {
+    color: var(--footer-fg);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--footer-accent);
+  }
+
+  .legal {
+    margin: 0;
+    color: var(--footer-muted);
+    font-size: var(--sl-text-xs);
+    line-height: 1.6;
+  }
+
+  .skyline {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block-start: -2rem;
+    mask-image: linear-gradient(to bottom, transparent, black 40%);
+    opacity: 0.48;
+  }
+
+  @media (width >= 48rem) {
+    .columns {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (width >= 64rem) {
+    .inner {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .legal {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
