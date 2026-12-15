@@ -9,5 +9,7 @@
   "theatron.footerDisclaimer": "© {{year}} Apeyron. Not an official Minecraft product. Not approved by or associated with Mojang.",
   "theatron.sectionDocsSummary": "Create a server, link Minecraft and build your first NPC in Studio.",
   "theatron.sectionSelfHostingSummary": "Explore the Community preview and publish a welcome message in a local world.",
-  "theatron.sectionExtensionsSummary": "Build an extension in Kotlin and plug it into Theatron."
+  "theatron.sectionExtensionsSummary": "Build an extension in Kotlin and plug it into Theatron.",
+  "theatron.homeTitle": "Choose where to start",
+  "theatron.homeDescription": "Theatron connects Studio to a Minecraft Paper server. Choose the path that fits what you want to do."
 }

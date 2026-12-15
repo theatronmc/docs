@@ -8,6 +8,8 @@ declare namespace StarlightApp {
     "theatron.sectionDocs": string;
     "theatron.sectionSelfHosting": string;
     "theatron.sectionExtensions": string;
+    "theatron.homeTitle": string;
+    "theatron.homeDescription": string;
     "theatron.sectionDocsSummary": string;
     "theatron.sectionSelfHostingSummary": string;
     "theatron.sectionExtensionsSummary": string;

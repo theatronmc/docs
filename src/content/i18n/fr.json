@@ -9,5 +9,7 @@
   "theatron.footerDisclaimer": "© {{year}} Apeyron. Ce n’est pas un produit Minecraft officiel. Non approuvé par Mojang ni associé à Mojang.",
   "theatron.sectionDocsSummary": "Créez un serveur, reliez Minecraft et créez votre premier PNJ dans Studio.",
   "theatron.sectionSelfHostingSummary": "Explorez la Community preview et publiez un message de bienvenue dans un monde local.",
-  "theatron.sectionExtensionsSummary": "Créez une extension en Kotlin et branchez-la à Theatron."
+  "theatron.sectionExtensionsSummary": "Créez une extension en Kotlin et branchez-la à Theatron.",
+  "theatron.homeTitle": "Choisissez par où commencer",
+  "theatron.homeDescription": "Theatron relie Studio à un serveur Minecraft Paper. Choisissez le parcours qui correspond à votre objectif."
 }

@@ -14,7 +14,11 @@ const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
 }));
 ---
 
-<section>
+<section class="sections">
+  <header>
+    <h2>{t("theatron.homeTitle")}</h2>
+    <p>{t("theatron.homeDescription")}</p>
+  </header>
   <div class="section-cards">
     <SectionCard href={docs.href} title={docs.title} summary={docs.summary} icon={docsIcon} />
     <SectionCard
@@ -33,13 +37,44 @@ const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
 </section>
 
 <style>
-  .section-cards {
-    position: relative;
+  .sections {
+    --space: clamp(4rem, 10vw, 7rem);
+
     display: grid;
-    gap: 1rem;
+    gap: 2.5rem;
     inline-size: min(100% - 3rem, var(--sl-content-width));
     margin-inline: auto;
-    padding-block: clamp(4rem, 10vw, 8rem);
+    padding-block: calc(var(--space) - 1rem) var(--space);
+  }
+
+  header {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--fg);
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    max-inline-size: 40rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.65;
+  }
+
+  .section-cards {
+    display: grid;
+    gap: 1rem;
   }
 
   @media (width >= 50rem) {
