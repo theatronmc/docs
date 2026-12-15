@@ -1,9 +1,12 @@
 import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
+import { applySeoHead } from "./lib/seo";
 import { sectionOfPath } from "./lib/sections";
 
-/** Show only the sidebar of the section that the current page belongs to. */
+/** Complete the page head, then show only the sidebar of the section that the page belongs to. */
 export const onRequest = defineRouteMiddleware((context) => {
   const { starlightRoute } = context.locals;
+  applySeoHead(starlightRoute, context);
+
   const current = sectionOfPath(context.url.pathname);
   if (current === undefined) return;
 
