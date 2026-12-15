@@ -1,7 +1,5 @@
 ---
 import { SECTIONS } from "../lib/sections";
-import { Image } from "astro:assets";
-import stage from "../assets/home-stage.webp";
 import docsIcon from "../assets/section-docs.webp";
 import selfHostingIcon from "../assets/section-self-hosting.webp";
 import extensionsIcon from "../assets/section-extensions.webp";
@@ -16,10 +14,7 @@ const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
 }));
 ---
 
-<section class="sections">
-  <div class="backdrop">
-    <Image src={stage} alt="" width={2560} loading="lazy" />
-  </div>
+<section>
   <div class="section-cards">
     <SectionCard href={docs.href} title={docs.title} summary={docs.summary} icon={docsIcon} />
     <SectionCard
@@ -38,34 +33,6 @@ const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
 </section>
 
 <style>
-  .sections {
-    position: relative;
-    overflow: hidden;
-    margin: 1rem;
-    border-radius: var(--radius);
-    background: #151821;
-  }
-
-  .backdrop {
-    position: absolute;
-    inset: 0;
-    opacity: 0.7;
-  }
-
-  .backdrop img {
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-    object-position: center top;
-  }
-
-  .backdrop::after {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgb(15 17 22 / 24%), #151821 75%);
-    content: "";
-  }
-
   .section-cards {
     position: relative;
     display: grid;
