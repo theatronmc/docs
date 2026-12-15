@@ -1,0 +1,67 @@
+---
+title: Flow
+description: L'idea alla base di Flow, il grafo di regole di Theatron. Tratta il Flow Book, i nodi, gli stati della storia e le pagine.
+sidebar:
+  order: 2
+sourceHash: 072d66b676f7
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Flow è il posto dove descrivi cosa succede nel tuo mondo. Un trigger avvia una regola, e i nodi che colleghi decidono cosa succede dopo. Una regola si legge come una frase: quando succede una cosa, ne fai un'altra.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Una pagina Flow con un trigger, una condizione e due azioni collegati."
+  file="src/assets/media/flow-page-overview.png"
+/>
+
+## Capitoli e pagine
+
+Il tuo Flow è un libro. Il Flow Book contiene capitoli, e ogni capitolo contiene pagine. Una pagina è un insieme di nodi collegati. Dai a ogni pagina un solo compito, come una quest o il comportamento di un NPC.
+
+Le connessioni non attraversano mai le pagine. Per far partire qualcosa su un'altra pagina, usa un trigger che vi fa riferimento, come **Quest completata**.
+
+Seleziona **Salva pagina** per salvare. Una pagina salvata è una [bozza](/it/concepts/drafts-and-publishing/) finché non la pubblichi. Se una pagina ha un riferimento non valido, puoi comunque salvarla, ma non puoi pubblicarla.
+
+## Nodi
+
+Seleziona **Aggiungi nodo** per aprire l'elenco. I nodi sono divisi in gruppi:
+
+| Gruppo                                   | Cosa contiene                                                                                                                                                                                         |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Trigger**                              | Qualcosa che fa un giocatore o che succede nel mondo, come **Giocatore entra**, **Clic destro** su un NPC, **Oggetto raccolto**, **Blocco rotto**, **Ingresso in una regione** o **Giocatore muore**. |
+| **NPC**                                  | Un personaggio, il suo posto e i suoi dialoghi.                                                                                                                                                       |
+| **Condizioni**                           | Domande con risposta sì o no: **Condizione**, **Se / Altrimenti**, **Tutte vere**, **Almeno una vera** e **Inverti risultato**.                                                                       |
+| **Azioni**                               | Cose che succedono, come **Invia messaggio**, **Dai oggetto**, **Dai esperienza**, **Teletrasporta giocatore**, **Apri dialogo** ed **Esegui comando**.                                               |
+| **Dati**                                 | Valori che gli altri nodi leggono.                                                                                                                                                                    |
+| **Quest**, **Obiettivi**, **Ricompense** | I pezzi di una quest. Vedi le [quest](/it/creating-worlds/quests/).                                                                                                                                   |
+
+Trascina dal punto a destra di un nodo al punto a sinistra del successivo. Le azioni vengono eseguite nell'ordine in cui le colleghi. **Se / Altrimenti** accetta un trigger e una **Condizione** sullo stesso ingresso, e prosegue sul ramo **Vero** o **Falso**.
+
+## Stati della storia
+
+Uno stato della storia è qualcosa che la tua storia ricorda. Le pagine lo leggono e lo cambiano, e un trigger può partire quando uno cambia.
+
+Ogni stato della storia ha un tipo:
+
+- **Sì / No**
+- **Numero intero**
+- **Numero decimale**
+- **Elenco**, un insieme di valori con nome
+
+Ognuno ha anche un ambito che decide chi lo condivide:
+
+- **Per giocatore.** Ogni giocatore ha il proprio valore. Usalo per i progressi, come "ha parlato con la guardia".
+- **Condivisa in tutto il server.** Un solo valore per tutti. Usalo per fatti condivisi, come "il ponte è stato riparato".
+
+Uno stato della storia può partire da un valore che scegli tu. L'azione **Cambia stato della storia** imposta un valore o aggiunge una quantità. Il nodo **Condizione** confronta uno stato della storia con un valore. Gestisci gli stati della storia nel catalogo degli stati della storia, dove puoi anche reimpostare i valori salvati.
+
+## Da dove arrivano i nodi
+
+I nodi che vedi dipendono dal tuo server. Alcuni nodi richiedono una funzione che il tuo server non ha ancora, oppure arrivano da un'[estensione](/it/extensions/overview/) che hai installato. Studio tiene un nodo così nella tua bozza, ma non puoi pubblicarlo finché il tuo server non può eseguirlo.
+
+## Vedi anche
+
+- [Basi di Flow](/it/creating-worlds/flow-basics/), la tua prima regola
+- [NPC e dialoghi](/it/creating-worlds/npcs-and-dialogue/), conversazioni che leggono gli stati della storia

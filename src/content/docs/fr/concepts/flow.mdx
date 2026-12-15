@@ -1,0 +1,67 @@
+---
+title: Flow
+description: L'idée derrière Flow, le graphe de règles de Theatron. Couvre le Flow Book, les nœuds, les états du récit et les pages.
+sidebar:
+  order: 2
+sourceHash: 072d66b676f7
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Flow est l'endroit où vous décrivez ce qui se passe dans votre monde. Un déclencheur démarre une règle, et les nœuds que vous reliez décident de la suite. Une règle se lit comme une phrase : quand une chose arrive, en faire une autre.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Une page Flow avec un déclencheur, une condition et deux actions reliés."
+  file="src/assets/media/flow-page-overview.png"
+/>
+
+## Chapitres et pages
+
+Votre Flow est un livre. Le Flow Book contient des chapitres, et chaque chapitre contient des pages. Une page est un ensemble de nœuds reliés. Gardez une seule tâche par page, comme une quête ou le comportement d'un PNJ.
+
+Les connexions ne traversent jamais les pages. Pour démarrer quelque chose sur une autre page, utilisez un déclencheur qui s'y réfère, comme **Quest completed**.
+
+Sélectionnez **Save page** pour enregistrer. Une page enregistrée est un [brouillon](/fr/concepts/drafts-and-publishing/) jusqu'à ce que vous la publiiez. Si une page contient une référence invalide, vous pouvez quand même l'enregistrer, mais vous ne pouvez pas publier.
+
+## Nœuds
+
+Sélectionnez **Add node** pour ouvrir la liste. Les nœuds sont rangés en groupes :
+
+| Groupe                                 | Contenu                                                                                                                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Trigger**                            | Quelque chose que fait un joueur ou qui arrive dans le monde, comme **Player join**, **Right click** sur un PNJ, **Item pickup**, **Block break**, **Region enter** ou **Player dies**. |
+| **NPC**                                | Un personnage, son emplacement et ses dialogues.                                                                                                                                        |
+| **Conditions**                         | Des questions dont la réponse est oui ou non : **Condition**, **If / Else**, **All true**, **At least one true** et **Invert result**.                                                  |
+| **Actions**                            | Des choses qui se produisent, comme **Send message**, **Give item**, **Give experience**, **Teleport player**, **Open dialogue** et **Run command**.                                    |
+| **Data**                               | Des valeurs que d'autres nœuds lisent.                                                                                                                                                  |
+| **Quest**, **Objectives**, **Rewards** | Les éléments d'une quête. Consultez les [quêtes](/fr/creating-worlds/quests/).                                                                                                          |
+
+Faites glisser depuis le point à droite d'un nœud jusqu'au point à gauche du suivant. Les actions s'exécutent dans l'ordre où vous les reliez. **If / Else** prend un déclencheur et une **Condition** sur la même entrée, puis continue sur la branche **True** ou **False**.
+
+## États du récit
+
+Un état du récit est quelque chose dont votre histoire se souvient. Les pages le lisent et le modifient, et un déclencheur peut démarrer quand l'un d'eux change.
+
+Chaque état du récit a un type :
+
+- **Yes / No**
+- **Whole number**
+- **Decimal number**
+- **List**, un ensemble de valeurs nommées
+
+Chacun a aussi une portée qui décide qui le partage :
+
+- **Per player.** Chaque joueur a sa propre valeur. Utilisez-la pour la progression, comme « a parlé au garde ».
+- **Shared across the server.** Une seule valeur pour tous. Utilisez-la pour les faits partagés, comme « le pont est réparé ».
+
+Un état du récit peut démarrer à une valeur que vous choisissez. L'action **Change story state** définit une valeur ou ajoute une quantité. Le nœud **Condition** compare un état du récit à une valeur. Vous gérez les états du récit dans le catalogue des états du récit, où vous pouvez aussi réinitialiser les valeurs enregistrées.
+
+## Origine des nœuds
+
+Les nœuds que vous voyez dépendent de votre serveur. Certains nœuds demandent une fonctionnalité que votre serveur n'a pas encore, ou viennent d'une [extension](/fr/extensions/overview/) que vous avez installée. Studio garde un tel nœud dans votre brouillon, mais vous ne pouvez pas le publier tant que votre serveur ne sait pas l'exécuter.
+
+## Voir aussi
+
+- [Bases de Flow](/fr/creating-worlds/flow-basics/), votre première règle
+- [PNJ et dialogues](/fr/creating-worlds/npcs-and-dialogue/), des conversations qui lisent les états du récit

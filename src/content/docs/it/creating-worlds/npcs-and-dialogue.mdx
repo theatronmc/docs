@@ -1,0 +1,74 @@
+---
+title: NPC e dialoghi
+description: Imposta aspetto, movimento e combattimento di un personaggio, e scrivi un dialogo con risposte e condizioni.
+sidebar:
+  order: 1
+sourceHash: 26e5282b6fa8
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Un personaggio trasforma un posto da costruire in un posto dove vive qualcuno. Per una prima guida, vedi [crea il tuo primo NPC](/it/getting-started/first-npc/).
+
+## Crea personaggi
+
+Sulla [mappa](/it/creating-worlds/map/), lo strumento **NPC** piazza un personaggio dove clicchi. Per riempire invece un'intera area di abitanti, aggiungi una **Popolazione** a una [regione](/it/creating-worlds/regions/). Apri un personaggio dalla sezione **NPC** per modificarlo.
+
+## Il profilo
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Un profilo NPC completo con tipo, nome, skin, movimento, interazioni e inventario."
+  file="src/assets/media/npc-profile.png"
+/>
+
+| Impostazione | Cosa fa                                                                                                                                                             |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tipo di NPC  | La specie del personaggio. Cerca nell'elenco.                                                                                                                       |
+| Nome         | Un nome che i giocatori possono ripetere, come Greta o il vecchio Bruno. Evita segnaposto come `NPC_01`.                                                            |
+| Skin         | La skin di un giocatore Minecraft, tramite nome utente, oppure una del catalogo. Cerca nel catalogo per nome o categoria.                                           |
+| Movimento    | **Fermo**, **Vaga** o **Pattuglia**. Chi vaga ha un raggio in blocchi. Una pattuglia segue un percorso che disegni tu. Entrambi impostano una velocità e una pausa. |
+| Interazioni  | Cosa succede quando un giocatore parla con il personaggio. Lo costruisci nel Flow del personaggio. Seleziona **Apri il Flow di questo NPC**.                        |
+| Inventario   | Cosa tiene in mano e cosa indossa il personaggio.                                                                                                                   |
+
+Sotto **Properties** puoi aggiungere un contorno luminoso, effetti visivi, suoni e una dimensione diversa. Puoi anche decidere se il personaggio blocca il passaggio, quanta salute ha e se può essere bersagliato o cavalcato. Le opzioni dipendono dal tipo di NPC.
+
+## Combattimento
+
+Un personaggio ha un solo atteggiamento di combattimento: **Pacifico**, **Si difende** o **Caccia**. Un personaggio che caccia nota i bersagli entro una distanza che imposti tu. Puoi anche decidere se il personaggio può essere ferito, se torna dopo essere morto e quanto ci mette.
+
+Un personaggio che appartiene a una Popolazione segue gli ordini della sua regione, a meno che tu non gliene dia di propri.
+
+## Scrivi un dialogo
+
+Un dialogo appartiene a un personaggio. Lo avvia un'azione Flow chiamata **Apri dialogo**. [Crea il tuo primo NPC](/it/getting-started/first-npc/) mostra come collegare i due.
+
+L'editor dei dialoghi costruisce un albero:
+
+- **Messaggio dell’NPC** è ciò che dice il personaggio.
+- **Risposta del giocatore** è una scelta su cui il giocatore può cliccare.
+- **Azione** fa qualcosa quando la conversazione arriva lì.
+- **Condizione** divide la conversazione in **Vero** e **Falso**. Confronta uno [stato della storia](/it/concepts/flow/#stati-della-storia) con un valore, così un personaggio può rispondere in modo diverso quando un giocatore l'ha già aiutato.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Un albero di dialogo con un messaggio dell'NPC, due risposte del giocatore e una condizione."
+  file="src/assets/media/npc-dialogue-editor.png"
+/>
+
+Spostati tra i nodi con i tasti freccia. Puoi esportare un dialogo e importarne uno. Un'importazione sostituisce l'intero dialogo che stai modificando. Puoi salvare un dialogo che ha ancora dei problemi, ma devi risolverli prima di pubblicare.
+
+Tre consigli per il testo:
+
+- **Usa frasi brevi.** I giocatori leggono in chat mentre fanno altro.
+- **Nomina un dettaglio del tuo mondo.** Un luogo o un altro personaggio fa sembrare il server vissuto.
+- **Dai un motivo per tornare.** "Torna quando avrai delle monete" è la quest più piccola che esista.
+
+## Pubblica le tue modifiche
+
+Un personaggio salvato è una bozza. [Pubblica](/it/concepts/drafts-and-publishing/) per mostrarlo in gioco.
+
+## Vedi anche
+
+- [Basi di Flow](/it/creating-worlds/flow-basics/)
+- [Quest](/it/creating-worlds/quests/)

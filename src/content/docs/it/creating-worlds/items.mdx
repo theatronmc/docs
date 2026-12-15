@@ -1,0 +1,103 @@
+---
+title: Oggetti personalizzati
+description: Crea un oggetto con un aspetto, una ricetta e delle meccaniche tutte sue, e pubblicalo sul tuo server.
+sidebar:
+  order: 4
+sourceHash: 7b077cc0bd01
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Un oggetto personalizzato ha un nome, un aspetto, una ricetta facoltativa e delle meccaniche facoltative. Apri **Oggetti** in Studio per vedere il tuo catalogo. Solo gli admin del workspace possono creare o modificare gli oggetti.
+
+## Il catalogo
+
+Il catalogo elenca i tuoi oggetti personalizzati. Cerca per nome, filtra per rarità (**Nessuna**, **Comune**, **Non comune**, **Raro** o **Epico**) e passa tra **Tutti**, **Creati** e **Riscattati**. Un oggetto non ancora pubblicato lo segnala.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Il catalogo degli oggetti con alcuni oggetti, la casella di ricerca e il filtro per rarità."
+  file="src/assets/media/items-catalog.png"
+/>
+
+## Crea un oggetto
+
+Scegli **Crea oggetto**. L'editor ha tre passaggi.
+
+### Aspetto
+
+| Campo                 | Cosa fa                                                              |
+| --------------------- | -------------------------------------------------------------------- |
+| **Nome**              | Ciò che vedono i giocatori.                                          |
+| **Base Minecraft**    | L'oggetto Minecraft su cui si basa il tuo oggetto.                   |
+| **Pila massima**      | Quanti ne entrano in uno slot.                                       |
+| **Descrizione**       | Il testo che i giocatori leggono sull'oggetto.                       |
+| **File dell'aspetto** | Carica uno **ZIP**, oppure un modello **JSON + PNG** con le texture. |
+
+Le texture sono file PNG fino a 2 MB, e un modello accetta fino a 32 immagini. Studio conserva tutte le texture del modello e ignora i cambi di texture condizionali. Ti elenca quelle che ha ignorato. Usa l'anteprima per ruotare e ingrandire il risultato. Nell'elenco delle texture, ognuna ha lo stato **Pronta** oppure **Mancante**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Il passaggio Aspetto con l'anteprima 3D e l'elenco delle texture."
+  file="src/assets/media/items-appearance.png"
+/>
+
+### Creazione
+
+Disponi gli ingredienti su una griglia fino a 3 per 3, come in un banco da lavoro, e imposta quanti oggetti produce la ricetta. Un oggetto non ha bisogno di una ricetta. Senza, i giocatori possono comunque ottenerlo con i comandi e le ricompense. Studio controlla la ricetta prima del salvataggio. Un oggetto non può usare sé stesso come ingrediente, e nemmeno un oggetto personalizzato che non è sul server può esserlo.
+
+### Gameplay
+
+Aggiungi delle meccaniche per dare un comportamento all'oggetto. Vedi le [meccaniche](#meccaniche).
+
+Scegli **Salva le modifiche**. Un nuovo oggetto arriva sul server quando lo [pubblichi](/it/concepts/drafts-and-publishing/). Nel catalogo, **Aggiungi al server** e **Rimuovi dal server** decidono se l'oggetto fa parte della prossima pubblicazione.
+
+## Meccaniche
+
+Scegli **Aggiungi meccanica** e seleziona dall'elenco. L'elenco può cambiare da un server all'altro. Se Studio segna una meccanica come da correggere, correggila e riconvalidala.
+
+| Meccanica                 | Quando si attiva                                      | Cosa fa                                                                   |
+| ------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Attacco**               | Clic sinistro, mano principale                        | Un colpo singolo o un colpo ad area.                                      |
+| **Colpo ad area**         | Clic sinistro, mano principale                        | Colpisce i bersagli davanti al giocatore.                                 |
+| **Effetto al colpo**      | Dopo un colpo che infligge danno                      | Applica veleno, lentezza, debolezza, avvizzimento, cecità o luminescenza. |
+| **Contraccolpo al colpo** | Dopo un colpo che infligge danno                      | Respinge il bersaglio.                                                    |
+| **Fulmine**               | Clic destro mirando a un blocco                       | Richiama un fulmine sul blocco.                                           |
+| **Proiettile**            | Clic destro, mano principale                          | Lancia un proiettile semplice o esplosivo.                                |
+| **Affondo caricato**      | Clic destro per caricare, clic sinistro per l'affondo | Un affondo in linea retta con un tempo di carica.                         |
+| **Sanguinamento**         | Dopo un colpo che infligge danno                      | Danno nel tempo.                                                          |
+| **Combo**                 | Dopo colpi consecutivi sullo stesso bersaglio         | Concatena i colpi e respinge il bersaglio.                                |
+| **Vampirismo**            | Dopo un colpo che infligge danno                      | Recupera salute.                                                          |
+| **Scavo ad area**         | Quando il giocatore rompe un blocco                   | Scava i blocchi intorno.                                                  |
+| **Raccolta e riseminata** | Clic destro su un blocco                              | Raccoglie i raccolti e può riseminarli.                                   |
+
+Ogni meccanica ha i suoi campi, come portata, danno, durata e **Ricarica**.
+
+## Oggetti ufficiali
+
+Un oggetto con il badge **Oggetto ufficiale** è una copia bloccata di un oggetto del catalogo di Theatron. Le sue meccaniche sono le stesse su ogni server. Solo il nome, lo stile del nome e la ricetta sono tuoi.
+
+## Dai un oggetto a un giocatore
+
+Nell'editor, scegli **Copia il comando** per copiare questo comando:
+
+```text
+/theatron give <player> <item> 1
+```
+
+Eseguilo nel gioco o nella console dopo aver pubblicato l'oggetto.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="L'oggetto personalizzato nella mano di un giocatore nel gioco, con nome e descrizione ben visibili."
+  file="src/assets/media/items-in-game.png"
+/>
+
+## Giocatori Bedrock
+
+Gli oggetti personalizzati si vedono per i [giocatori Bedrock](/it/managing-servers/server-settings/#giocatori-bedrock). I nuovi oggetti compaiono dopo il riavvio del server.
+
+## Vedi anche
+
+- [Bozze e pubblicazione](/it/concepts/drafts-and-publishing/#pacchetti-di-risorse), come le texture arrivano ai giocatori
+- [Impostazioni del server](/it/managing-servers/server-settings/), dove carichi un pacchetto di risorse completo

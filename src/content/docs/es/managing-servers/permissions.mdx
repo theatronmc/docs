@@ -1,0 +1,58 @@
+---
+title: Permisos
+description: Gestiona roles del servidor, rutas y preajustes en Studio y mantenlos sincronizados con LuckPerms en tu servidor.
+sidebar:
+  order: 3
+sourceHash: ae21ac9740fc
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Abre **Permissions** en Studio para decidir quién puede hacer qué en tu servidor. Creas los roles en un borrador y Theatron los aplica mediante [LuckPerms](https://luckperms.net/), un plugin de permisos que tu servidor necesita. Sin él, Studio dice que la gestión de permisos no está disponible.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La página Permissions con la lista de roles del servidor y el editor de roles."
+  file="src/assets/media/permissions-roles.png"
+/>
+
+## Roles del servidor
+
+Un rol del servidor es un conjunto de permisos con nombre. Selecciona **New role** y define:
+
+- **Role name**
+- **Inherits from**, para tomar todos los permisos de otro rol
+- **Default role**, que reciben automáticamente los jugadores nuevos
+
+El editor de roles tiene cuatro secciones: **General**, **Permissions**, **Appearance** y **Advanced**. La lista muestra el peso de cada rol y cuántos permisos contiene.
+
+En **Permissions**, cada permiso es **Allow** o **Deny**. Puedes limitar un permiso a un contexto o a una fecha. Studio marca los permisos críticos y los que un rol hereda, y lista los comodines que usa un rol.
+
+## Rutas
+
+Una ruta es una lista ordenada de roles por los que avanzan los jugadores. Selecciona **New track**, ponle nombre y elige los roles en el orden de ascenso. Después puedes ascender o descender a un jugador un paso cada vez.
+
+## Preajustes
+
+**Presets** añade a tu borrador un conjunto listo de roles y rutas. Un preajuste que necesita algo que tu servidor no tiene se marca como no disponible.
+
+## Mantén la sincronía con el servidor
+
+Studio compara tu borrador con lo que se ejecuta en el servidor y te dice qué hacer:
+
+| Mensaje                             | Qué hacer                                                                                                      |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| An existing configuration was found | Selecciona **Import configuration**. Importar lee roles, rutas y asignaciones y no cambia nada en el servidor. |
+| Sync never completed                | Selecciona **Sync from server**. No puedes publicar hasta que Theatron haya leído la configuración actual.     |
+| Repair required                     | Selecciona **Inspect and repair**. Los cambios se pausan hasta que todo vuelva a ser coherente.                |
+| Theatron and the server are in sync | Nada. Selecciona **Refresh from server** después de cambiar permisos fuera de Theatron.                        |
+
+Las importaciones, las actualizaciones y las reparaciones se ejecutan en segundo plano, así que puedes seguir trabajando.
+
+## Retirar un rol
+
+Selecciona **Retire** en un rol para quitarlo. Studio muestra a cuántos jugadores, roles hijos y rutas afecta. Después mueves a esos jugadores a otro rol o les quitas el acceso. **Delete role** quita el rol de tu borrador junto con sus referencias en rutas y herencia, y no vuelve a enlazar otros roles. No puedes retirar el rol predeterminado. Elige antes otro rol predeterminado.
+
+## Publicar
+
+Publica los cambios de permisos como cualquier otro cambio. Consulta [borradores y publicación](/es/concepts/drafts-and-publishing/).

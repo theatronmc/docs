@@ -1,0 +1,74 @@
+---
+title: PNJ y diálogos
+description: Configura el aspecto, el movimiento y el combate de un personaje, y escribe un diálogo con respuestas y condiciones.
+sidebar:
+  order: 1
+sourceHash: 26e5282b6fa8
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Un personaje convierte un lugar para construir en un lugar donde vive alguien. Para un primer recorrido, consulta [crea tu primer PNJ](/es/getting-started/first-npc/).
+
+## Crear personajes
+
+En el [mapa](/es/creating-worlds/map/), la herramienta **NPC** coloca un personaje donde haces clic. Para llenar de habitantes un área entera, añade una **Population** a una [región](/es/creating-worlds/regions/). Abre un personaje desde la sección **NPC** para editarlo.
+
+## El perfil
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Un perfil de PNJ completo con tipo, nombre, skin, movimiento, interacciones e inventario."
+  file="src/assets/media/npc-profile.png"
+/>
+
+| Ajuste       | Qué hace                                                                                                                                      |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| NPC type     | La especie del personaje. Busca en la lista.                                                                                                  |
+| Name         | Un nombre que los jugadores puedan repetir, como Greta o el viejo Bruno. Evita marcadores como `NPC_01`.                                      |
+| Skin         | La skin de un jugador de Minecraft, por nombre de usuario, o una del catálogo. Busca en el catálogo por nombre o categoría.                   |
+| Movement     | **Still**, **Roams** o **Patrol**. Roams tiene un radio en bloques. Patrol sigue una ruta que dibujas. Ambos fijan una velocidad y una pausa. |
+| Interactions | Qué ocurre cuando un jugador habla con el personaje. Lo construyes en el Flow del personaje. Selecciona **Open this NPC's Flow**.             |
+| Inventory    | Lo que el personaje lleva en las manos y puesto.                                                                                              |
+
+En **Properties** puedes añadir un contorno brillante, efectos visuales, sonidos y un tamaño distinto. También puedes decidir si el personaje bloquea el paso, cuánta salud tiene y si se le puede fijar como objetivo o montar. Las opciones dependen del tipo de PNJ.
+
+## Combate
+
+Un personaje tiene una sola postura de combate: **Peaceful**, **Defends itself** o **Hunts**. Un personaje cazador detecta objetivos dentro de un alcance que defines. También puedes decidir si el personaje puede resultar herido, si vuelve después de morir y cuánto tarda.
+
+Un personaje que pertenece a una Population sigue las órdenes de su región, a menos que le des las suyas.
+
+## Escribe un diálogo
+
+Un diálogo pertenece a un personaje. Lo inicia una acción de Flow llamada **Open dialogue**. [Crea tu primer PNJ](/es/getting-started/first-npc/) muestra cómo conectar ambos.
+
+El editor de diálogos construye un árbol:
+
+- **NPC message** es lo que dice el personaje.
+- **Player reply** es una opción en la que el jugador puede hacer clic.
+- **Action** hace algo cuando la conversación llega a ella.
+- **Condition** divide la conversación en **True** y **False**. Compara un [estado de la historia](/es/concepts/flow/#estados-de-la-historia) con un valor, de modo que un personaje puede responder distinto cuando un jugador ya ayudó.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Un árbol de diálogo con un NPC message, dos respuestas del jugador y una condición."
+  file="src/assets/media/npc-dialogue-editor.png"
+/>
+
+Muévete entre nodos con las teclas de flecha. Puedes exportar un diálogo e importar otro. Una importación reemplaza todo el diálogo que estás editando. Puedes guardar un diálogo que aún tiene problemas, pero debes corregirlos antes de publicar.
+
+Tres consejos para el texto:
+
+- **Usa frases cortas.** Los jugadores leen en el chat mientras hacen otra cosa.
+- **Nombra un detalle de tu mundo.** Un lugar u otro personaje hace que el servidor se sienta habitado.
+- **Da un motivo para volver.** "Vuelve cuando tengas monedas" es la misión más pequeña que existe.
+
+## Publica tus cambios
+
+Un personaje guardado es un borrador. [Publica](/es/concepts/drafts-and-publishing/) para mostrarlo en el juego.
+
+## Relacionado
+
+- [Fundamentos de Flow](/es/creating-worlds/flow-basics/)
+- [Misiones](/es/creating-worlds/quests/)

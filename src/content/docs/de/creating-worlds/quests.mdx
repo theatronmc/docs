@@ -1,0 +1,72 @@
+---
+title: Quests
+description: Baue im geführten Editor eine Quest mit Start, Zielen und Belohnungen und verfeinere sie in Flow.
+sidebar:
+  order: 3
+sourceHash: 85bfcc53e562
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Eine Quest gibt Spielern etwas zu tun und etwas zu gewinnen. Du baust sie in einem geführten Editor und kannst sie in [Flow](/de/concepts/flow/) öffnen, wenn du mehr Kontrolle brauchst.
+
+## So funktioniert eine Quest
+
+Eine Quest ist eine Reihe von Regeln, die der Server ständig prüft. Sie ist keine Karte mit dem Aufdruck „Mission angenommen“.
+
+- Sie startet, wenn ihre **Startbedingungen** erfüllt sind.
+- Sie endet, wenn ihre **Endbedingungen** erfüllt sind. Hat die Quest Ziele, endet sie, wenn der Spieler alle abgeschlossen hat.
+- Bedingungen lesen [Story-Zustände](/de/concepts/flow/#story-zustände), die sich ändern, wenn ein Spieler etwas tut. Ein Dialog ändert zum Beispiel einen Story-Zustand, wenn der Spieler die Quest annimmt.
+
+## Eine Quest erstellen
+
+Öffne in Studio **Quests** und wähle **Create Quest**. Gib einen Titel ein. Spieler lesen ihn, er darf also nicht leer sein.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Der Quest-Editor mit Titel, Startbedingungen, zwei Zielen und einer Belohnung."
+  file="src/assets/media/quests-editor.png"
+/>
+
+### Wann sie startet
+
+**When it starts** listet die Story-Zustände auf, die die Quest aktiv machen. Füge zum Beispiel einen **Yes / No**-Zustand namens „accepted the quest“ hinzu, der am Anfang aus ist. Schalte ihn dann in einem Dialog oder mit einer Regel ein, wenn der Spieler annimmt.
+
+### Ziele
+
+**Objectives** sind das, was der Spieler sieht und tut. Füge nur den Fortschritt hinzu, den der Spieler sehen muss. Wähle einen Typ:
+
+| Typ                     | Abgeschlossen, wenn                                       |
+| ----------------------- | --------------------------------------------------------- |
+| **Talk to an NPC**      | Der Spieler mit dem gewählten NPC interagiert.            |
+| **Reach a location**    | Der Spieler eine Region oder einen Ort erreicht.          |
+| **Defeat enemies**      | Der Spieler die festgelegte Anzahl einer Kreatur besiegt. |
+| **Check a story state** | Der gewählte Story-Zustand wahr wird.                     |
+
+Jedes Ziel hat einen Namen und einen Text für den Spieler. Mit den Verschieben-Schaltflächen bringst du sie in Reihenfolge.
+
+Hat eine Quest keine Ziele, bleibt sie auf dem Bildschirm sichtbar, bis sie abgeschlossen ist. In diesem Fall legt **Text shown in the HUD** die Zeile fest, die Spieler sehen. Lässt du ihn leer, sehen Spieler den Quest-Titel.
+
+### Wann sie endet
+
+**When it ends** listet die Story-Zustände auf, die die Quest beenden. Gibt es Ziele, endet die Quest, wenn alle abgeschlossen sind.
+
+### Belohnungen
+
+**Rewards** sind das, was der Spieler erhält. Wähle **Minecraft item** mit einer Menge oder **Experience** in Punkten oder Stufen. Eine Quest kann eine Erfahrungsbelohnung haben oder gar keine Belohnung. Spieler erhalten die Belohnungen beim Ende der Quest in der angezeigten Reihenfolge.
+
+Studio sagt dir vor dem Veröffentlichen, was fehlt, zum Beispiel der Name eines Ziels oder das Item einer Belohnung.
+
+## In Flow verfeinern
+
+Wähle **Open in Flow**, um die Quest als Knoten zu sehen. Eine Quest mit fortgeschrittenen Formen bearbeitest du nur in Flow, der geführte Editor zeigt sie dann schreibgeschützt. In Flow startet der Trigger **Quest completed** Folgen, wenn eine Quest endet, auch von einer anderen Seite aus.
+
+<MediaPlaceholder
+  kind="video"
+  title="Im Spiel nimmt ein Spieler eine Quest an, schließt ein Ziel ab und erhält die Belohnung."
+  file="src/assets/media/quests-in-game.mp4"
+/>
+
+## Grenzen
+
+Quests gehören zum gesamten Flow. Eine Quest, die Knoten von mehreren Seiten nutzt, kann nur aus Flow entfernt werden.

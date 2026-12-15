@@ -1,0 +1,103 @@
+---
+title: Objetos personalizados
+description: Crea un objeto con su propio aspecto, receta y mecánicas, y publica el objeto en tu servidor.
+sidebar:
+  order: 4
+sourceHash: 7b077cc0bd01
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Un objeto personalizado tiene un nombre, un aspecto, una receta opcional y mecánicas opcionales. Abre **Items** en Studio para ver tu catálogo. Solo los administradores del espacio de trabajo pueden crear o editar objetos.
+
+## El catálogo
+
+El catálogo lista tus objetos personalizados. Busca por nombre, filtra por rareza (**None**, **Common**, **Uncommon**, **Rare** o **Epic**) y cambia entre **All**, **Created** y **Redeemed**. Un objeto que aún no está publicado lo indica.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="El catálogo de objetos con algunos objetos, el cuadro de búsqueda y el filtro de rareza."
+  file="src/assets/media/items-catalog.png"
+/>
+
+## Crea un objeto
+
+Selecciona **Create item**. El editor tiene tres pasos.
+
+### Aspecto
+
+| Campo                | Qué hace                                                    |
+| -------------------- | ----------------------------------------------------------- |
+| **Name**             | Lo que ven los jugadores.                                   |
+| **Base Minecraft**   | El objeto de Minecraft sobre el que se construye tu objeto. |
+| **Max stack**        | Cuántos caben en una casilla.                               |
+| **Description**      | El texto que leen los jugadores en el objeto.               |
+| **Appearance files** | Sube un **ZIP**, o un modelo **JSON + PNG** con texturas.   |
+
+Las texturas son archivos PNG de hasta 2 MB, y un modelo acepta hasta 32 imágenes. Studio conserva todas las texturas del modelo e ignora los cambios condicionales de textura. Te muestra una lista de los que ignoró. Usa la vista previa para girar y acercar el resultado. La lista de texturas indica cuáles están **Ready** y cuáles están **Missing**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="El paso Appearance con la vista previa 3D y la lista de texturas."
+  file="src/assets/media/items-appearance.png"
+/>
+
+### Fabricación
+
+Coloca ingredientes en una cuadrícula de hasta 3 por 3, como en una mesa de fabricación, y fija cuántos objetos produce la receta. Un objeto no necesita receta. Sin ella, los jugadores aún pueden obtenerlo con comandos y recompensas. Studio comprueba la receta antes de guardar. Un objeto no puede usarse a sí mismo como ingrediente, y un objeto personalizado que no está en el servidor tampoco puede ser un ingrediente.
+
+### En el juego
+
+Añade mecánicas para dar un comportamiento al objeto. Consulta las [mecánicas](#mecánicas).
+
+Selecciona **Save changes**. Un objeto nuevo llega al servidor cuando [publicas](/es/concepts/drafts-and-publishing/). En el catálogo, **Add to server** y **Remove from server** deciden si el objeto forma parte de la próxima publicación.
+
+## Mecánicas
+
+Selecciona **Add mechanic** y elige de la lista. La lista puede variar entre servidores. Si Studio marca una mecánica como que necesita una corrección, corrígela y vuelve a validar.
+
+| Mecánica                | Cuándo se ejecuta                                      | Qué hace                                                          |
+| ----------------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
+| **Attack**              | Clic izquierdo, mano principal                         | Un golpe único o un barrido de área.                              |
+| **Area sweep**          | Clic izquierdo, mano principal                         | Golpea a los objetivos que están delante del jugador.             |
+| **On-hit effect**       | Tras un golpe que causa daño                           | Aplica veneno, lentitud, debilidad, wither, ceguera o resplandor. |
+| **On-hit knockback**    | Tras un golpe que causa daño                           | Empuja al objetivo hacia atrás.                                   |
+| **Lightning**           | Clic derecho apuntando a un bloque                     | Lanza un rayo sobre el bloque.                                    |
+| **Projectile**          | Clic derecho, mano principal                           | Lanza un proyectil simple o explosivo.                            |
+| **Charged thrust**      | Clic derecho para cargar, clic izquierdo para embestir | Una estocada recta con un tiempo de carga.                        |
+| **Bleeding**            | Tras un golpe que causa daño                           | Daño con el tiempo.                                               |
+| **Combo**               | Tras golpes consecutivos al mismo objetivo             | Encadena golpes y empuja al objetivo hacia atrás.                 |
+| **Life leech**          | Tras un golpe que causa daño                           | Recupera salud.                                                   |
+| **Area mining**         | Cuando el jugador rompe un bloque                      | Excava los bloques de alrededor.                                  |
+| **Harvest and replant** | Clic derecho sobre un bloque                           | Cosecha cultivos y puede volver a plantar.                        |
+
+Cada mecánica tiene sus propios campos, como alcance, daño, duración y **Cooldown**.
+
+## Objetos oficiales
+
+Un objeto con la insignia **Official item** es una copia bloqueada de un objeto del catálogo de Theatron. Sus mecánicas son las mismas en todos los servidores. Solo el nombre, el estilo del nombre y la receta son tuyos.
+
+## Da un objeto a un jugador
+
+En el editor, selecciona **Copy command** para copiar este comando:
+
+```text
+/theatron give <player> <item> 1
+```
+
+Ejecútalo en el juego o en la consola después de publicar el objeto.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="El objeto personalizado en la mano de un jugador en el juego, con su nombre y descripción visibles."
+  file="src/assets/media/items-in-game.png"
+/>
+
+## Jugadores de Bedrock
+
+Los objetos personalizados se muestran a los [jugadores de Bedrock](/es/managing-servers/server-settings/#jugadores-de-bedrock). Los objetos nuevos aparecen tras reiniciar el servidor.
+
+## Relacionado
+
+- [Borradores y publicación](/es/concepts/drafts-and-publishing/#paquetes-de-recursos), cómo llegan las texturas a los jugadores
+- [Ajustes del servidor](/es/managing-servers/server-settings/), donde subes un paquete de recursos completo

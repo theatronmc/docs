@@ -1,0 +1,74 @@
+---
+title: NPCs und Dialoge
+description: Richte Aussehen, Bewegung und Kampf eines Charakters ein und schreibe einen Dialog mit Antworten und Bedingungen.
+sidebar:
+  order: 1
+sourceHash: 26e5282b6fa8
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Ein Charakter macht aus einem Ort zum Bauen einen Ort, an dem jemand lebt. Eine erste Anleitung findest du unter [Deinen ersten NPC bauen](/de/getting-started/first-npc/).
+
+## Charaktere erstellen
+
+Auf der [Karte](/de/creating-worlds/map/) platziert das Werkzeug **NPC** einen Charakter dort, wo du klickst. Um stattdessen ein ganzes Gebiet mit Bewohnern zu füllen, füge einer [Region](/de/creating-worlds/regions/) eine **Population** hinzu. Öffne einen Charakter im Bereich **NPC**, um ihn zu bearbeiten.
+
+## Das Profil
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Ein vollständiges NPC-Profil mit Typ, Name, Skin, Bewegung, Interaktionen und Inventar."
+  file="src/assets/media/npc-profile.png"
+/>
+
+| Einstellung  | Was sie bewirkt                                                                                                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NPC type     | Die Art des Charakters. Durchsuche die Liste.                                                                                                                                     |
+| Name         | Ein Name, den Spieler wiederholen können, etwa Greta oder der alte Bruno. Vermeide Platzhalter wie `NPC_01`.                                                                      |
+| Skin         | Der Skin eines Minecraft-Spielers, per Benutzername, oder einer aus dem Katalog. Durchsuche den Katalog nach Name oder Kategorie.                                                 |
+| Movement     | **Still**, **Roams** oder **Patrol**. Beim Umherstreifen legst du einen Radius in Blöcken fest. Eine Patrouille folgt einer Route, die du zeichnest. Beide haben Tempo und Pause. |
+| Interactions | Was passiert, wenn ein Spieler den Charakter anspricht. Du baust es im Flow des Charakters: Wähle **Open this NPC's Flow**.                                                       |
+| Inventory    | Was der Charakter hält und trägt.                                                                                                                                                 |
+
+Unter **Properties** kannst du einen leuchtenden Umriss, visuelle Effekte, Sounds und eine andere Größe hinzufügen. Du kannst auch festlegen, ob der Charakter den Weg versperrt, wie viel Gesundheit er hat und ob man ihn anvisieren oder reiten kann. Die Optionen hängen vom NPC-Typ ab.
+
+## Kampf
+
+Ein Charakter hat eine Kampfhaltung: **Peaceful**, **Defends itself** oder **Hunts**. Ein jagender Charakter bemerkt Ziele innerhalb einer Reichweite, die du festlegst. Du kannst auch bestimmen, ob der Charakter verletzt werden kann, ob er nach seinem Tod zurückkommt und wie lange das dauert.
+
+Ein Charakter, der zu einer Population gehört, folgt den Befehlen seiner Region, solange du ihm keine eigenen gibst.
+
+## Einen Dialog schreiben
+
+Ein Dialog gehört zu einem Charakter. Eine Flow-Aktion namens **Open dialogue** startet ihn. [Deinen ersten NPC bauen](/de/getting-started/first-npc/) zeigt, wie du beides verbindest.
+
+Der Dialog-Editor baut einen Baum:
+
+- **NPC message** ist das, was der Charakter sagt.
+- **Player reply** ist eine Auswahl, die der Spieler anklicken kann.
+- **Action** tut etwas, wenn das Gespräch sie erreicht.
+- **Condition** teilt das Gespräch in **True** und **False**. Sie vergleicht einen [Story-Zustand](/de/concepts/flow/#story-zustände) mit einem Wert, damit ein Charakter anders antworten kann, wenn ein Spieler schon geholfen hat.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Ein Dialogbaum mit einer NPC message, zwei Player replies und einer Condition."
+  file="src/assets/media/npc-dialogue-editor.png"
+/>
+
+Wechsle mit den Pfeiltasten zwischen den Knoten. Du kannst einen Dialog exportieren und einen importieren. Ein Import ersetzt den ganzen Dialog, den du gerade bearbeitest. Du kannst einen Dialog speichern, der noch Probleme hat, aber du musst sie beheben, bevor du veröffentlichst.
+
+Drei Tipps für den Text:
+
+- **Nutze kurze Sätze.** Spieler lesen im Chat, während sie etwas anderes tun.
+- **Nenne ein Detail aus deiner Welt.** Ein Ort oder ein anderer Charakter lässt den Server lebendig wirken.
+- **Gib einen Grund zurückzukommen.** „Komm wieder, wenn du Münzen hast“ ist die kleinste Quest, die es gibt.
+
+## Änderungen veröffentlichen
+
+Ein gespeicherter Charakter ist ein Entwurf. [Veröffentliche](/de/concepts/drafts-and-publishing/), um ihn im Spiel zu zeigen.
+
+## Siehe auch
+
+- [Flow-Grundlagen](/de/creating-worlds/flow-basics/)
+- [Quests](/de/creating-worlds/quests/)

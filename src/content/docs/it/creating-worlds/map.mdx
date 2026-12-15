@@ -1,0 +1,104 @@
+---
+title: La mappa
+description: Piazza NPC, punti di interesse, lo spawn e le regioni su una mappa dal vivo del tuo mondo, e guarda i giocatori muoversi.
+sidebar:
+  order: 0
+sourceHash: b99a78ede232
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+La **Mappa** è il posto dove piazzi le cose nel tuo mondo. Mostra il terreno del tuo server, i giocatori online e tutto ciò che hai piazzato. Ti serve un [server collegato](/it/getting-started/link-minecraft/).
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La mappa di un mondo con la barra degli strumenti, alcuni NPC, una regione e dei giocatori online."
+  file="src/assets/media/map-overview.png"
+/>
+
+## Il terreno
+
+Scegli il mondo in alto: **Mondo principale**, **Nether** o **End**. Studio disegna il terreno che il tuo server ha renderizzato.
+
+- **Genera la mappa** avvia il primo rendering. Un rendering completo può usare molte risorse del server e continua in background, quindi Studio ti chiede di confermare.
+- **Completa la mappa** renderizza le parti che mancano ancora. Se non succede niente, non resta nulla da renderizzare.
+- **Ferma il rendering** annulla un rendering in corso.
+
+I chunk di terreno compaiono appena sono pronti. Se il server è offline, Studio non può mostrare il terreno dal vivo, ma puoi comunque piazzare le cose sulla griglia. Se Studio ti chiede di aggiornare il plugin, aggiorna il plugin Theatron sul tuo server per vedere la mappa dal vivo.
+
+Fai zoom con i controlli o con la rotella, trascina per spostarti e seleziona **Mostra tutto il mondo** per vedere tutto. **Aggiorna la mappa** ricarica la vista.
+
+## Strumenti
+
+Scegli uno strumento dalla barra, poi clicca o disegna sulla mappa.
+
+| Strumento   | Cosa piazza                                                        |
+| ----------- | ------------------------------------------------------------------ |
+| **Muovi**   | Niente. Trascina la mappa e seleziona un elemento per modificarlo. |
+| **NPC**     | Un personaggio che sta qui, fuori da ogni regione.                 |
+| **Punto**   | Un luogo che si annuncia quando arriva un giocatore.               |
+| **Spawn**   | Dove appaiono i giocatori.                                         |
+| **Regione** | Un'area con un nome.                                               |
+
+### NPC
+
+Clicca con lo strumento **NPC** per creare un personaggio. Prima salva le modifiche alla mappa. Poi seleziona l'NPC per impostare il suo nome e la direzione in cui guarda. Seleziona **Apri la scheda dell’NPC** per modificare il suo profilo, oppure **Apri il Flow** per dargli un comportamento. Vedi [NPC e dialoghi](/it/creating-worlds/npcs-and-dialogue/).
+
+Per spostare un NPC dove si trova un giocatore, seleziona **Sposta da un giocatore…** e scegli il giocatore. Studio ti chiede di confermare, e l'NPC mantiene la direzione in cui guarda. Non puoi scegliere un giocatore offline, in un altro mondo, in modalità spettatore o non appoggiato a terra.
+
+### Punti di interesse
+
+Un punto si annuncia quando arriva un giocatore. Imposti:
+
+| Impostazione            | Cosa fa                                                                                                               |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Raggio**              | Quanto deve avvicinarsi un giocatore, in blocchi. L'altezza non conta.                                                |
+| **Messaggio**           | Il testo che vedono i giocatori. Se è vuoto, i giocatori vedono il nome del punto.                                    |
+| **Dove appare**         | **Sopra la barra rapida**, **In chat** o **A schermo**.                                                               |
+| **Suono**               | **Nessuno**, **Campanello**, **Campana**, **Livello su**, **Portale** o **Pop**.                                      |
+| **Solo la prima volta** | Ogni giocatore vede il punto una volta sola, come una scoperta. Il server dimentica chi l'ha visto quando si riavvia. |
+
+Seleziona **Apri il Flow** per far partire delle regole dal punto.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Un giocatore entra in un punto di interesse e vede il suo messaggio sopra la barra rapida."
+  file="src/assets/media/map-point-in-game.gif"
+/>
+
+### Spawn
+
+Lo spawn è il posto dove appaiono i giocatori. Un mondo ne ha uno solo.
+
+### Regioni
+
+Scegli lo strumento **Regione** e clicca per aggiungere dei punti intorno all'area. Clicca il primo punto per chiudere la forma. Una regione ha bisogno di almeno 3 punti e al massimo 64. I punti devono essere diversi tra loro, l'area non può essere vuota e i lati non possono incrociarsi.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Disegna una regione punto per punto e chiudila sul primo punto."
+  file="src/assets/media/map-draw-region.gif"
+/>
+
+Seleziona una regione per impostare:
+
+| Impostazione      | Cosa fa                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| **Nome**          | Quello che vedi sulla mappa e in Flow.                                                     |
+| **Preset**        | **Standard**, **PvP**, **Sicura**, **Protetta** o **Personalizzato**.                      |
+| **Colore**        | Il colore dell'area sulla mappa.                                                           |
+| **Regione madre** | Una regione può stare dentro un'altra e deve restarci dentro.                              |
+| **Priorità**      | Dove le regioni si sovrappongono, quella con priorità più alta decide le regole esplicite. |
+| **Impostazioni**  | Le regole della regione. Vedi [regioni e comportamenti](/it/creating-worlds/regions/).     |
+
+Trascina i punti per ridimensionare una regione. Usa **Flow** per reagire ai giocatori che entrano o escono, e **Comportamenti** per dare alla regione popolazioni, mob ed effetti.
+
+## Salva, annulla e pubblica
+
+Le modifiche sulla mappa sono bozze. Salva la mappa prima di aprire il Flow o i comportamenti di un elemento, e prima di creare un NPC. Finché non esci dall'editor, premi Ctrl+Z o Cmd+Z per riavere qualcosa che hai eliminato. Eliminare una regione rimuove con sé le sue regole, il suo Flow e i suoi comportamenti. Eliminare una regione madre scollega le sue regioni figlie.
+
+Se passi a un altro mondo, Studio chiede prima di scartare le modifiche non salvate. Le posizioni in un mondo che il tuo server non ha più vengono conservate ma non si possono pubblicare. Scegli **Riassegna** per spostarle in un mondo disponibile. Poi [pubblica](/it/concepts/drafts-and-publishing/).
+
+## Giocatori sulla mappa
+
+I giocatori online compaiono sulla mappa e nella **Legenda della mappa**, accanto a NPC, spawn, punti di interesse e regioni. Seleziona un giocatore per vedere i suoi dettagli e moderarlo. Vedi [giocatori e moderazione](/it/managing-servers/players/).

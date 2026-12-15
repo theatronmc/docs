@@ -1,0 +1,67 @@
+---
+title: Flow
+description: Die Idee hinter Flow, dem Regelgraphen von Theatron. Es geht um das Flow Book, Knoten, Story-Zustände und Seiten.
+sidebar:
+  order: 2
+sourceHash: 072d66b676f7
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+In Flow beschreibst du, was in deiner Welt passiert. Ein Trigger startet eine Regel, und die Knoten, die du verbindest, entscheiden, was als Nächstes passiert. Eine Regel liest sich wie ein Satz: Wenn das eine passiert, tue das andere.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Eine Flow-Seite mit einem verbundenen Trigger, einer Bedingung und zwei Aktionen."
+  file="src/assets/media/flow-page-overview.png"
+/>
+
+## Kapitel und Seiten
+
+Dein Flow ist ein Buch. Das Flow Book enthält Kapitel, und jedes Kapitel enthält Seiten. Eine Seite ist eine Gruppe verbundener Knoten. Gib jeder Seite eine einzige Aufgabe, etwa eine Quest oder das Verhalten eines NPCs.
+
+Verbindungen gehen nie über Seiten hinweg. Um etwas auf einer anderen Seite zu starten, nutze einen Trigger, der darauf verweist, zum Beispiel **Quest completed**.
+
+Wähle **Save page**, um zu speichern. Eine gespeicherte Seite ist ein [Entwurf](/de/concepts/drafts-and-publishing/), bis du sie veröffentlichst. Wenn eine Seite einen ungültigen Verweis hat, kannst du sie trotzdem speichern, aber nicht veröffentlichen.
+
+## Knoten
+
+Wähle **Add node**, um die Liste zu öffnen. Die Knoten sind in Gruppen aufgeteilt:
+
+| Gruppe                                 | Was sie enthält                                                                                                                                                                         |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Trigger**                            | Etwas, das ein Spieler tut oder das in der Welt passiert, etwa **Player join**, **Right click** auf einen NPC, **Item pickup**, **Block break**, **Region enter** oder **Player dies**. |
+| **NPC**                                | Ein Charakter, sein Platz und seine Dialoge.                                                                                                                                            |
+| **Conditions**                         | Fragen mit einer Ja-oder-Nein-Antwort: **Condition**, **If / Else**, **All true**, **At least one true** und **Invert result**.                                                         |
+| **Actions**                            | Dinge, die passieren, etwa **Send message**, **Give item**, **Give experience**, **Teleport player**, **Open dialogue** und **Run command**.                                            |
+| **Data**                               | Werte, die andere Knoten lesen.                                                                                                                                                         |
+| **Quest**, **Objectives**, **Rewards** | Die Bausteine einer Quest. Siehe [Quests](/de/creating-worlds/quests/).                                                                                                                 |
+
+Ziehe vom Punkt rechts an einem Knoten zum Punkt links am nächsten. Aktionen laufen in der Reihenfolge ab, in der du sie verbindest. **If / Else** nimmt einen Trigger und eine **Condition** am selben Eingang entgegen und läuft auf dem Zweig **True** oder **False** weiter.
+
+## Story-Zustände
+
+Ein Story-Zustand ist etwas, das sich deine Geschichte merkt. Seiten lesen ihn und ändern ihn, und ein Trigger kann starten, wenn sich einer ändert.
+
+Jeder Story-Zustand hat einen Typ:
+
+- **Yes / No**
+- **Whole number**
+- **Decimal number**
+- **List**, eine Menge benannter Werte
+
+Außerdem hat jeder einen Geltungsbereich, der bestimmt, wer ihn teilt:
+
+- **Per player.** Jeder Spieler hat seinen eigenen Wert. Nutze das für Fortschritt, etwa „hat mit der Wache gesprochen“.
+- **Shared across the server.** Ein Wert für alle. Nutze das für gemeinsame Fakten, etwa „die Brücke ist repariert“.
+
+Ein Story-Zustand kann bei einem Wert starten, den du wählst. Die Aktion **Change story state** setzt einen Wert oder addiert einen Betrag. Der Knoten **Condition** vergleicht einen Story-Zustand mit einem Wert. Du verwaltest Story-Zustände im Katalog der Story-Zustände, wo du auch die gespeicherten Werte zurücksetzen kannst.
+
+## Woher Knoten kommen
+
+Welche Knoten du siehst, hängt von deinem Server ab. Manche Knoten brauchen eine Funktion, die dein Server noch nicht hat, oder stammen aus einer [Erweiterung](/de/extensions/overview/), die du installiert hast. Studio behält so einen Knoten in deinem Entwurf, aber du kannst ihn erst veröffentlichen, wenn dein Server ihn ausführen kann.
+
+## Siehe auch
+
+- [Flow-Grundlagen](/de/creating-worlds/flow-basics/), deine erste Regel
+- [NPCs und Dialoge](/de/creating-worlds/npcs-and-dialogue/), Gespräche, die Story-Zustände lesen

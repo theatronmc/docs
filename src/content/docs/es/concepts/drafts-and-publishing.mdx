@@ -1,0 +1,59 @@
+---
+title: Borradores y publicación
+description: Qué es un borrador, qué hace publicar, cómo leer los estados de entrega y qué funciones aún no están disponibles.
+sidebar:
+  order: 1
+sourceHash: 1efc9cd4068e
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Studio guarda dos versiones de tu contenido, un borrador y una versión publicada. Los jugadores solo ven lo que publicaste.
+
+## Borrador
+
+Cuando guardas una página, un personaje o un objeto, guardas un borrador. El elemento **Publish** de la barra lateral muestra cuántos cambios esperan a ser publicados. Un borrador no afecta al juego, así que puedes dejarlo a medias.
+
+## Publicar
+
+Abre **Publish** para revisar tus cambios y enviarlos al servidor conectado.
+
+1. Studio lista lo que añadiste (**Added**), modificaste (**Modified**) y quitaste (**Removed**), con un estado **Ready**, **No changes** o **Blocked**.
+2. Si el estado es **Blocked**, Studio lista los **Problems to fix**, cada uno con el lugar donde encontrarlo, como una página de Flow o un nodo.
+3. Selecciona **Publish**. Puedes añadir un **Version message** para reconocer la versión más adelante, o publicar sin mensaje.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La página Publish con los cambios Added, Modified y Removed y el estado Ready."
+  file="src/assets/media/publish-review.png"
+/>
+
+Solo los administradores del espacio de trabajo pueden publicar. Los jugadores siguen conectados mientras ocurre. Si el servidor está sin conexión, el cambio llega cuando vuelve.
+
+## Estados de entrega
+
+La barra lateral y el historial muestran en qué punto está una publicación.
+
+| Estado                 | Qué hacer                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| Waiting for the server | Nada. El cambio llega cuando el servidor vuelve a estar en línea.                                       |
+| Restart needed         | Reinicia el servidor de Minecraft. La entrega se reanuda sola y no hace falta publicar de nuevo.        |
+| Delivery failed        | Reintenta la entrega desde el historial y después lee la [solución de problemas](/es/troubleshooting/). |
+| Live                   | Esta versión es la que se ejecuta en el servidor.                                                       |
+
+Un cambio que usa una extensión puede necesitar un reinicio antes. Hasta que el servidor cargue la extensión, esa publicación falla.
+
+El historial lista las publicaciones anteriores con sus mensajes. Ábrelo para ver qué versión está **Live**.
+
+## Paquetes de recursos
+
+Los recursos personalizados, como las texturas de objetos, necesitan un paquete de recursos. Cuando una publicación cambia recursos, Theatron crea un paquete nuevo. Los jugadores lo descargan al entrar y deben aceptarlo. Espera a que termine la entrega antes de probar un cambio que incluye un paquete.
+
+## Funciones aún no disponibles
+
+Studio muestra algunas funciones con una insignia **Coming soon**: Economy (monedas y precios), Scenarios, Marketplace y Social. Todavía no están listas para usar, así que esta documentación no las cubre.
+
+## Relacionado
+
+- [Cómo funciona Theatron](/es/how-it-works/)
+- [Solución de problemas](/es/troubleshooting/) cuando un cambio publicado no aparece

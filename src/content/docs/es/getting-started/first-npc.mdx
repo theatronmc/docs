@@ -1,0 +1,79 @@
+---
+title: Crea tu primer PNJ
+description: Coloca un personaje en el mapa, ponle nombre y skin, haz que hable cuando un jugador haga clic en él y publícalo.
+sidebar:
+  order: 3
+sourceHash: f6dbb8411105
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+En este recorrido pones un personaje en tu mundo y haces que salude. Necesitas un [servidor conectado](/es/getting-started/link-minecraft/).
+
+## Coloca el personaje
+
+1. Abre **Map** en Studio.
+2. Elige la herramienta **NPC** y haz clic en el mapa donde debe estar el personaje. Escoge un lugar por donde pasen los jugadores, como el spawn o la entrada de una aldea.
+3. Abre el PNJ para editarlo.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Elige la herramienta NPC y haz clic en el mapa para colocar un personaje."
+  file="src/assets/media/first-npc-place.gif"
+/>
+
+## Configura el perfil
+
+1. Escribe un **Name** que los jugadores puedan repetir en el chat, como Aldo.
+2. Elige una skin. Escribe el nombre de usuario de Minecraft de un jugador cuya skin quieras, o selecciona **Open skin catalog**.
+3. En **Movement**, elige **Still** para que los jugadores encuentren siempre al personaje en el mismo sitio.
+4. Selecciona **Save**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="El perfil del PNJ con un nombre, una skin y Movement en Still."
+  file="src/assets/media/first-npc-profile.png"
+/>
+
+## Haz que hable
+
+El perfil tiene una sección **Interactions**. Selecciona **Open this NPC's Flow**. Flow es donde le dices al personaje qué hacer.
+
+1. Añade el disparador **Right click**. Se activa cuando un jugador hace clic derecho en este PNJ.
+2. Añade la acción **Open dialogue** y conecta el disparador con ella. Arrastra desde el punto de la derecha del disparador hasta el punto de la izquierda de la acción.
+3. En **Open dialogue**, elige **New dialogue** y después selecciona **Edit dialogue**.
+4. Añade un **NPC message** con un saludo corto. Por ejemplo: "Bienvenido a la aldea. Soy Aldo. Vuelve cuando tengas unas monedas."
+5. Selecciona **Save page**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La página de Flow con el disparador Right click conectado a la acción Open dialogue."
+  file="src/assets/media/first-npc-flow.png"
+/>
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="El editor de diálogos con un solo NPC message."
+  file="src/assets/media/first-npc-dialogue.png"
+/>
+
+Para saber qué son los disparadores y las acciones, lee [Flow](/es/concepts/flow/).
+
+## Publica
+
+1. Abre **Publish**. Studio lista lo que añadiste y cambiaste, y muestra si está **Ready**.
+2. Selecciona **Publish**. Puedes añadir un mensaje para dar nombre a la versión.
+3. Entra en el servidor y haz clic derecho en el personaje.
+
+<MediaPlaceholder
+  kind="video"
+  title="En el juego, un jugador hace clic derecho en el PNJ y lee el saludo en el chat."
+  file="src/assets/media/first-npc-result.mp4"
+/>
+
+En la mayoría de los cambios no reinicias el servidor y los jugadores no tienen que salir. Si el servidor está apagado cuando publicas, el cambio llega cuando vuelve.
+
+## Siguiente
+
+- Aprende más sobre [PNJ y diálogos](/es/creating-worlds/npcs-and-dialogue/).
+- Añade una regla con [los fundamentos de Flow](/es/creating-worlds/flow-basics/).

@@ -1,0 +1,47 @@
+---
+title: Joueurs et modération
+description: Voyez qui est en ligne, consultez le détail d'un joueur, puis expulsez, bannissez, rendez muet, téléportez ou changez son mode de jeu depuis Studio.
+sidebar:
+  order: 2
+sourceHash: ec0c3766f22f
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Studio affiche les joueurs présents sur votre serveur en ce moment. Le serveur doit être [relié](/fr/getting-started/link-minecraft/) et en ligne.
+
+## Joueurs en ligne
+
+Ouvrez **Players** pour voir la liste. Elle se met à jour toutes les 2 secondes. Cherchez par nom et lisez chaque fiche pour la santé, l'armure, le mode de jeu et le ping. Si Studio indique que la présence n'est pas disponible sur ce serveur, mettez à jour le plugin Theatron.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La page Players avec quelques joueurs en ligne et leurs fiches."
+  file="src/assets/media/players-online.png"
+/>
+
+## Détails d'un joueur
+
+Sur la [carte](/fr/creating-worlds/map/), sélectionnez un joueur pour ouvrir ses détails : monde et position, mode de jeu, ping, niveau d'XP, s'il vole ou s'il est accroupi, et son inventaire avec l'équipement et la durabilité.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Le panneau des détails d'un joueur sur la carte avec l'inventaire et les boutons de modération."
+  file="src/assets/media/players-details.png"
+/>
+
+## Actions
+
+| Action                | Effet                                                                                                                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Kick**              | Déconnecte le joueur.                                                                                                                                                                                            |
+| **Ban**               | Déconnecte le joueur et l'empêche de rejoindre de nouveau. Vous pouvez ajouter une raison que le joueur voit. Un bannissement est permanent. Pour le lever, retirez le joueur de la liste des bannis du serveur. |
+| **Mute** / **Unmute** | Rend le joueur muet, ou lève le mutisme.                                                                                                                                                                         |
+| **Game mode**         | Change le mode de jeu du joueur.                                                                                                                                                                                 |
+| **Teleport**          | Déplace le joueur vers une position de la carte après votre confirmation. S'il n'y a pas d'endroit sûr à cet endroit, le joueur ne bouge pas.                                                                    |
+
+Studio enregistre un bannissement dans le journal d'audit. Quand le joueur quitte le serveur, les actions ne sont plus disponibles. Si le serveur est hors ligne, Studio vous indique que la commande n'a pas été livrée.
+
+## Rôles du serveur
+
+Les détails listent aussi les rôles du serveur du joueur. Vous pouvez ajouter un rôle, ou promouvoir et rétrograder le joueur le long d'une piste. Cela fonctionne une fois que vous avez publié une configuration de permissions. Consultez les [permissions](/fr/managing-servers/permissions/).

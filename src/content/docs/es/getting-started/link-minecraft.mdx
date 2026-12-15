@@ -1,0 +1,54 @@
+---
+title: Conectar Minecraft
+description: Instala el plugin de Theatron en tu servidor Paper y conéctalo a Studio con un solo comando.
+sidebar:
+  order: 2
+sourceHash: 8fe6efcc1560
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Al conectar, se instala el plugin y Studio sabe a qué servidor enviar tu contenido. Antes necesitas un [servidor en Studio](/es/getting-started/create-a-server/).
+
+## Pasos
+
+1. En Studio, descarga el plugin para tu versión de Minecraft. Es el único archivo que instalas.
+2. Copia el plugin en la carpeta `plugins` de tu servidor y reinicia el servidor.
+3. Ejecuta el comando que muestra Studio. Ejecútalo en la consola del servidor, o en el juego como operador:
+
+   ```text
+   /theatron link <token>
+   ```
+
+4. Espera un momento. Theatron descarga el resto por sí solo. Los administradores que están conectados pueden seguir el progreso en una barra en la parte superior de la pantalla.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La página de Studio que muestra la descarga del plugin y el comando de conexión con su botón de copiar."
+  file="src/assets/media/link-minecraft-command.png"
+/>
+
+Studio vigila tu servidor. Pasa de **Listening** a **connected** y después muestra la versión de Minecraft, la versión del plugin y los jugadores conectados. El servidor aparece entonces como **Online** en tu lista de servidores.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Studio pasa de Listening a connected mientras el comando se ejecuta en la consola del servidor."
+  file="src/assets/media/link-minecraft-connected.gif"
+/>
+
+## El comando caduca
+
+Un comando funciona durante 15 minutos. Selecciona **New command** para obtener uno nuevo. Mantén el comando en privado hasta que lo uses.
+
+## Si el servidor no se conecta
+
+Revisa estas causas:
+
+- El servidor usa Paper. Los servidores Spigot y vanilla no pueden cargar el plugin.
+- El plugin está en la carpeta `plugins` y reiniciaste el servidor después de añadirlo.
+- Ejecutaste el comando en la consola, o en el juego como operador.
+- El servidor tiene acceso a internet. [Solución de problemas](/es/troubleshooting/) explica los cortafuegos.
+
+## Siguiente
+
+Cuando el servidor está conectado, Studio te sugiere los próximos pasos. Continúa con [tu primer PNJ](/es/getting-started/first-npc/).

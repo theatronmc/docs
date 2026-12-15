@@ -1,0 +1,58 @@
+---
+title: Permessi
+description: Gestisci ruoli del server, percorsi e preset in Studio e tienili allineati a LuckPerms sul tuo server.
+sidebar:
+  order: 3
+sourceHash: ae21ac9740fc
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Apri **Permessi** in Studio per decidere chi può fare cosa sul tuo server. Costruisci i ruoli in una bozza, e Theatron li applica tramite [LuckPerms](https://luckperms.net/), un plugin per i permessi di cui il tuo server ha bisogno. Senza, Studio dice che la gestione dei permessi non è disponibile.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La pagina Permessi con l'elenco dei ruoli del server e l'editor dei ruoli."
+  file="src/assets/media/permissions-roles.png"
+/>
+
+## Ruoli del server
+
+Un ruolo del server è un insieme di permessi con un nome. Seleziona **Nuovo ruolo** e imposta:
+
+- **Nome del ruolo**
+- **Eredita da**, per prendere tutti i permessi di un altro ruolo
+- **Ruolo predefinito**, che i nuovi giocatori ricevono in automatico
+
+L'editor dei ruoli ha quattro sezioni: **Generale**, **Permessi**, **Aspetto** e **Avanzate**. L'elenco mostra il peso di ogni ruolo e quanti permessi contiene.
+
+In **Permessi**, ogni permesso è **Consenti** o **Nega**. Puoi limitare un permesso a un contesto o a una data. Studio segna i permessi critici e quelli che un ruolo eredita, ed elenca i caratteri jolly che un ruolo usa.
+
+## Percorsi
+
+Un percorso è un elenco ordinato di ruoli lungo cui si spostano i giocatori. Seleziona **Nuovo percorso**, dagli un nome e scegli i ruoli nell'ordine di promozione. Poi puoi promuovere o retrocedere un giocatore un passo alla volta.
+
+## Preset
+
+I **Preset** aggiungono alla tua bozza un insieme già pronto di ruoli e percorsi. Un preset che richiede qualcosa che il tuo server non ha è segnato come non disponibile.
+
+## Mantieni la sincronia con il server
+
+Studio confronta la tua bozza con ciò che gira sul server e ti dice cosa fare:
+
+| Messaggio                                    | Cosa fare                                                                                                                   |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Abbiamo trovato una configurazione esistente | Seleziona **Importa la configurazione**. L'importazione legge ruoli, percorsi e assegnazioni e non cambia nulla sul server. |
+| Sincronizzazione mai completata              | Seleziona **Sincronizza dal server**. Non puoi pubblicare finché Theatron non ha letto la configurazione attuale.           |
+| Riparazione necessaria                       | Seleziona **Controlla e ripara**. Le modifiche restano in pausa finché tutto non è di nuovo coerente.                       |
+| Theatron e il server sono sincronizzati      | Niente. Seleziona **Aggiorna dal server** dopo aver cambiato i permessi fuori da Theatron.                                  |
+
+Importazioni, aggiornamenti e riparazioni girano in background, quindi puoi continuare a lavorare.
+
+## Dismettere un ruolo
+
+Seleziona **Avvia la dismissione** su un ruolo per rimuoverlo. Studio mostra quanti giocatori, ruoli figli e percorsi riguarda. Poi sposti quei giocatori in un altro ruolo, oppure togli loro l'accesso. **Elimina ruolo** rimuove il ruolo dalla tua bozza insieme ai suoi riferimenti nei percorsi e nell'ereditarietà, e non ricollega gli altri ruoli. Non puoi dismettere il ruolo predefinito. Scegli prima un altro ruolo predefinito.
+
+## Pubblicare
+
+Pubblica le modifiche ai permessi come qualsiasi altra modifica. Vedi [bozze e pubblicazione](/it/concepts/drafts-and-publishing/).

@@ -1,0 +1,60 @@
+---
+title: Le basi di Flow
+description: Crea la tua prima regola del mondo in Flow, un messaggio che un giocatore riceve quando entra, e scopri cosa aggiungere dopo.
+sidebar:
+  order: 2
+sourceHash: 7b3e0da1d462
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Flow è il posto dove scrivi le regole del tuo mondo. In questa guida crei una regola: quando un giocatore entra, riceve un messaggio. Per capire l'idea che c'è dietro, leggi [Flow](/it/concepts/flow/).
+
+## Prima di iniziare
+
+Ti serve un [server collegato](/it/getting-started/link-minecraft/). La prima volta che apri Flow, ti propone un breve tour.
+
+## Crea la regola
+
+1. In Studio apri **Flow**. Se è vuoto, scegli **Crea la prima pagina**. Altrimenti scegli **Aggiungi pagina**.
+2. Scegli **Aggiungi nodo**.
+3. Aggiungi il trigger **Giocatore entra**. Avvia la regola quando un giocatore entra nel server.
+4. Aggiungi l'azione **Invia messaggio**. Invia un messaggio a quel giocatore.
+5. Scrivi il testo del messaggio, per esempio `Benvenuto al villaggio`.
+6. Trascina dal punto a destra di **Giocatore entra** al punto a sinistra di **Invia messaggio**.
+7. Scegli **Salva pagina**.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Aggiungi il trigger Giocatore entra e l'azione Invia messaggio, collegali e salva la pagina."
+  file="src/assets/media/flow-basics-build.gif"
+/>
+
+Una pagina con modifiche non salvate lo segnala. Una pagina salvata non è ancora sul server.
+
+## Pubblica e prova
+
+1. Apri **Pubblica** e controlla le modifiche.
+2. Scegli **Pubblica**. Puoi aggiungere un messaggio per dare un nome alla versione.
+3. Aspetta che il server applichi l'aggiornamento.
+4. Esci dal server e rientra. Il messaggio appare nella chat.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Il messaggio di benvenuto nella chat del gioco dopo essere entrati."
+  file="src/assets/media/flow-basics-result.png"
+/>
+
+## Aggiungi altro
+
+I nodi sono raggruppati in **Trigger**, **NPC**, **Condizioni**, **Azioni** e **Dati**. Prova questi:
+
+- **Dai oggetto** o **Dai esperienza** per premiare il giocatore.
+- **Mostra titolo** o **Mostra action bar** per un messaggio sullo schermo.
+- **Teletrasporta giocatore**, **Applica effetto** o **Riproduci suono**.
+- **Se / Altrimenti** con una **Condizione** per reagire in modo diverso a seconda di uno [stato della storia](/it/concepts/flow/#stati-della-storia).
+- Altri trigger, come **Blocco rotto**, **Oggetto raccolto**, **Ingresso in una regione** o **Giocatore muore**.
+
+Per far ricordare a una regola cosa ha fatto un giocatore, usa uno stato della storia e l'azione **Cambia stato della storia**. Per qualcosa che richiede più passaggi, guarda le [quest](/it/creating-worlds/quests/).
+
+Un nodo che ti aspetti potrebbe non esserci. Alcuni nodi compaiono solo quando il tuo server ha la funzione che serve. Leggi [da dove arrivano i nodi](/it/concepts/flow/#da-dove-arrivano-i-nodi).

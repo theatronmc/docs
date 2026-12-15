@@ -1,0 +1,72 @@
+---
+title: Misiones
+description: Crea una misión en el editor guiado con un inicio, objetivos y recompensas, y refina la misión en Flow.
+sidebar:
+  order: 3
+sourceHash: 85bfcc53e562
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Una misión da a los jugadores algo que hacer y algo que ganar. La creas en un editor guiado y puedes abrirla en [Flow](/es/concepts/flow/) cuando necesites más control.
+
+## Cómo funciona una misión
+
+Una misión es un conjunto de reglas que el servidor comprueba sin parar. No es una tarjeta que dice "misión aceptada".
+
+- Empieza cuando sus **condiciones de inicio** se cumplen.
+- Termina cuando sus **condiciones de fin** se cumplen. Si la misión tiene objetivos, termina cuando el jugador completa todos.
+- Las condiciones leen [estados de la historia](/es/concepts/flow/#estados-de-la-historia), que cambian cuando un jugador hace algo. Por ejemplo, un diálogo cambia un estado de la historia cuando el jugador acepta la misión.
+
+## Crea una misión
+
+Abre **Quests** en Studio y selecciona **Create Quest**. Escribe un título. Los jugadores lo leen, así que no puede estar vacío.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="El editor de misiones con un título, condiciones de inicio, dos objetivos y una recompensa."
+  file="src/assets/media/quests-editor.png"
+/>
+
+### Cuándo empieza
+
+**When it starts** lista los estados de la historia que activan la misión. Por ejemplo, añade un estado **Yes / No** llamado "aceptó la misión" que está desactivado al principio. Luego pon el estado en activado desde un diálogo o una regla cuando el jugador acepte.
+
+### Objetivos
+
+**Objectives** es lo que el jugador ve y hace. Añade solo el progreso que el jugador necesita ver. Elige un tipo:
+
+| Tipo                    | Se completa cuando                                     |
+| ----------------------- | ------------------------------------------------------ |
+| **Talk to an NPC**      | El jugador interactúa con el PNJ elegido.              |
+| **Reach a location**    | El jugador llega a una región o a un punto de interés. |
+| **Defeat enemies**      | El jugador derrota el número fijado de una criatura.   |
+| **Check a story state** | El estado de la historia elegido pasa a ser verdadero. |
+
+Cada objetivo tiene un nombre y un texto para el jugador. Usa los botones de mover para ordenarlos.
+
+Si una misión no tiene objetivos, se queda visible en la pantalla hasta que se completa. En ese caso, **Text shown in the HUD** fija la línea que ven los jugadores. Si lo dejas vacío, los jugadores ven el título de la misión.
+
+### Cuándo termina
+
+**When it ends** lista los estados de la historia que terminan la misión. Si hay objetivos, la misión termina cuando todos están completos.
+
+### Recompensas
+
+**Rewards** es lo que recibe el jugador. Elige **Minecraft item** con una cantidad, o **Experience** en puntos o niveles. Una misión puede tener una recompensa de experiencia y también ninguna recompensa. Los jugadores reciben las recompensas en el orden mostrado cuando termina la misión.
+
+Studio te dice qué falta antes de publicar, por ejemplo el nombre de un objetivo o el objeto de una recompensa.
+
+## Refina la misión en Flow
+
+Selecciona **Open in Flow** para ver la misión como nodos. Una misión que usa formas avanzadas se edita solo en Flow, y el editor guiado la muestra en solo lectura. En Flow, el disparador **Quest completed** inicia consecuencias cuando termina una misión, incluso desde otra página.
+
+<MediaPlaceholder
+  kind="video"
+  title="En el juego, un jugador acepta una misión, completa un objetivo y recibe la recompensa."
+  file="src/assets/media/quests-in-game.mp4"
+/>
+
+## Límites
+
+Las misiones pertenecen a todo el Flow. Una misión que usa nodos de varias páginas solo se puede eliminar desde Flow.

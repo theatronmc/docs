@@ -20,10 +20,12 @@ Starlight
 Theatron
 Unmute
 Willkommensnachricht
+apeyron
 astro
 astrojs
 chillax
 cspell
+eula
 fontshare
 frontmatter
 gradlew
@@ -32,9 +34,12 @@ hotbar
 ignorecase
 knip
 knockback
+kotlin
 lectura
 lettura
+luckperms
 markdownlint
+minecraft
 mjs
 nvmrc
 oklab

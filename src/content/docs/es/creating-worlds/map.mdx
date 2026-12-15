@@ -1,0 +1,104 @@
+---
+title: El mapa
+description: Coloca PNJ, puntos de interés, el spawn y regiones en un mapa en vivo de tu mundo, y observa cómo se mueven los jugadores en él.
+sidebar:
+  order: 0
+sourceHash: b99a78ede232
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+El **Map** es donde colocas cosas en tu mundo. Muestra el terreno de tu servidor, los jugadores conectados y todo lo que has colocado. Necesitas un [servidor conectado](/es/getting-started/link-minecraft/).
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="El mapa de un mundo con la barra de herramientas, algunos PNJ, una región y jugadores conectados."
+  file="src/assets/media/map-overview.png"
+/>
+
+## El terreno
+
+Elige el mundo en la parte superior: **Main world**, **Nether** o **End**. Studio dibuja el terreno que tu servidor ha renderizado.
+
+- **Generate map** inicia el primer renderizado. Un renderizado completo puede consumir muchos recursos del servidor y sigue ejecutándose en segundo plano, así que Studio te pide que lo confirmes.
+- **Complete map** renderiza las partes que aún faltan. Si no pasa nada, no queda nada por renderizar.
+- **Stop render** cancela un renderizado en curso.
+
+Los chunks de terreno aparecen en cuanto están listos. Si el servidor está sin conexión, Studio no puede mostrar el terreno en vivo, pero aún puedes colocar cosas en la cuadrícula. Si Studio te pide que actualices el plugin, actualiza el plugin de Theatron en tu servidor para ver el mapa en vivo.
+
+Haz zoom con los controles o con la rueda del ratón, arrastra para desplazarte y selecciona **Show the whole world** para verlo todo. **Refresh map** recarga la vista.
+
+## Herramientas
+
+Elige una herramienta de la barra de herramientas y después haz clic o dibuja en el mapa.
+
+| Herramienta | Qué coloca                                                     |
+| ----------- | -------------------------------------------------------------- |
+| **Move**    | Nada. Arrastra el mapa y selecciona un elemento para editarlo. |
+| **NPC**     | Un personaje que se queda aquí, fuera de cualquier región.     |
+| **Point**   | Un lugar que se anuncia cuando llega un jugador.               |
+| **Spawn**   | Dónde aparecen los jugadores.                                  |
+| **Region**  | Un área con nombre.                                            |
+
+### PNJ
+
+Haz clic con la herramienta **NPC** para crear un personaje. Guarda antes los cambios del mapa. Después selecciona el PNJ para definir su nombre y la dirección a la que mira. Selecciona **Open NPC sheet** para editar su perfil, o **Open Flow** para darle comportamiento. Consulta [PNJ y diálogos](/es/creating-worlds/npcs-and-dialogue/).
+
+Para mover un PNJ al lugar donde está un jugador, selecciona **Move to a player…** y elige al jugador. Studio te pide que lo confirmes y el PNJ conserva la dirección a la que mira. No puedes elegir a un jugador que esté sin conexión, en otro mundo, en modo espectador o fuera del suelo.
+
+### Puntos de interés
+
+Un punto se anuncia cuando llega un jugador. Tú defines:
+
+| Ajuste              | Qué hace                                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Radius**          | Cuánto tiene que acercarse un jugador, en bloques. La altura no cuenta.                                       |
+| **Message**         | El texto que ven los jugadores. Si está vacío, los jugadores ven el nombre del punto.                         |
+| **Where it shows**  | **Above the hotbar**, **In chat** o **On screen**.                                                            |
+| **Sound**           | **None**, **Chime**, **Bell**, **Level up**, **Portal** o **Pop**.                                            |
+| **First time only** | Cada jugador ve el punto una vez, como un descubrimiento. El servidor olvida quién lo vio cuando se reinicia. |
+
+Selecciona **Open Flow** para iniciar reglas desde el punto.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Un jugador entra en un punto de interés y ve su mensaje sobre la barra de acceso rápido."
+  file="src/assets/media/map-point-in-game.gif"
+/>
+
+### Spawn
+
+El spawn es donde aparecen los jugadores. Un mundo solo tiene uno.
+
+### Regiones
+
+Elige la herramienta **Region** y haz clic para añadir puntos alrededor del área. Haz clic en el primer punto para cerrar la forma. Una región necesita al menos 3 puntos y como máximo 64. Los puntos deben ser distintos entre sí, el área no puede estar vacía y los lados no pueden cruzarse.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Dibuja una región punto por punto y ciérrala en el primer punto."
+  file="src/assets/media/map-draw-region.gif"
+/>
+
+Selecciona una región para definir:
+
+| Ajuste            | Qué hace                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| **Name**          | Lo que ves en el mapa y en Flow.                                                              |
+| **Preset**        | **Standard**, **PvP**, **Safe**, **Protected** o **Custom**.                                  |
+| **Color**         | El color del área en el mapa.                                                                 |
+| **Parent region** | Una región puede estar dentro de otra y debe permanecer dentro de ella.                       |
+| **Priority**      | Donde se superponen regiones, la de mayor prioridad decide las reglas explícitas.             |
+| **Settings**      | Las reglas de la región. Consulta [regiones y comportamientos](/es/creating-worlds/regions/). |
+
+Arrastra los puntos para cambiar el tamaño de una región. Usa **Flow** para reaccionar a los jugadores que entran o salen, y **Behaviors** para dar a la región multitudes, mobs y efectos.
+
+## Guardar, deshacer y publicar
+
+Los cambios en el mapa son borradores. Guarda el mapa antes de abrir el Flow o los comportamientos de un elemento, y antes de crear un PNJ. Mientras no salgas del editor, pulsa Ctrl+Z o Cmd+Z para recuperar algo que borraste. Borrar una región elimina con ella sus reglas, su Flow y sus comportamientos. Borrar una región padre desvincula a sus hijas.
+
+Si cambias a otro mundo, Studio pregunta antes de descartar los cambios sin guardar. Las posiciones en un mundo que tu servidor ya no tiene se conservan, pero no se pueden publicar. Elige **Reassign** para moverlas a un mundo disponible. Después [publica](/es/concepts/drafts-and-publishing/).
+
+## Jugadores en el mapa
+
+Los jugadores conectados aparecen en el mapa y en la **Map legend**, junto a los PNJ, el spawn, los puntos de interés y las regiones. Selecciona un jugador para ver sus detalles y moderarlo. Consulta [jugadores y moderación](/es/managing-servers/players/).

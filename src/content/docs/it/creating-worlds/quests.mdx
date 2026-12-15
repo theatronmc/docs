@@ -1,0 +1,72 @@
+---
+title: Quest
+description: Crea una quest nell'editor guidato con un inizio, degli obiettivi e delle ricompense, e rifiniscila in Flow.
+sidebar:
+  order: 3
+sourceHash: 85bfcc53e562
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Una quest dà ai giocatori qualcosa da fare e qualcosa da vincere. La crei in un editor guidato e, quando ti serve più controllo, la apri in [Flow](/it/concepts/flow/).
+
+## Come funziona una quest
+
+Una quest è un insieme di regole che il server continua a controllare. Non è una carta che dice "missione accettata".
+
+- Inizia quando le sue **condizioni di avvio** sono vere.
+- Finisce quando le sue **condizioni di fine** sono vere. Se la quest ha degli obiettivi, finisce quando il giocatore li completa tutti.
+- Le condizioni leggono gli [stati della storia](/it/concepts/flow/#stati-della-storia), che cambiano quando un giocatore fa qualcosa. Per esempio, un dialogo cambia uno stato della storia quando il giocatore accetta la quest.
+
+## Crea una quest
+
+Apri **Quest** in Studio e scegli **Crea quest**. Scrivi un titolo. I giocatori lo leggono, quindi non può essere vuoto.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="L'editor delle quest con un titolo, le condizioni di avvio, due obiettivi e una ricompensa."
+  file="src/assets/media/quests-editor.png"
+/>
+
+### Quando inizia
+
+**Quando inizia** elenca gli stati della storia che rendono attiva la quest. Per esempio, aggiungi uno stato **Sì / No** chiamato "ha accettato la quest" che all'inizio è spento. Poi accendilo da un dialogo o da una regola quando il giocatore accetta.
+
+### Obiettivi
+
+Gli **Obiettivi** sono ciò che il giocatore vede e fa. Aggiungi solo i progressi che il giocatore deve vedere. Scegli un tipo:
+
+| Tipo                                 | Si completa quando                                          |
+| ------------------------------------ | ----------------------------------------------------------- |
+| **Parla con un NPC**                 | Il giocatore interagisce con l'NPC scelto.                  |
+| **Raggiungi un luogo**               | Il giocatore raggiunge una regione o un punto di interesse. |
+| **Sconfiggi i nemici**               | Il giocatore sconfigge il numero stabilito di una creatura. |
+| **Controlla uno stato della storia** | Lo stato della storia scelto diventa vero.                  |
+
+Ogni obiettivo ha un nome e un testo per il giocatore. Usa i pulsanti di spostamento per ordinarli.
+
+Se una quest non ha obiettivi, resta visibile sullo schermo finché non viene completata. In quel caso, **Testo mostrato nell'HUD** imposta la riga che i giocatori vedono. Se lo lasci vuoto, i giocatori vedono il titolo della quest.
+
+### Quando finisce
+
+**Quando finisce** elenca gli stati della storia che concludono la quest. Se ci sono degli obiettivi, la quest finisce quando sono tutti completati.
+
+### Ricompense
+
+Le **Ricompense** sono ciò che il giocatore riceve. Scegli **Oggetto Minecraft** con una quantità, oppure **Esperienza** in punti o livelli. Una quest può avere una sola ricompensa di esperienza, oppure nessuna ricompensa. I giocatori ricevono le ricompense nell'ordine mostrato, quando la quest finisce.
+
+Studio ti dice cosa manca prima di pubblicare, per esempio il nome di un obiettivo o l'oggetto di una ricompensa.
+
+## Rifiniscila in Flow
+
+Scegli **Apri nel Flow** per vedere la quest come nodi. Una quest che usa forme avanzate si modifica solo in Flow, e l'editor guidato la mostra in sola lettura. In Flow, il trigger **Quest completata** avvia le conseguenze quando una quest finisce, anche da un'altra pagina.
+
+<MediaPlaceholder
+  kind="video"
+  title="Nel gioco, un giocatore accetta una quest, completa un obiettivo e riceve la ricompensa."
+  file="src/assets/media/quests-in-game.mp4"
+/>
+
+## Limiti
+
+Le quest appartengono a tutto il Flow. Una quest che usa nodi di più pagine si può rimuovere solo da Flow.

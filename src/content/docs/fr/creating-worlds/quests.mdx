@@ -1,0 +1,72 @@
+---
+title: Quêtes
+description: Créez une quête dans l'éditeur guidé avec un début, des objectifs et des récompenses, puis affinez-la dans Flow.
+sidebar:
+  order: 3
+sourceHash: 85bfcc53e562
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Une quête donne aux joueurs quelque chose à faire et quelque chose à gagner. Vous la créez dans un éditeur guidé, et vous pouvez l'ouvrir dans [Flow](/fr/concepts/flow/) quand vous avez besoin de plus de contrôle.
+
+## Comment fonctionne une quête
+
+Une quête est un ensemble de règles que le serveur vérifie en continu. Ce n'est pas une carte qui dit « mission acceptée ».
+
+- Elle démarre quand ses **conditions de départ** sont vraies.
+- Elle se termine quand ses **conditions de fin** sont vraies. Quand la quête a des objectifs, elle se termine quand le joueur les a tous accomplis.
+- Les conditions lisent des [états du récit](/fr/concepts/flow/#états-du-récit), qui changent quand un joueur fait quelque chose. Par exemple, un dialogue change un état du récit quand le joueur accepte la quête.
+
+## Créer une quête
+
+Ouvrez **Quests** dans Studio et sélectionnez **Create Quest**. Saisissez un titre. Les joueurs le lisent, il ne peut donc pas être vide.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="L'éditeur de quêtes avec un titre, des conditions de départ, deux objectifs et une récompense."
+  file="src/assets/media/quests-editor.png"
+/>
+
+### Le début
+
+**When it starts** liste les états du récit qui rendent la quête active. Par exemple, ajoutez un état **Yes / No** nommé « quête acceptée », désactivé au départ. Activez-le ensuite depuis un dialogue ou une règle quand le joueur accepte.
+
+### Les objectifs
+
+**Objectives** correspond à ce que le joueur voit et fait. Ajoutez seulement la progression que le joueur a besoin de voir. Choisissez un type :
+
+| Type                    | Se termine quand                                    |
+| ----------------------- | --------------------------------------------------- |
+| **Talk to an NPC**      | Le joueur interagit avec le PNJ choisi.             |
+| **Reach a location**    | Le joueur atteint une région ou un point d'intérêt. |
+| **Defeat enemies**      | Le joueur bat le nombre défini d'une créature.      |
+| **Check a story state** | L'état du récit choisi devient vrai.                |
+
+Chaque objectif a un nom et un texte pour le joueur. Utilisez les boutons de déplacement pour les ordonner.
+
+Si une quête n'a aucun objectif, elle reste visible à l'écran jusqu'à son accomplissement. Dans ce cas, **Text shown in the HUD** définit la ligne que voient les joueurs. Si vous le laissez vide, les joueurs voient le titre de la quête.
+
+### La fin
+
+**When it ends** liste les états du récit qui terminent la quête. Quand des objectifs existent, la quête se termine quand ils sont tous accomplis.
+
+### Les récompenses
+
+**Rewards** correspond à ce que reçoit le joueur. Choisissez **Minecraft item** avec une quantité, ou **Experience** en points ou en niveaux. Une quête peut avoir une seule récompense d'expérience, et elle peut aussi n'avoir aucune récompense. Les joueurs reçoivent les récompenses dans l'ordre affiché à la fin de la quête.
+
+Studio vous indique ce qui manque avant la publication, par exemple le nom d'un objectif ou l'objet d'une récompense.
+
+## L'affiner dans Flow
+
+Sélectionnez **Open in Flow** pour voir la quête sous forme de nœuds. Une quête qui utilise des structures avancées se modifie uniquement dans Flow, et l'éditeur guidé l'affiche en lecture seule. Dans Flow, le déclencheur **Quest completed** lance des conséquences à la fin d'une quête, même depuis une autre page.
+
+<MediaPlaceholder
+  kind="video"
+  title="Dans le jeu, un joueur accepte une quête, accomplit un objectif et reçoit la récompense."
+  file="src/assets/media/quests-in-game.mp4"
+/>
+
+## Limites
+
+Les quêtes appartiennent à l'ensemble de Flow. Une quête qui utilise des nœuds de plusieurs pages ne peut être supprimée que depuis Flow.

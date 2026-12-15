@@ -1,0 +1,67 @@
+---
+title: Flow
+description: La idea detrás de Flow, el grafo de reglas de Theatron. Cubre el Flow Book, los nodos, los estados de la historia y las páginas.
+sidebar:
+  order: 2
+sourceHash: 072d66b676f7
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Flow es donde describes lo que ocurre en tu mundo. Un disparador inicia una regla y los nodos que conectas deciden qué pasa después. Una regla se lee como una frase: cuando ocurre una cosa, haz otra.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Una página de Flow con un disparador, una condición y dos acciones conectados."
+  file="src/assets/media/flow-page-overview.png"
+/>
+
+## Capítulos y páginas
+
+Tu Flow es un libro. El Flow Book contiene capítulos y cada capítulo contiene páginas. Una página es un conjunto de nodos conectados. Dedica cada página a una sola tarea, como una misión o el comportamiento de un PNJ.
+
+Las conexiones nunca cruzan páginas. Para iniciar algo en otra página, usa un disparador que haga referencia a ella, como **Quest completed**.
+
+Selecciona **Save page** para guardar. Una página guardada es un [borrador](/es/concepts/drafts-and-publishing/) hasta que la publicas. Si una página tiene una referencia no válida, puedes guardarla, pero no publicarla.
+
+## Nodos
+
+Selecciona **Add node** para abrir la lista. Los nodos vienen en grupos:
+
+| Grupo                                  | Qué contiene                                                                                                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Trigger**                            | Algo que hace un jugador o que ocurre en el mundo, como **Player join**, **Right click** en un PNJ, **Item pickup**, **Block break**, **Region enter** o **Player dies**. |
+| **NPC**                                | Un personaje, su lugar y sus diálogos.                                                                                                                                    |
+| **Conditions**                         | Preguntas con respuesta de sí o no: **Condition**, **If / Else**, **All true**, **At least one true** e **Invert result**.                                                |
+| **Actions**                            | Cosas que ocurren, como **Send message**, **Give item**, **Give experience**, **Teleport player**, **Open dialogue** y **Run command**.                                   |
+| **Data**                               | Valores que leen otros nodos.                                                                                                                                             |
+| **Quest**, **Objectives**, **Rewards** | Las piezas de una misión. Consulta [misiones](/es/creating-worlds/quests/).                                                                                               |
+
+Arrastra desde el punto de la derecha de un nodo hasta el punto de la izquierda del siguiente. Las acciones se ejecutan en el orden en que las conectas. **If / Else** recibe un disparador y una **Condition** en la misma entrada, y continúa por la rama **True** o **False**.
+
+## Estados de la historia
+
+Un estado de la historia es algo que recuerda tu historia. Las páginas lo leen y lo cambian, y un disparador puede activarse cuando uno cambia.
+
+Cada estado de la historia tiene un tipo:
+
+- **Yes / No**
+- **Whole number**
+- **Decimal number**
+- **List**, un conjunto de valores con nombre
+
+Cada uno tiene también un ámbito que decide quién lo comparte:
+
+- **Per player.** Cada jugador tiene su propio valor. Úsalo para el progreso, como "habló con el guardia".
+- **Shared across the server.** Un único valor para todos. Úsalo para hechos compartidos, como "el puente está reparado".
+
+Un estado de la historia puede empezar con un valor que tú eliges. La acción **Change story state** fija un valor o suma una cantidad. El nodo **Condition** compara un estado de la historia con un valor. Gestionas los estados de la historia en el catálogo de estados de la historia, donde también puedes restablecer los valores guardados.
+
+## De dónde vienen los nodos
+
+Los nodos que ves dependen de tu servidor. Algunos nodos necesitan una función que tu servidor todavía no tiene, o vienen de una [extensión](/es/extensions/overview/) que instalaste. Studio conserva ese nodo en tu borrador, pero no puedes publicarlo hasta que tu servidor pueda ejecutarlo.
+
+## Relacionado
+
+- [Fundamentos de Flow](/es/creating-worlds/flow-basics/), tu primera regla
+- [PNJ y diálogos](/es/creating-worlds/npcs-and-dialogue/), conversaciones que leen estados de la historia

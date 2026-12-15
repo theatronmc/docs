@@ -1,0 +1,54 @@
+---
+title: Collega Minecraft
+description: Installa il plugin Theatron sul tuo server Paper e collegalo a Studio con un solo comando.
+sidebar:
+  order: 2
+sourceHash: 8fe6efcc1560
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Il collegamento installa il plugin e dice a Studio a quale server inviare i tuoi contenuti. Prima ti serve un [server in Studio](/it/getting-started/create-a-server/).
+
+## Passaggi
+
+1. In Studio, scarica il plugin per la tua versione di Minecraft. È l'unico file da installare.
+2. Copia il plugin nella cartella `plugins` del tuo server e riavvia il server.
+3. Esegui il comando che Studio mostra. Eseguilo nella console del server, oppure in gioco da operatore:
+
+   ```text
+   /theatron link <token>
+   ```
+
+4. Aspetta un attimo. Theatron scarica il resto da solo. Gli amministratori online possono seguire l'avanzamento in una barra in alto sullo schermo.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La pagina di Studio che mostra il download del plugin e il comando di collegamento con il suo pulsante di copia."
+  file="src/assets/media/link-minecraft-command.png"
+/>
+
+Studio resta in attesa del tuo server. Quando si collega, la pagina lo segna come collegato e poi mostra la versione di Minecraft, la versione del plugin e i giocatori online. Il server compare ora come **Online** nel tuo elenco dei server.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Studio passa da in attesa a collegato mentre il comando gira nella console del server."
+  file="src/assets/media/link-minecraft-connected.gif"
+/>
+
+## Il comando scade
+
+Un comando vale 15 minuti. Seleziona **Nuovo comando** per averne uno nuovo. Tieni il comando privato finché non lo usi.
+
+## Se il server non si collega
+
+Controlla queste cause:
+
+- Il server usa Paper. I server Spigot e vanilla non possono caricare il plugin.
+- Il plugin è nella cartella `plugins` e hai riavviato il server dopo averlo aggiunto.
+- Hai eseguito il comando nella console, oppure in gioco da operatore.
+- Il server raggiunge internet. La pagina di [risoluzione dei problemi](/it/troubleshooting/) tratta i firewall.
+
+## Prossimo passo
+
+Quando il server è collegato, Studio ti suggerisce i prossimi passi. Continua con il [tuo primo NPC](/it/getting-started/first-npc/).

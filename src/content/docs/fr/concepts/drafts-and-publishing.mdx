@@ -1,0 +1,59 @@
+---
+title: Brouillons et publication
+description: Ce qu'est un brouillon, ce que fait la publication, comment lire les états de livraison et quelles fonctionnalités ne sont pas encore disponibles.
+sidebar:
+  order: 1
+sourceHash: 1efc9cd4068e
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Studio garde deux versions de votre contenu : un brouillon et une version publiée. Les joueurs ne voient que ce que vous avez publié.
+
+## Brouillon
+
+Quand vous enregistrez une page, un personnage ou un objet, vous enregistrez un brouillon. L'élément **Publish** de la barre latérale indique combien de changements attendent d'être publiés. Un brouillon n'affecte pas le jeu, vous pouvez donc le laisser inachevé.
+
+## Publier
+
+Ouvrez **Publish** pour relire vos changements et les envoyer au serveur relié.
+
+1. Studio liste ce que vous avez ajouté, modifié et supprimé (**Added**, **Modified** et **Removed**), avec un état **Ready**, **No changes** ou **Blocked**.
+2. Si l'état est **Blocked**, Studio liste les **Problems to fix**, chacun avec son emplacement, par exemple une page Flow ou un nœud.
+3. Sélectionnez **Publish**. Vous pouvez ajouter un **Version message** pour reconnaître la version plus tard, ou publier sans message.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La page Publish avec des changements Added, Modified et Removed et un état Ready."
+  file="src/assets/media/publish-review.png"
+/>
+
+Seuls les administrateurs de l'espace de travail peuvent publier. Les joueurs restent en ligne pendant l'opération. Si le serveur est hors ligne, le changement arrive à son retour.
+
+## États de livraison
+
+La barre latérale et l'historique indiquent où en est une publication :
+
+| État                   | Que faire                                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------------------------- |
+| Waiting for the server | Rien. Le changement arrive quand le serveur est de nouveau en ligne.                                  |
+| Restart needed         | Redémarrez le serveur Minecraft. La livraison reprend toute seule, et vous ne publiez pas de nouveau. |
+| Delivery failed        | Relancez la livraison depuis l'historique, puis lisez le [dépannage](/fr/troubleshooting/).           |
+| Live                   | Cette version est celle qui tourne sur le serveur.                                                    |
+
+Un changement qui utilise une extension peut demander un redémarrage au préalable. Tant que le serveur ne charge pas l'extension, cette publication échoue.
+
+L'historique liste les publications précédentes avec leurs messages. Ouvrez-le pour voir quelle version est **Live**.
+
+## Packs de ressources
+
+Les ressources personnalisées, comme les textures d'objets, demandent un pack de ressources. Quand une publication modifie des ressources, Theatron construit un nouveau pack. Les joueurs le téléchargent à leur arrivée et doivent l'accepter. Attendez la fin de la livraison avant de tester un changement qui inclut un pack.
+
+## Fonctionnalités pas encore disponibles
+
+Studio affiche certaines fonctionnalités avec un badge **Coming soon** : Economy (monnaies et prix), Scenarios, Marketplace et Social. Elles ne sont pas prêtes à l'emploi, donc cette documentation ne les couvre pas.
+
+## Voir aussi
+
+- [Comment fonctionne Theatron](/fr/how-it-works/)
+- [Dépannage](/fr/troubleshooting/) quand un changement publié n'apparaît pas

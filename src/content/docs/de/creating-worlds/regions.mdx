@@ -1,0 +1,95 @@
+---
+title: Regionen und Verhalten
+description: Gib einem Bereich deiner Karte eigene Regeln und Leben mit Regionseinstellungen und Verhalten wie Menschenmengen, Mobs, Effekten und Zutrittsregeln.
+sidebar:
+  order: 5
+sourceHash: 74f5392e09a3
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Eine Region ist ein benannter Bereich auf der [Karte](/de/creating-worlds/map/). Sie hat zwei Aufgaben. Sie enthält Regeln für den Raum, und sie startet [Flow](/de/concepts/flow/)-Regeln, wenn ein Spieler sie betritt oder verlässt.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Eine auf der Karte eingezeichnete Region mit Name und Farbe."
+  file="src/assets/media/regions-on-map.png"
+/>
+
+## Regionseinstellungen
+
+Öffne eine Region, um ihre Einstellungen zu bearbeiten. Sie sind in Abschnitte gegliedert:
+
+| Abschnitt                    | Was er steuert                                                               |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| **Permissions**              | Wer in der Region Aktionen ausführen darf.                                   |
+| **Actions and items**        | Welche Aktionen für Spieler und Items erlaubt sind.                          |
+| **Combat and damage**        | Kampf, Unverwundbarkeit und Schadensquellen.                                 |
+| **Creatures and explosions** | Kreaturen, Spawning, Explosionen und Zerstörung.                             |
+| **Environment**              | Naturphänomene, Flüssigkeiten und Umweltveränderungen.                       |
+| **Player status**            | Regeneration, Hunger und regelmäßige Effekte.                                |
+| **Messages**                 | Chat, Hinweise und der Text, den Spieler beim Betreten oder Verlassen sehen. |
+
+Eine Einstellung kann auf **Inherit** stehen. Dann übernimmt sie ihren Wert von der übergeordneten Region oder vom Server, wenn es keine gibt.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Die Regionseinstellungen mit geöffnetem Abschnitt Combat and damage."
+  file="src/assets/media/regions-settings.png"
+/>
+
+## Verhalten
+
+Ein Verhalten gibt einer Region etwas, das aktiv bleibt. Öffne die Verhalten einer Region und wähle **Add behavior**. Du kannst ein Verhalten jederzeit entfernen. Die Änderung gilt, wenn du veröffentlichst.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Das Verhalten-Panel einer Region mit geöffneter Liste Add behavior."
+  file="src/assets/media/regions-behaviors.png"
+/>
+
+### Den Raum zum Leben erwecken
+
+| Verhalten       | Einstellungen                                                                                                                                                        |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Population**  | Wie viele NPCs gleichzeitig unterwegs sind und wann: immer, tagsüber, nachts, in der Dämmerung oder zu eigenen Zeiten. Große Menschenmengen verlangsamen den Server. |
+| **Animals**     | Das Tier, wie viele gleichzeitig, ob sie sich vermehren können und ob sie umherstreifen. Ein Tier, das nicht umherstreift, bleibt stehen.                            |
+| **Mob spawner** | Der Mob, die höchste Zahl lebender Mobs, wie oft der Spawner prüft und ob er nur nachts läuft.                                                                       |
+| **Mob waves**   | Aufeinanderfolgende Monsterwellen, wie in einer Wellenarena.                                                                                                         |
+
+### Die Regeln ändern
+
+| Verhalten             | Was es tut                                                                                                                                                                    |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Entry requirement** | Wer eintritt, braucht eine der gewählten Rollen oder ein Item, sonst wird er zurückgedrängt. Sind beide gesetzt, braucht der Spieler beides.                                  |
+| **Allowed items**     | Legt fest, welche Items benutzt oder platziert werden dürfen: alles, nichts, nur eine Liste oder alles außer einer Liste. Überlappende Regionen werden restriktiv kombiniert. |
+| **Keep inventory**    | Spieler behalten Inventar, Stufen und Erfahrung, wenn sie in der Region sterben.                                                                                              |
+
+### Den Spieler verändern
+
+| Verhalten           | Was es tut                                                                                                     |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Potion effect**   | Ein Effekt mit Stufe, der bleibt, solange der Spieler in der Region ist, und kurz nach dem Verlassen endet.    |
+| **Flight**          | Spieler können in der Region fliegen. Beim Verlassen verlieren sie das, außer im Kreativ- oder Zuschauermodus. |
+| **Checkpoint**      | Setzt den Respawn-Punkt für alle, die eintreten.                                                               |
+| **Launch on entry** | Schleudert den Spieler beim Betreten los, mit einer Stärke und einer Richtung: hoch, vorwärts oder rückwärts.  |
+
+### Die Stimmung setzen
+
+| Verhalten         | Was es tut                                                                                               |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| **Particles**     | Effekte wie Flammen, Rauch, Herzen oder Noten um Spieler in der Region, in einer Intensität deiner Wahl. |
+| **Ambient sound** | Ein sich wiederholendes Geräusch: Höhle, Wasser, Feuer, Vögel, Wind oder eine Spieluhr.                  |
+
+### Am Laufen halten
+
+Minecraft führt nur die Teile der Welt aus, die in der Nähe eines Spielers liegen. Ist niemand in der Nähe, bleiben Bewohner stehen und Spawner stoppen. **Keep chunks loaded** hält die Region die ganze Zeit am Laufen. Das kostet Serverleistung, solange es eingeschaltet ist. Nutze es also für das Hauptdorf und nicht für jede Hütte. Sehr große Regionen werden abgelehnt.
+
+## Noch nicht aktiv
+
+Die Liste zeigt außerdem **Boss** und **Capture point**. Der Server führt sie noch nicht aus, verlass dich also nicht darauf.
+
+## Siehe auch
+
+- [NPCs und Dialoge](/de/creating-worlds/npcs-and-dialogue/), Charaktere, die du einzeln platzierst
+- [Flow-Grundlagen](/de/creating-worlds/flow-basics/), Regeln, die starten, wenn ein Spieler eine Region betritt

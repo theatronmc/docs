@@ -1,0 +1,47 @@
+---
+title: Jugadores y moderación
+description: Mira quién está conectado, consulta los detalles de un jugador y expulsa, veta, silencia, teletransporta o cambia el modo de juego de un jugador desde Studio.
+sidebar:
+  order: 2
+sourceHash: ec0c3766f22f
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Studio muestra los jugadores que están ahora mismo en tu servidor. El servidor debe estar [conectado](/es/getting-started/link-minecraft/) y en línea.
+
+## Jugadores conectados
+
+Abre **Players** para ver la lista. Se actualiza cada 2 segundos. Busca por nombre y lee cada tarjeta para ver la salud, la armadura, el modo de juego y el ping. Si Studio dice que la presencia no está disponible en este servidor, actualiza el plugin de Theatron.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La página Players con algunos jugadores conectados y sus tarjetas."
+  file="src/assets/media/players-online.png"
+/>
+
+## Detalles del jugador
+
+En el [mapa](/es/creating-worlds/map/), selecciona un jugador para abrir sus detalles: mundo y posición, modo de juego, ping, nivel de XP, si está volando o agachado, y su inventario con equipo y durabilidad.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="El panel de detalles del jugador en el mapa con el inventario y los botones de moderación."
+  file="src/assets/media/players-details.png"
+/>
+
+## Acciones
+
+| Acción                | Qué hace                                                                                                                                                                                      |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Kick**              | Desconecta al jugador.                                                                                                                                                                        |
+| **Ban**               | Desconecta al jugador y le impide volver a entrar. Puedes añadir un motivo que el jugador verá. Un veto es permanente. Para levantarlo, quita al jugador de la lista de vetados del servidor. |
+| **Mute** / **Unmute** | Silencia al jugador o levanta el silencio.                                                                                                                                                    |
+| **Game mode**         | Cambia el modo de juego del jugador.                                                                                                                                                          |
+| **Teleport**          | Mueve al jugador a una posición del mapa después de que confirmes. Si no hay un lugar seguro allí, el jugador no se mueve.                                                                    |
+
+Studio registra un veto en el registro de auditoría. Cuando el jugador sale del servidor, las acciones dejan de estar disponibles. Si el servidor está sin conexión, Studio te avisa de que el comando no se entregó.
+
+## Roles del servidor
+
+Los detalles también listan los roles del servidor del jugador. Puedes añadir un rol, o ascender y descender al jugador a lo largo de una ruta. Esto funciona después de publicar una configuración de permisos. Consulta [permisos](/es/managing-servers/permissions/).

@@ -1,0 +1,54 @@
+---
+title: Relier Minecraft
+description: Installez le plugin Theatron sur votre serveur Paper et connectez-le à Studio avec une seule commande.
+sidebar:
+  order: 2
+sourceHash: 8fe6efcc1560
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+La liaison installe le plugin et indique à Studio vers quel serveur envoyer votre contenu. Il vous faut d'abord un [serveur dans Studio](/fr/getting-started/create-a-server/).
+
+## Étapes
+
+1. Dans Studio, téléchargez le plugin pour votre version de Minecraft. C'est le seul fichier que vous installez.
+2. Copiez le plugin dans le dossier `plugins` de votre serveur et redémarrez le serveur.
+3. Exécutez la commande que Studio affiche. Lancez-la dans la console du serveur, ou dans le jeu en tant qu'opérateur :
+
+   ```text
+   /theatron link <token>
+   ```
+
+4. Patientez un instant. Theatron télécharge le reste tout seul. Les administrateurs en ligne peuvent suivre la progression dans une barre en haut de l'écran.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La page de Studio qui affiche le téléchargement du plugin et la commande de liaison avec son bouton de copie."
+  file="src/assets/media/link-minecraft-command.png"
+/>
+
+Studio surveille votre serveur. Il passe de **Listening** à **connected**, puis affiche la version de Minecraft, la version du plugin et les joueurs en ligne. Le serveur apparaît alors comme **Online** dans votre liste de serveurs.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Studio passe de Listening à connected pendant que la commande s'exécute dans la console du serveur."
+  file="src/assets/media/link-minecraft-connected.gif"
+/>
+
+## La commande expire
+
+Une commande fonctionne pendant 15 minutes. Sélectionnez **New command** pour en obtenir une nouvelle. Gardez la commande privée jusqu'à ce que vous l'utilisiez.
+
+## Si le serveur ne se connecte pas
+
+Vérifiez ces causes :
+
+- Le serveur utilise Paper. Les serveurs Spigot et vanilla ne peuvent pas charger le plugin.
+- Le plugin est dans le dossier `plugins`, et vous avez redémarré le serveur après l'avoir ajouté.
+- Vous avez exécuté la commande dans la console, ou dans le jeu en tant qu'opérateur.
+- Le serveur peut accéder à Internet. Le [dépannage](/fr/troubleshooting/) traite des pare-feu.
+
+## Suite
+
+Quand le serveur est connecté, Studio vous suggère les prochaines étapes. Continuez avec [votre premier PNJ](/fr/getting-started/first-npc/).

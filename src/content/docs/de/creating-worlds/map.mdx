@@ -1,0 +1,104 @@
+---
+title: Die Karte
+description: Platziere NPCs, Points of Interest, den Spawn und Regionen auf einer Live-Karte deiner Welt und sieh zu, wie sich Spieler darauf bewegen.
+sidebar:
+  order: 0
+sourceHash: b99a78ede232
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Auf der **Map** platzierst du Dinge in deiner Welt. Sie zeigt das Gelände deines Servers, die Spieler, die online sind, und alles, was du platziert hast. Du brauchst einen [verbundenen Server](/de/getting-started/link-minecraft/).
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Die Karte einer Welt mit Werkzeugleiste, einigen NPCs, einer Region und Spielern, die online sind."
+  file="src/assets/media/map-overview.png"
+/>
+
+## Das Gelände
+
+Wähle oben die Welt: **Main world**, **Nether** oder **End**. Studio zeichnet das Gelände, das dein Server gerendert hat.
+
+- **Generate map** startet das erste Rendern. Ein vollständiges Rendern kann viele Serverressourcen verbrauchen und läuft im Hintergrund weiter, deshalb bittet Studio dich um eine Bestätigung.
+- **Complete map** rendert die Teile, die noch fehlen. Wenn nichts passiert, gibt es nichts mehr zu rendern.
+- **Stop render** bricht ein laufendes Rendern ab.
+
+Geländeabschnitte erscheinen, sobald sie fertig sind. Wenn der Server offline ist, kann Studio kein Live-Gelände zeigen, aber du kannst trotzdem Dinge auf dem Raster platzieren. Wenn Studio dich bittet, das Plugin zu aktualisieren, aktualisiere das Theatron-Plugin auf deinem Server, um die Live-Karte zu sehen.
+
+Zoome mit den Reglern oder dem Mausrad, ziehe zum Verschieben und wähle **Show the whole world**, um alles zu sehen. **Refresh map** lädt die Ansicht neu.
+
+## Werkzeuge
+
+Wähle ein Werkzeug in der Werkzeugleiste und klicke dann auf die Karte oder zeichne darauf.
+
+| Werkzeug   | Was es platziert                                              |
+| ---------- | ------------------------------------------------------------- |
+| **Move**   | Nichts. Ziehe die Karte und wähle ein Objekt zum Bearbeiten.  |
+| **NPC**    | Einen Charakter, der hier steht, außerhalb jeder Region.      |
+| **Point**  | Einen Ort, der sich ankündigt, wenn ein Spieler ihn erreicht. |
+| **Spawn**  | Wo Spieler erscheinen.                                        |
+| **Region** | Ein benanntes Gebiet.                                         |
+
+### NPCs
+
+Klicke mit dem Werkzeug **NPC**, um einen Charakter zu erstellen. Speichere zuerst deine Kartenänderungen. Wähle dann den NPC, um seinen Namen und seine Blickrichtung festzulegen. Wähle **Open NPC sheet**, um sein Profil zu bearbeiten, oder **Open Flow**, um ihm Verhalten zu geben. Siehe [NPCs und Dialoge](/de/creating-worlds/npcs-and-dialogue/).
+
+Um einen NPC dorthin zu bewegen, wo ein Spieler steht, wähle **Move to a player…** und dann den Spieler. Studio bittet dich um eine Bestätigung, und der NPC behält seine Blickrichtung. Du kannst keinen Spieler wählen, der offline ist, in einer anderen Welt, im Zuschauermodus oder nicht auf dem Boden.
+
+### Points of Interest
+
+Ein Point kündigt sich an, wenn ein Spieler ihn erreicht. Du legst fest:
+
+| Einstellung         | Was sie bewirkt                                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Radius**          | Wie nah ein Spieler kommen muss, in Blöcken. Die Höhe zählt nicht.                                                     |
+| **Message**         | Der Text, den Spieler sehen. Wenn er leer ist, sehen Spieler den Namen des Points.                                     |
+| **Where it shows**  | **Above the hotbar**, **In chat** oder **On screen**.                                                                  |
+| **Sound**           | **None**, **Chime**, **Bell**, **Level up**, **Portal** oder **Pop**.                                                  |
+| **First time only** | Jeder Spieler sieht den Point nur einmal, wie eine Entdeckung. Der Server vergisst beim Neustart, wer ihn gesehen hat. |
+
+Wähle **Open Flow**, um Regeln vom Point aus zu starten.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Ein Spieler läuft in einen Point of Interest und sieht seine Nachricht über der Hotbar."
+  file="src/assets/media/map-point-in-game.gif"
+/>
+
+### Spawn
+
+Der Spawn ist der Ort, an dem Spieler erscheinen. Eine Welt hat nur einen.
+
+### Regionen
+
+Wähle das Werkzeug **Region** und klicke, um Punkte rund um das Gebiet zu setzen. Klicke auf den ersten Punkt, um die Form zu schließen. Eine Region braucht mindestens 3 und höchstens 64 Punkte. Die Punkte müssen sich voneinander unterscheiden, die Fläche darf nicht leer sein und die Seiten dürfen sich nicht kreuzen.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Zeichne eine Region Punkt für Punkt und schließe sie auf dem ersten Punkt."
+  file="src/assets/media/map-draw-region.gif"
+/>
+
+Wähle eine Region, um Folgendes festzulegen:
+
+| Einstellung       | Was sie bewirkt                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------- |
+| **Name**          | Was du auf der Karte und in Flow siehst.                                                       |
+| **Preset**        | **Standard**, **PvP**, **Safe**, **Protected** oder **Custom**.                                |
+| **Color**         | Die Farbe des Gebiets auf der Karte.                                                           |
+| **Parent region** | Eine Region kann innerhalb einer anderen liegen und muss darin bleiben.                        |
+| **Priority**      | Wo sich Regionen überlappen, bestimmt die mit der höheren Priorität die ausdrücklichen Regeln. |
+| **Settings**      | Die Regeln der Region. Siehe [Regionen und Verhalten](/de/creating-worlds/regions/).           |
+
+Ziehe die Punkte, um eine Region in der Größe zu ändern. Nutze **Flow**, um auf Spieler zu reagieren, die eintreten oder gehen, und **Behaviors**, um der Region Menschenmengen, Mobs und Effekte zu geben.
+
+## Speichern, rückgängig machen und veröffentlichen
+
+Änderungen auf der Karte sind Entwürfe. Speichere die Karte, bevor du den Flow oder die **Behaviors** eines Objekts öffnest und bevor du einen NPC erstellst. Bis du den Editor verlässt, bringst du mit Strg+Z oder Cmd+Z etwas zurück, das du gelöscht hast. Wenn du eine Region löschst, verschwinden ihre Regeln, ihr Flow und ihre **Behaviors** mit ihr. Wenn du eine übergeordnete Region löschst, werden ihre untergeordneten Regionen gelöst.
+
+Wenn du zu einer anderen Welt wechselst, fragt Studio nach, bevor es ungespeicherte Änderungen verwirft. Positionen in einer Welt, die dein Server nicht mehr hat, bleiben erhalten, lassen sich aber nicht veröffentlichen. Wähle **Reassign**, um sie in eine verfügbare Welt zu verschieben. Dann [veröffentliche](/de/concepts/drafts-and-publishing/).
+
+## Spieler auf der Karte
+
+Spieler, die online sind, erscheinen auf der Karte und in der **Map legend**, neben NPCs, dem Spawn, Points of Interest und Regionen. Wähle einen Spieler, um seine Details zu sehen und ihn zu moderieren. Siehe [Spieler und Moderation](/de/managing-servers/players/).

@@ -1,0 +1,58 @@
+---
+title: Permissions
+description: Gérez les rôles du serveur, les pistes et les préréglages dans Studio, et gardez-les synchronisés avec LuckPerms sur votre serveur.
+sidebar:
+  order: 3
+sourceHash: ae21ac9740fc
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Ouvrez **Permissions** dans Studio pour décider qui peut faire quoi sur votre serveur. Vous construisez les rôles dans un brouillon, et Theatron les applique grâce à [LuckPerms](https://luckperms.net/), un plugin de permissions dont votre serveur a besoin. Sans lui, Studio indique que la gestion des permissions n'est pas disponible.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La page Permissions avec la liste des rôles du serveur et l'éditeur de rôle."
+  file="src/assets/media/permissions-roles.png"
+/>
+
+## Rôles du serveur
+
+Un rôle du serveur est un ensemble de permissions nommé. Sélectionnez **New role** et définissez :
+
+- **Role name**
+- **Inherits from**, pour reprendre toutes les permissions d'un autre rôle
+- **Default role**, que les nouveaux joueurs reçoivent automatiquement
+
+L'éditeur de rôle a quatre sections : **General**, **Permissions**, **Appearance** et **Advanced**. La liste indique le poids de chaque rôle et le nombre de permissions qu'il contient.
+
+Dans **Permissions**, chaque permission est **Allow** ou **Deny**. Vous pouvez limiter une permission à un contexte ou à une date. Studio signale les permissions critiques et celles qu'un rôle hérite, et il liste les caractères génériques qu'un rôle utilise.
+
+## Pistes
+
+Une piste est une liste ordonnée de rôles que les joueurs parcourent. Sélectionnez **New track**, nommez-la et choisissez les rôles dans l'ordre de promotion. Vous pouvez ensuite promouvoir ou rétrograder un joueur d'un cran à la fois.
+
+## Préréglages
+
+Les **Presets** ajoutent à votre brouillon un ensemble prêt à l'emploi de rôles et de pistes. Un préréglage qui demande quelque chose que votre serveur n'a pas est marqué comme non disponible.
+
+## Rester synchronisé avec le serveur
+
+Studio compare votre brouillon à ce qui tourne sur le serveur et vous dit quoi faire :
+
+| Message                             | Que faire                                                                                                                        |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| An existing configuration was found | Sélectionnez **Import configuration**. L'import lit les rôles, les pistes et les attributions, et ne change rien sur le serveur. |
+| Sync never completed                | Sélectionnez **Sync from server**. Vous ne pouvez pas publier tant que Theatron n'a pas lu la configuration actuelle.            |
+| Repair required                     | Sélectionnez **Inspect and repair**. Les changements sont suspendus jusqu'à ce que tout soit de nouveau cohérent.                |
+| Theatron and the server are in sync | Rien. Sélectionnez **Refresh from server** après avoir modifié des permissions en dehors de Theatron.                            |
+
+Les imports, les actualisations et les réparations s'exécutent en arrière-plan, vous pouvez donc continuer à travailler.
+
+## Retirer un rôle
+
+Sélectionnez **Retire** sur un rôle pour le retirer. Studio indique combien de joueurs, de rôles enfants et de pistes il touche. Vous déplacez ensuite ces joueurs vers un autre rôle, ou vous supprimez leur accès. **Delete role** supprime le rôle de votre brouillon avec ses références dans les pistes et l'héritage, et ne relie pas à nouveau les autres rôles. Vous ne pouvez pas retirer le rôle par défaut. Choisissez d'abord un autre rôle par défaut.
+
+## Publier
+
+Publiez les changements de permissions comme n'importe quel autre changement. Consultez [brouillons et publication](/fr/concepts/drafts-and-publishing/).

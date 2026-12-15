@@ -1,0 +1,79 @@
+---
+title: Crea il tuo primo NPC
+description: Piazza un personaggio sulla mappa, dagli un nome e una skin, fallo parlare quando un giocatore ci clicca sopra e pubblica.
+sidebar:
+  order: 3
+sourceHash: f6dbb8411105
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+In questa guida metti un personaggio nel tuo mondo e lo fai salutare. Ti serve un [server collegato](/it/getting-started/link-minecraft/).
+
+## Piazza il personaggio
+
+1. Apri **Mappa** in Studio.
+2. Scegli lo strumento **NPC**, poi clicca sulla mappa dove deve stare il personaggio. Scegli un posto dove passano i giocatori, come lo spawn o l'ingresso di un villaggio.
+3. Apri l'NPC per modificarlo.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Scegli lo strumento NPC e clicca sulla mappa per piazzare un personaggio."
+  file="src/assets/media/first-npc-place.gif"
+/>
+
+## Imposta il profilo
+
+1. Inserisci un **Nome** che i giocatori possano ripetere in chat, come Aldo.
+2. Scegli una skin. Inserisci il nome utente Minecraft di un giocatore di cui vuoi la skin, oppure seleziona **Apri il catalogo delle skin**.
+3. Sotto **Movimento**, scegli **Fermo** così i giocatori trovano sempre il personaggio nello stesso posto.
+4. Seleziona **Salva**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Il profilo dell'NPC con un nome, una skin e Movimento impostato su Fermo."
+  file="src/assets/media/first-npc-profile.png"
+/>
+
+## Fallo parlare
+
+Il profilo ha una sezione **Interazioni**. Seleziona **Apri il Flow di questo NPC**. Flow è il posto dove dici al personaggio cosa fare.
+
+1. Aggiungi il trigger **Clic destro**. Parte quando un giocatore fa clic destro su questo NPC.
+2. Aggiungi l'azione **Apri dialogo** e collega il trigger all'azione. Trascina dal punto a destra del trigger al punto a sinistra dell'azione.
+3. In **Apri dialogo**, scegli **Nuovo dialogo**, poi seleziona **Modifica il dialogo**.
+4. Aggiungi un **Messaggio dell’NPC** con un breve saluto. Per esempio: "Benvenuto al villaggio. Sono Aldo. Torna quando avrai qualche moneta."
+5. Seleziona **Salva pagina**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La pagina Flow con il trigger Clic destro collegato all'azione Apri dialogo."
+  file="src/assets/media/first-npc-flow.png"
+/>
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="L'editor del dialogo con un solo messaggio dell'NPC."
+  file="src/assets/media/first-npc-dialogue.png"
+/>
+
+Per capire cosa sono i trigger e le azioni, leggi [Flow](/it/concepts/flow/).
+
+## Pubblica
+
+1. Apri **Pubblica**. Studio elenca ciò che hai aggiunto e modificato, e mostra se lo stato è **Pronta**.
+2. Seleziona **Pubblica**. Puoi aggiungere un messaggio per dare un nome alla versione.
+3. Entra nel server e fai clic destro sul personaggio.
+
+<MediaPlaceholder
+  kind="video"
+  title="In gioco, un giocatore fa clic destro sul personaggio e legge il saluto in chat."
+  file="src/assets/media/first-npc-result.mp4"
+/>
+
+Per la maggior parte delle modifiche non devi riavviare il server, e i giocatori non devono uscire. Se il server è spento quando pubblichi, la modifica arriva quando torna online.
+
+## Prossimi passi
+
+- Scopri di più su [NPC e dialoghi](/it/creating-worlds/npcs-and-dialogue/).
+- Aggiungi una regola con le [basi di Flow](/it/creating-worlds/flow-basics/).

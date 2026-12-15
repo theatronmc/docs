@@ -1,0 +1,40 @@
+---
+title: Comment fonctionne Theatron
+description: Comment un changement fait dans Studio atteint votre serveur Minecraft et vos joueurs.
+sidebar:
+  order: 2
+sourceHash: df457488268f
+---
+
+import MediaPlaceholder from "../../../components/MediaPlaceholder.astro";
+
+Theatron compte deux parties. **Studio** est l'éditeur que vous ouvrez dans votre navigateur, où vous créez des personnages, des règles, des quêtes et des objets. Le **plugin Theatron** vit sur votre serveur Minecraft et amène dans le jeu ce que vous créez.
+
+Votre monde reste où il est. Theatron n'héberge pas votre serveur. Il lui livre votre contenu.
+
+## De l'idée au jeu
+
+1. **Modifier.** Changez quelque chose dans Studio, comme un personnage, une règle ou un objet.
+2. **Enregistrer.** Studio garde votre changement comme brouillon. Les joueurs ne le voient pas encore.
+3. **Publier.** Studio envoie le changement à votre serveur.
+4. **Jouer.** Le plugin applique le changement. Dans la plupart des cas, les joueurs le voient sans redémarrage.
+
+<MediaPlaceholder
+  kind="video"
+  title="Un court clip : changer le message d'accueil d'un PNJ dans Studio, publier, puis voir le nouveau message dans le jeu."
+  file="src/assets/media/how-it-works-edit-to-game.mp4"
+/>
+
+Lisez [brouillons et publication](/fr/concepts/drafts-and-publishing/) pour comprendre ce que signifie chaque état.
+
+## Ce que vous pouvez créer
+
+- Des [personnages et des dialogues](/fr/creating-worlds/npcs-and-dialogue/) qui parlent, marchent et se battent.
+- Des [règles](/fr/creating-worlds/flow-basics/) qui réagissent à ce que font les joueurs.
+- Des [quêtes](/fr/creating-worlds/quests/) avec des objectifs et des récompenses.
+- Des [objets personnalisés](/fr/creating-worlds/items/) avec leur propre apparence et leurs propres capacités.
+- Des [régions](/fr/creating-worlds/regions/) avec leurs propres règles, leurs foules et leur ambiance.
+
+## Prêt à commencer
+
+[Créez un serveur](/fr/getting-started/create-a-server/) dans Studio, puis reliez-le à votre serveur Minecraft. Pour tout faire tourner sur votre propre machine, lisez [l'auto-hébergement](/fr/self-hosting/overview/).

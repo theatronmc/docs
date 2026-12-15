@@ -1,0 +1,79 @@
+---
+title: Créer votre premier PNJ
+description: Placez un personnage sur la carte, donnez-lui un nom et un skin, faites-le parler quand un joueur clique dessus, puis publiez.
+sidebar:
+  order: 3
+sourceHash: f6dbb8411105
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Dans ce tutoriel, vous placez un personnage dans votre monde et vous le faites dire bonjour. Il vous faut un [serveur relié](/fr/getting-started/link-minecraft/).
+
+## Placer le personnage
+
+1. Ouvrez **Map** dans Studio.
+2. Choisissez l'outil **NPC**, puis cliquez sur la carte à l'endroit où le personnage doit se tenir. Choisissez un lieu de passage pour les joueurs, comme le point d'apparition ou l'entrée d'un village.
+3. Ouvrez le PNJ pour le modifier.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Choisissez l'outil NPC et cliquez sur la carte pour placer un personnage."
+  file="src/assets/media/first-npc-place.gif"
+/>
+
+## Configurer le profil
+
+1. Saisissez un **Name** que les joueurs peuvent répéter dans le chat, par exemple Aldo.
+2. Choisissez un skin. Saisissez le nom d'utilisateur Minecraft d'un joueur dont vous voulez le skin, ou sélectionnez **Open skin catalog**.
+3. Sous **Movement**, choisissez **Still** pour que les joueurs retrouvent toujours le personnage au même endroit.
+4. Sélectionnez **Save**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Le profil du PNJ avec un nom, un skin et Movement réglé sur Still."
+  file="src/assets/media/first-npc-profile.png"
+/>
+
+## Le faire parler
+
+Le profil contient une section **Interactions**. Sélectionnez **Open this NPC's Flow**. Flow est l'endroit où vous dites au personnage quoi faire.
+
+1. Ajoutez le déclencheur **Right click**. Il démarre quand un joueur fait un clic droit sur ce PNJ.
+2. Ajoutez l'action **Open dialogue** et reliez-y le déclencheur. Faites glisser depuis le point à droite du déclencheur jusqu'au point à gauche de l'action.
+3. Dans **Open dialogue**, choisissez **New dialogue**, puis sélectionnez **Edit dialogue**.
+4. Ajoutez un **NPC message** avec un court message d'accueil. Par exemple : « Bienvenue au village. Je suis Aldo. Revenez quand vous aurez quelques pièces. »
+5. Sélectionnez **Save page**.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La page Flow avec le déclencheur Right click relié à l'action Open dialogue."
+  file="src/assets/media/first-npc-flow.png"
+/>
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="L'éditeur de dialogue avec un seul NPC message."
+  file="src/assets/media/first-npc-dialogue.png"
+/>
+
+Pour savoir ce que sont les déclencheurs et les actions, lisez [Flow](/fr/concepts/flow/).
+
+## Publier
+
+1. Ouvrez **Publish**. Studio liste ce que vous avez ajouté et modifié, et indique si tout est **Ready**.
+2. Sélectionnez **Publish**. Vous pouvez ajouter un message pour nommer la version.
+3. Rejoignez le serveur et faites un clic droit sur le personnage.
+
+<MediaPlaceholder
+  kind="video"
+  title="Dans le jeu, un joueur fait un clic droit sur le PNJ et lit le message d'accueil dans le chat."
+  file="src/assets/media/first-npc-result.mp4"
+/>
+
+Vous ne redémarrez pas le serveur pour la plupart des changements, et les joueurs ne se déconnectent pas. Si le serveur est éteint au moment de la publication, le changement arrive à son retour.
+
+## Suite
+
+- Découvrez-en plus sur les [PNJ et les dialogues](/fr/creating-worlds/npcs-and-dialogue/).
+- Ajoutez une règle avec les [bases de Flow](/fr/creating-worlds/flow-basics/).

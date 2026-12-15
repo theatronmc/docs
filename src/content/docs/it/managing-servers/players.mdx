@@ -1,0 +1,47 @@
+---
+title: Giocatori e moderazione
+description: Vedi chi è online, guarda i dettagli di un giocatore ed espelli, banna, silenzia, teletrasporta o cambia la modalità di gioco da Studio.
+sidebar:
+  order: 2
+sourceHash: ec0c3766f22f
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Studio mostra i giocatori che sono sul tuo server in questo momento. Il server deve essere [collegato](/it/getting-started/link-minecraft/) e online.
+
+## Giocatori online
+
+Apri **Giocatori** per vedere l'elenco. Si aggiorna ogni 2 secondi. Cerca per nome e leggi ogni scheda per salute, armatura, modalità di gioco e ping. Se Studio dice che il modulo Presence non è disponibile su questo server, aggiorna il plugin Theatron.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La pagina Giocatori con alcuni giocatori online e le loro schede."
+  file="src/assets/media/players-online.png"
+/>
+
+## Dettagli del giocatore
+
+Sulla [mappa](/it/creating-worlds/map/), seleziona un giocatore per aprire i suoi dettagli: mondo e posizione, modalità di gioco, ping, livello XP, se sta volando o muovendosi furtivo, e il suo inventario con equipaggiamento e durabilità.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Il pannello dei dettagli del giocatore sulla mappa con l'inventario e i pulsanti di moderazione."
+  file="src/assets/media/players-details.png"
+/>
+
+## Azioni
+
+| Azione                      | Cosa fa                                                                                                                                                                                   |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Espelli**                 | Scollega il giocatore dal server.                                                                                                                                                         |
+| **Banna**                   | Scollega il giocatore e gli impedisce di rientrare. Puoi aggiungere un motivo che il giocatore vede. Il ban è permanente. Per toglierlo, rimuovi il giocatore dalla lista ban del server. |
+| **Silenzia** / **Riattiva** | Silenzia il giocatore, oppure toglie il silenzio.                                                                                                                                         |
+| **Modalità di gioco**       | Cambia la modalità di gioco del giocatore.                                                                                                                                                |
+| **Teletrasporta**           | Sposta il giocatore in una posizione sulla mappa dopo la tua conferma. Se lì non c'è un posto sicuro, il giocatore non si sposta.                                                         |
+
+Studio registra un ban nel registro di audit. Quando il giocatore lascia il server, le azioni non sono più disponibili. Se il server è offline, Studio ti dice che il comando non è stato consegnato.
+
+## Ruoli del server
+
+I dettagli elencano anche i ruoli del server del giocatore. Puoi aggiungere un ruolo, oppure promuovere e retrocedere il giocatore lungo un percorso. Funziona dopo aver pubblicato una configurazione dei permessi. Vedi i [permessi](/it/managing-servers/permissions/).

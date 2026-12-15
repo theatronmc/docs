@@ -1,0 +1,60 @@
+---
+title: Conceptos básicos de Flow
+description: Crea tu primera regla del mundo en Flow, un mensaje que recibe un jugador al entrar, y descubre qué añadir después.
+sidebar:
+  order: 2
+sourceHash: 7b3e0da1d462
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Flow es donde escribes las reglas de tu mundo. En este recorrido creas una regla: cuando un jugador entra, recibe un mensaje. Para entender la idea que hay detrás, lee [Flow](/es/concepts/flow/).
+
+## Antes de empezar
+
+Necesitas un [servidor vinculado](/es/getting-started/link-minecraft/). La primera vez que abres Flow, te ofrece un recorrido corto.
+
+## Crea la regla
+
+1. En Studio, abre **Flow**. Si está vacío, selecciona **Create the first page**. Si no, selecciona **Add page**.
+2. Selecciona **Add node**.
+3. Añade el disparador **Player join**. Inicia la regla cuando un jugador entra al servidor.
+4. Añade la acción **Send message**. Envía un mensaje a ese jugador.
+5. Escribe el texto del mensaje, por ejemplo `Welcome to the village`.
+6. Arrastra desde el punto de la derecha de **Player join** hasta el punto de la izquierda de **Send message**.
+7. Selecciona **Save page**.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Añade el disparador Player join y la acción Send message, conecta ambos y guarda la página."
+  file="src/assets/media/flow-basics-build.gif"
+/>
+
+Una página con cambios sin guardar lo indica. Una página guardada todavía no está en el servidor.
+
+## Publica y prueba
+
+1. Abre **Publish** y revisa los cambios.
+2. Selecciona **Publish**. Puedes añadir un mensaje para dar nombre a la versión.
+3. Espera a que el servidor aplique la actualización.
+4. Sal del servidor y vuelve a entrar. El mensaje aparece en el chat.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="El mensaje de bienvenida en el chat del juego tras entrar."
+  file="src/assets/media/flow-basics-result.png"
+/>
+
+## Añade más
+
+Los nodos se agrupan en **Trigger**, **NPC**, **Conditions**, **Actions** y **Data**. Prueba estos a continuación:
+
+- **Give item** o **Give experience** para recompensar al jugador.
+- **Show title** o **Show action bar** para un mensaje en la pantalla.
+- **Teleport player**, **Apply effect** o **Play sound**.
+- **If / Else** con una **Condition** para reaccionar de forma distinta según un [estado de la historia](/es/concepts/flow/#estados-de-la-historia).
+- Otros disparadores, como **Block break**, **Item pickup**, **Region enter** o **Player dies**.
+
+Para que una regla recuerde lo que hizo un jugador, usa un estado de la historia y la acción **Change story state**. Para algo que abarca varios pasos, consulta las [misiones](/es/creating-worlds/quests/).
+
+Puede que falte un nodo que esperas. Algunos nodos aparecen solo cuando tu servidor tiene la función que necesitan. Consulta [de dónde vienen los nodos](/es/concepts/flow/#de-dónde-vienen-los-nodos).

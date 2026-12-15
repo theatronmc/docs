@@ -1,0 +1,95 @@
+---
+title: Regioni e comportamenti
+description: Dai a un'area della mappa le sue regole e la sua vita con le impostazioni della regione e comportamenti come folle, creature, effetti e regole d'ingresso.
+sidebar:
+  order: 5
+sourceHash: 74f5392e09a3
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Una regione è un'area con un nome sulla [mappa](/it/creating-worlds/map/). Fa due cose. Contiene le regole dello spazio e avvia le regole di [Flow](/it/concepts/flow/) quando un giocatore entra o esce.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Una regione disegnata sulla mappa con il suo nome e il suo colore."
+  file="src/assets/media/regions-on-map.png"
+/>
+
+## Impostazioni della regione
+
+Apri una regione per modificarne le impostazioni. Sono raggruppate in sezioni:
+
+| Sezione                    | Cosa controlla                                                          |
+| -------------------------- | ----------------------------------------------------------------------- |
+| **Permessi**               | Chi può compiere azioni nella regione.                                  |
+| **Azioni e oggetti**       | Quali azioni sono consentite a giocatori e oggetti.                     |
+| **Combattimento e danni**  | Combattimento, invulnerabilità e fonti di danno.                        |
+| **Creature ed esplosioni** | Creature, comparsa, esplosioni e distruzione del mondo.                 |
+| **Ambiente**               | Fenomeni naturali, fluidi e cambiamenti dell'ambiente.                  |
+| **Stato del giocatore**    | Rigenerazione, fame ed effetti periodici.                               |
+| **Messaggi**               | Chat, avvisi e il testo che i giocatori vedono quando entrano o escono. |
+
+Un'impostazione può essere su **Eredita**. In quel caso prende il valore dalla regione padre, oppure dal server se non ce n'è una.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Le impostazioni della regione con la sezione Combattimento e danni aperta."
+  file="src/assets/media/regions-settings.png"
+/>
+
+## Comportamenti
+
+Un comportamento dà a una regione qualcosa che resta sempre attivo. Apri i comportamenti di una regione e scegli **Aggiungi comportamento**. Puoi rimuovere un comportamento in qualsiasi momento. La modifica si applica quando pubblichi.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Il pannello dei comportamenti di una regione con l'elenco di Aggiungi comportamento aperto."
+  file="src/assets/media/regions-behaviors.png"
+/>
+
+### Dai vita allo spazio
+
+| Comportamento              | Impostazioni                                                                                                                                                         |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Popolazione**            | Quanti NPC sono in giro insieme, e quando: sempre, di giorno, di notte, all'alba e al tramonto, oppure a orari personalizzati. Le folle grandi rallentano il server. |
+| **Animali**                | L'animale, quanti insieme, se possono riprodursi e se girano liberi. Un animale che non gira resta fermo.                                                            |
+| **Generatore di creature** | La creatura, il massimo che può essere vivo, ogni quanto il generatore controlla e se funziona solo di notte.                                                        |
+| **Ondate di creature**     | Ondate successive di mostri, come in un'arena a ondate.                                                                                                              |
+
+### Cambia le regole
+
+| Comportamento             | Cosa fa                                                                                                                                                                                |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Requisito d'ingresso**  | Chi entra deve avere uno dei ruoli scelti o un oggetto, altrimenti viene respinto. Se imposti entrambi, il giocatore deve avere entrambi.                                              |
+| **Oggetti consentiti**    | Decide quali oggetti si possono usare o piazzare: tutto, niente, solo un elenco, oppure tutto tranne un elenco. Le regioni che si sovrappongono si combinano nel modo più restrittivo. |
+| **Mantieni l'inventario** | I giocatori tengono inventario, livelli ed esperienza quando muoiono nella regione.                                                                                                    |
+
+### Cambia il giocatore
+
+| Comportamento           | Cosa fa                                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Effetto pozione**     | Un effetto e un livello che restano finché il giocatore è nella regione e finiscono poco dopo che esce.  |
+| **Volo**                | I giocatori possono volare dentro la regione. Lo perdono quando escono, tranne in Creativa o Spettatore. |
+| **Checkpoint**          | Imposta il punto di rinascita per chiunque entri.                                                        |
+| **Lancio all'ingresso** | Lancia il giocatore quando entra, con una forza e una direzione: in alto, in avanti o all'indietro.      |
+
+### Crea l'atmosfera
+
+| Comportamento        | Cosa fa                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------- |
+| **Particelle**       | Effetti come fiamme, fumo, cuori o note intorno ai giocatori nella regione, con l'intensità che scegli. |
+| **Suono d'ambiente** | Un suono che si ripete: grotta, acqua, fuoco, uccelli, vento o carillon.                                |
+
+### Tienila attiva
+
+Minecraft fa funzionare solo le parti del mondo vicine a un giocatore. Quando non c'è nessuno intorno, gli abitanti smettono di camminare e i generatori si fermano. **Mantieni i chunk caricati** tiene la regione sempre in funzione. Questo pesa sulle prestazioni del server finché è attivo, quindi usalo per il villaggio principale e non per ogni capanna. Le regioni molto grandi vengono rifiutate.
+
+## Non ancora attivi
+
+L'elenco mostra anche **Boss** e **Punto di conquista**. Il server non li esegue ancora, quindi non farci affidamento.
+
+## Vedi anche
+
+- [NPC e dialoghi](/it/creating-worlds/npcs-and-dialogue/), personaggi che piazzi uno alla volta
+- [Le basi di Flow](/it/creating-worlds/flow-basics/), regole che partono quando un giocatore entra in una regione

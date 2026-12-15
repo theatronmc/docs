@@ -1,0 +1,47 @@
+---
+title: Spieler und Moderation
+description: Sieh, wer online ist, und prüfe die Details eines Spielers. Kicke, banne oder teleportiere ihn in Studio, schalte ihn stumm oder ändere seinen Spielmodus.
+sidebar:
+  order: 2
+sourceHash: ec0c3766f22f
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Studio zeigt dir die Spieler, die gerade auf deinem Server sind. Der Server muss [verbunden](/de/getting-started/link-minecraft/) und online sein.
+
+## Spieler online
+
+Öffne **Players**, um die Liste zu sehen. Sie aktualisiert sich alle 2 Sekunden. Suche nach dem Namen und lies auf jeder Karte Gesundheit, Rüstung, Spielmodus und Ping ab. Wenn Studio meldet, dass die Anwesenheit auf diesem Server nicht verfügbar ist, aktualisiere das Theatron-Plugin.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Die Seite Players mit einigen Spielern, die online sind, und ihren Karten."
+  file="src/assets/media/players-online.png"
+/>
+
+## Spielerdetails
+
+Wähle auf der [Karte](/de/creating-worlds/map/) einen Spieler aus, um seine Details zu öffnen: Welt und Position, Spielmodus, Ping, XP-Level, ob er fliegt oder schleicht, und sein Inventar mit Ausrüstung und Haltbarkeit.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Das Detailfeld eines Spielers auf der Karte mit Inventar und den Moderationsschaltflächen."
+  file="src/assets/media/players-details.png"
+/>
+
+## Aktionen
+
+| Aktion                | Was sie bewirkt                                                                                                                                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Kick**              | Trennt die Verbindung des Spielers.                                                                                                                                                                                              |
+| **Ban**               | Trennt die Verbindung des Spielers und verhindert, dass er erneut beitritt. Du kannst einen Grund angeben, den der Spieler sieht. Ein Bann ist dauerhaft. Um ihn aufzuheben, entferne den Spieler aus der Bannliste des Servers. |
+| **Mute** / **Unmute** | Schaltet den Spieler stumm oder hebt die Stummschaltung auf.                                                                                                                                                                     |
+| **Game mode**         | Ändert den Spielmodus des Spielers.                                                                                                                                                                                              |
+| **Teleport**          | Bewegt den Spieler nach deiner Bestätigung an eine Position auf der Karte. Wenn es dort keinen sicheren Platz gibt, bewegt sich der Spieler nicht.                                                                               |
+
+Studio hält einen Bann im Audit-Log fest. Sobald der Spieler den Server verlässt, sind die Aktionen nicht mehr verfügbar. Wenn der Server offline ist, sagt dir Studio, dass der Befehl nicht zugestellt wurde.
+
+## Serverrollen
+
+Die Details listen auch die Serverrollen des Spielers auf. Du kannst eine Rolle hinzufügen oder den Spieler entlang eines Tracks befördern und zurückstufen. Das funktioniert, nachdem du ein Berechtigungs-Setup veröffentlicht hast. Siehe [Berechtigungen](/de/managing-servers/permissions/).

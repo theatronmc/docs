@@ -1,0 +1,54 @@
+---
+title: Minecraft verbinden
+description: Installiere das Theatron-Plugin auf deinem Paper-Server und verbinde es mit einem einzigen Befehl mit Studio.
+sidebar:
+  order: 2
+sourceHash: 8fe6efcc1560
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Beim Verbinden installierst du das Plugin und sagst Studio, an welchen Server es deine Inhalte schicken soll. Du brauchst dafür zuerst einen [Server in Studio](/de/getting-started/create-a-server/).
+
+## Schritte
+
+1. Lade in Studio das Plugin für deine Minecraft-Version herunter. Es ist die einzige Datei, die du installierst.
+2. Kopiere das Plugin in den Ordner `plugins` deines Servers und starte den Server neu.
+3. Führe den Befehl aus, den Studio anzeigt. Führe ihn in der Server-Konsole aus oder im Spiel als Operator:
+
+   ```text
+   /theatron link <token>
+   ```
+
+4. Warte einen Moment. Theatron lädt den Rest von selbst herunter. Administratoren, die online sind, sehen den Fortschritt in einer Leiste am oberen Bildschirmrand.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Die Studio-Seite mit dem Plugin-Download und dem Link-Befehl samt Kopieren-Schaltfläche."
+  file="src/assets/media/link-minecraft-command.png"
+/>
+
+Studio wartet auf deinen Server. Der Status wechselt von **Listening** zu **connected** und zeigt dann die Minecraft-Version, die Plugin-Version und die Spieler, die online sind. In deiner Serverliste erscheint der Server jetzt als **Online**.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Studio wechselt von Listening zu connected, während der Befehl in der Server-Konsole läuft."
+  file="src/assets/media/link-minecraft-connected.gif"
+/>
+
+## Der Befehl läuft ab
+
+Ein Befehl funktioniert 15 Minuten lang. Wähle **New command**, um einen neuen zu bekommen. Halte den Befehl geheim, bis du ihn benutzt.
+
+## Wenn sich der Server nicht verbindet
+
+Prüfe diese Ursachen:
+
+- Auf dem Server läuft Paper. Spigot- und Vanilla-Server können das Plugin nicht laden.
+- Das Plugin liegt im Ordner `plugins`, und du hast den Server nach dem Hinzufügen neu gestartet.
+- Du hast den Befehl in der Konsole oder im Spiel als Operator ausgeführt.
+- Der Server erreicht das Internet. Zu Firewalls steht mehr in der [Fehlerbehebung](/de/troubleshooting/).
+
+## Weiter
+
+Sobald der Server verbunden ist, schlägt Studio dir die nächsten Schritte vor. Mach weiter mit [deinem ersten NPC](/de/getting-started/first-npc/).

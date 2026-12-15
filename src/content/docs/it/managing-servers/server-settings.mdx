@@ -1,0 +1,65 @@
+---
+title: Impostazioni del server
+description: Imposta da Studio chi può entrare, le regole di gioco, il supporto Bedrock e un pacchetto di risorse completo per il tuo server.
+sidebar:
+  order: 1
+sourceHash: 5f032b41a23e
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Apri **Impostazioni** in Studio per cambiare il comportamento del tuo server Minecraft. Ti serve un [server collegato](/it/getting-started/link-minecraft/). Le modifiche restano bozze finché non le [pubblichi](/it/concepts/drafts-and-publishing/).
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La pagina Impostazioni con le sezioni Accesso e Regole di gioco."
+  file="src/assets/media/settings-overview.png"
+/>
+
+## Accesso
+
+| Impostazione                    | Cosa fa                                     |
+| ------------------------------- | ------------------------------------------- |
+| **Whitelist attiva**            | Solo i giocatori in elenco possono entrare. |
+| **Applica subito la whitelist** | Applica subito la whitelist.                |
+| **Giocatori massimi**           | Quanti giocatori può ospitare il server.    |
+
+## Regole di gioco
+
+Scegli la **Difficoltà**, da **Pacifica** a **Difficile**, e la **Modalità di gioco del server**: **Sopravvivenza**, **Creativa**, **Avventura** o **Spettatore**. Poi regola le regole che cambiano il ritmo del tuo server, come:
+
+- **PvP globale** e **Tieni l’inventario alla morte**
+- **Ciclo giorno/notte** e **Ciclo meteorologico**
+- **Comparsa dei mob** e **I mob possono modificare il mondo**
+- **Rigenerazione naturale**, **Rinascita immediata** e **Mostra i messaggi di morte**
+- **Danno da caduta**, **Danno da fuoco** e **Danno da annegamento**
+- **Giocatori necessari per saltare la notte (%)**
+
+**Gameplay avanzato** contiene regole potenti per modalità di gioco specifiche. **Prestazioni** imposta la **Distanza di visualizzazione** e la **Distanza di simulazione**. Valori più alti mettono più carico sul server.
+
+Una [regione](/it/creating-worlds/regions/) può sovrascrivere alcune di queste regole dentro la sua area.
+
+## Giocatori Bedrock
+
+Attiva **Supporto Bedrock** per far entrare i giocatori su telefono, console e Windows. Salva la modifica e riavvia il server Minecraft.
+
+Studio mostra lo stato del supporto:
+
+| Stato                                     | Cosa significa                                                                                     |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Non ancora disponibile su questa versione | Non esiste ancora una versione compatibile con la tua. Si attiva da solo quando ce n'è una pronta. |
+| Riavvia il server per attivarlo           | Le parti Bedrock si installano al prossimo avvio.                                                  |
+| Aggiornamento pronto: riavvia il server   | Dopo il prossimo avvio potranno entrare anche i giocatori Bedrock aggiornati.                      |
+| Bedrock non funziona                      | Una parte di Bedrock non si è avviata. Leggi la console del server.                                |
+| Attivo                                    | I giocatori Bedrock possono entrare. Studio mostra la porta e le versioni che accetta.             |
+
+Gli oggetti personalizzati compaiono ai giocatori Bedrock, e quelli nuovi appaiono dopo un riavvio. L'arredamento piazzato nel mondo, i gesti e l'HUD funzionano solo per i giocatori Java. Quando Theatron prepara un pacchetto di risorse per Bedrock, Studio indica cosa ha convertito e cosa ha saltato, come shader, menu personalizzati, font e texture animate degli oggetti.
+
+## Pacchetto di risorse completo
+
+Carica uno ZIP Java Edition fino a 32 MB. Il tuo piano può impostare un limite più basso, e Studio lo mostra. Il caricamento avvia da solo una pubblicazione. Studio mostra lo stato del pacchetto: **In attesa**, **In costruzione**, **Verificato**, **Non riuscito** o **Sostituito**. Seleziona **Riprova il pack** dopo un errore.
+
+## Vedi anche
+
+- [Oggetti personalizzati](/it/creating-worlds/items/), texture per un singolo oggetto
+- [Bozze e pubblicazione](/it/concepts/drafts-and-publishing/#pacchetti-di-risorse)

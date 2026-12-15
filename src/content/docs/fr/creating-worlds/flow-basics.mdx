@@ -1,0 +1,60 @@
+---
+title: Les bases de Flow
+description: Créez votre première règle dans Flow, un message reçu par un joueur à son arrivée, puis découvrez ce qu'il faut ajouter ensuite.
+sidebar:
+  order: 2
+sourceHash: 7b3e0da1d462
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Flow est l'endroit où vous écrivez les règles de votre monde. Dans ce pas-à-pas, vous créez une règle : quand un joueur rejoint le serveur, il reçoit un message. Pour comprendre l'idée qui la sous-tend, lisez [Flow](/fr/concepts/flow/).
+
+## Avant de commencer
+
+Vous avez besoin d'un [serveur relié](/fr/getting-started/link-minecraft/). La première fois que vous ouvrez Flow, il propose une courte visite guidée.
+
+## Créer la règle
+
+1. Dans Studio, ouvrez **Flow**. S'il est vide, sélectionnez **Create the first page**. Sinon, sélectionnez **Add page**.
+2. Sélectionnez **Add node**.
+3. Ajoutez le déclencheur **Player join**. Il lance la règle quand un joueur rejoint le serveur.
+4. Ajoutez l'action **Send message**. Elle envoie un message à ce joueur.
+5. Saisissez le texte du message, par exemple `Welcome to the village`.
+6. Faites glisser depuis le point à droite de **Player join** jusqu'au point à gauche de **Send message**.
+7. Sélectionnez **Save page**.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Ajoutez le déclencheur Player join et l'action Send message, reliez-les, puis enregistrez la page."
+  file="src/assets/media/flow-basics-build.gif"
+/>
+
+Une page qui contient des modifications non enregistrées l'indique. Une page enregistrée n'est pas encore sur le serveur.
+
+## Publier et tester
+
+1. Ouvrez **Publish** et vérifiez les modifications.
+2. Sélectionnez **Publish**. Vous pouvez ajouter un message pour nommer la version.
+3. Attendez que le serveur applique la mise à jour.
+4. Quittez le serveur, puis rejoignez-le de nouveau. Le message apparaît dans le chat.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Le message de bienvenue dans le chat du jeu après l'arrivée du joueur."
+  file="src/assets/media/flow-basics-result.png"
+/>
+
+## Aller plus loin
+
+Les nœuds sont regroupés en **Trigger**, **NPC**, **Conditions**, **Actions** et **Data**. Essayez ensuite ceux-ci :
+
+- **Give item** ou **Give experience** pour récompenser le joueur.
+- **Show title** ou **Show action bar** pour afficher un message à l'écran.
+- **Teleport player**, **Apply effect** ou **Play sound**.
+- **If / Else** avec une **Condition** pour réagir différemment selon un [état du récit](/fr/concepts/flow/#états-du-récit).
+- D'autres déclencheurs, comme **Block break**, **Item pickup**, **Region enter** ou **Player dies**.
+
+Pour qu'une règle se souvienne de ce qu'un joueur a fait, utilisez un état du récit et l'action **Change story state**. Pour une suite qui s'étend sur plusieurs étapes, consultez les [quêtes](/fr/creating-worlds/quests/).
+
+Il se peut qu'un nœud attendu soit absent. Certains nœuds n'apparaissent que si votre serveur dispose de la fonctionnalité dont ils ont besoin. Consultez l'[origine des nœuds](/fr/concepts/flow/#origine-des-nœuds).

@@ -1,0 +1,95 @@
+---
+title: Regiones y comportamientos
+description: Da a un área de tu mapa sus propias reglas y vida con ajustes de región y comportamientos como multitudes, criaturas, efectos y reglas de entrada.
+sidebar:
+  order: 5
+sourceHash: 74f5392e09a3
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Una región es un área con nombre en el [mapa](/es/creating-worlds/map/). Hace dos cosas. Guarda reglas para el espacio y activa reglas de [Flow](/es/concepts/flow/) cuando un jugador entra o sale.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Una región dibujada en el mapa con su nombre y color."
+  file="src/assets/media/regions-on-map.png"
+/>
+
+## Ajustes de la región
+
+Abre una región para editar sus ajustes. Están agrupados en secciones:
+
+| Sección                      | Qué controla                                                     |
+| ---------------------------- | ---------------------------------------------------------------- |
+| **Permissions**              | Quién puede realizar acciones en la región.                      |
+| **Actions and items**        | Qué acciones se permiten para jugadores y objetos.               |
+| **Combat and damage**        | Combate, invulnerabilidad y fuentes de daño.                     |
+| **Creatures and explosions** | Criaturas, aparición, explosiones y destrucción.                 |
+| **Environment**              | Fenómenos naturales, fluidos y cambios del entorno.              |
+| **Player status**            | Regeneración, hambre y efectos periódicos.                       |
+| **Messages**                 | Chat, avisos y el texto que ven los jugadores al entrar o salir. |
+
+Un ajuste puede fijarse en **Inherit**. Entonces toma su valor de la región padre, o del servidor si no hay ninguna.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Los ajustes de la región con la sección Combat and damage abierta."
+  file="src/assets/media/regions-settings.png"
+/>
+
+## Comportamientos
+
+Un comportamiento da a una región algo que se mantiene activo. Abre los comportamientos de una región y selecciona **Add behavior**. Puedes quitar un comportamiento en cualquier momento. El cambio se aplica cuando publicas.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="El panel de comportamientos de una región con la lista Add behavior abierta."
+  file="src/assets/media/regions-behaviors.png"
+/>
+
+### Da vida al espacio
+
+| Comportamiento  | Ajustes                                                                                                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Population**  | Cuántos PNJ hay a la vez, y cuándo: siempre, de día, de noche, al amanecer y al anochecer, o en horas personalizadas. Las multitudes grandes ralentizan el servidor. |
+| **Animals**     | El animal, cuántos a la vez, si pueden criar y si deambulan. Un animal que no deambula se queda quieto.                                                              |
+| **Mob spawner** | La criatura, el máximo que puede haber vivas, con qué frecuencia comprueba el generador y si funciona solo de noche.                                                 |
+| **Mob waves**   | Oleadas sucesivas de monstruos, como en una arena de oleadas.                                                                                                        |
+
+### Cambia las reglas
+
+| Comportamiento        | Qué hace                                                                                                                                                         |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Entry requirement** | Quien entre debe tener uno de los roles elegidos o un objeto, o será empujado hacia atrás. Si se fijan ambos, el jugador necesita los dos.                       |
+| **Allowed items**     | Decide qué objetos se pueden usar o colocar: todo, nada, solo una lista, o todo excepto una lista. Las regiones que se solapan se combinan de forma restrictiva. |
+| **Keep inventory**    | Los jugadores conservan su inventario, niveles y experiencia cuando mueren en la región.                                                                         |
+
+### Cambia al jugador
+
+| Comportamiento      | Qué hace                                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Potion effect**   | Un efecto y un nivel que se mantienen mientras el jugador está en la región y terminan poco después de salir. |
+| **Flight**          | Los jugadores pueden volar dentro de la región. Lo pierden al salir, salvo en Creative o Spectator.           |
+| **Checkpoint**      | Fija el punto de reaparición de quien entre.                                                                  |
+| **Launch on entry** | Lanza al jugador cuando entra, con una fuerza y una dirección: arriba, adelante o atrás.                      |
+
+### Crea el ambiente
+
+| Comportamiento    | Qué hace                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Particles**     | Efectos como llamas, humo, corazones o notas alrededor de los jugadores en la región, con la intensidad que elijas. |
+| **Ambient sound** | Un sonido que se repite: cueva, agua, fuego, pájaros, viento o una caja de música.                                  |
+
+### Mantén la región en marcha
+
+Minecraft solo ejecuta las partes del mundo cercanas a un jugador. Cuando no hay nadie cerca, los habitantes dejan de caminar y los generadores se detienen. **Keep chunks loaded** mantiene la región funcionando todo el tiempo. Esto cuesta rendimiento del servidor mientras esté activado, así que úsalo para el pueblo principal y no para cada cabaña. Las regiones muy grandes se rechazan.
+
+## Aún no activo
+
+La lista también muestra **Boss** y **Capture point**. El servidor aún no los ejecuta, así que no cuentes con ellos.
+
+## Relacionado
+
+- [PNJ y diálogo](/es/creating-worlds/npcs-and-dialogue/), personajes que colocas uno a uno
+- [Conceptos básicos de Flow](/es/creating-worlds/flow-basics/), reglas que se activan cuando un jugador entra en una región

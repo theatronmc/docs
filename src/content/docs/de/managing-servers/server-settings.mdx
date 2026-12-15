@@ -1,0 +1,65 @@
+---
+title: Servereinstellungen
+description: Lege in Studio fest, wer beitreten darf, welche Spielregeln gelten, ob Bedrock unterstützt wird und welches vollständige Ressourcenpaket dein Server nutzt.
+sidebar:
+  order: 1
+sourceHash: 5f032b41a23e
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Öffne **Settings** in Studio, um zu ändern, wie sich dein Minecraft-Server verhält. Du brauchst einen [verbundenen Server](/de/getting-started/link-minecraft/). Änderungen sind Entwürfe, bis du sie [veröffentlichst](/de/concepts/drafts-and-publishing/).
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Die Seite Settings mit den Bereichen Access und Game rules."
+  file="src/assets/media/settings-overview.png"
+/>
+
+## Zugriff
+
+| Einstellung                          | Was sie bewirkt                         |
+| ------------------------------------ | --------------------------------------- |
+| **Whitelist enabled**                | Nur gelistete Spieler können beitreten. |
+| **Enforce the whitelist right away** | Wendet die Whitelist sofort an.         |
+| **Max players**                      | Wie viele Spieler der Server aufnimmt.  |
+
+## Spielregeln
+
+Wähle die **Difficulty**, von **Peaceful** bis **Hard**, und den **Server game mode**: **Survival**, **Creative**, **Adventure** oder **Spectator**. Passe dann die Regeln an, die das Tempo deines Servers verändern, zum Beispiel:
+
+- **Global PvP** und **Keep inventory on death**
+- **Day/night cycle** und **Weather cycle**
+- **Mob spawning** und **Mobs can change the world**
+- **Natural regeneration**, **Immediate respawn** und **Show death messages**
+- **Fall damage**, **Fire damage** und **Drowning damage**
+- **Players needed to skip the night (%)**
+
+**Advanced gameplay** enthält mächtige Regeln für bestimmte Spielmodi. Unter **Performance** stellst du **View distance** und **Simulation distance** ein. Höhere Werte belasten den Server stärker.
+
+Eine [Region](/de/creating-worlds/regions/) kann einige dieser Regeln in ihrem Bereich überschreiben.
+
+## Bedrock-Spieler
+
+Schalte **Bedrock Support** ein, damit Spieler auf Handys, Konsolen und Windows beitreten können. Speichere die Änderung und starte den Minecraft-Server neu.
+
+Studio zeigt den Zustand der Unterstützung an:
+
+| Zustand                           | Was er bedeutet                                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Not available on this version yet | Für deine Version gibt es noch kein kompatibles Release. Die Unterstützung schaltet sich von selbst ein, sobald es eines gibt. |
+| Restart the server to turn it on  | Die Bedrock-Teile werden beim nächsten Start installiert.                                                                      |
+| Update ready: restart the server  | Nach dem nächsten Start können Bedrock-Spieler mit aktuellem Stand beitreten.                                                  |
+| Bedrock is not working            | Ein Bedrock-Teil ist nicht gestartet. Lies die Server-Konsole.                                                                 |
+| Active                            | Bedrock-Spieler können beitreten. Studio zeigt den Port und die akzeptierten Versionen an.                                     |
+
+Eigene Items werden Bedrock-Spielern angezeigt, und neue erscheinen nach einem Neustart. In der Welt platzierte Möbel, Gesten und das HUD funktionieren nur für Java-Spieler. Wenn Theatron ein Ressourcenpaket für Bedrock vorbereitet, meldet Studio, was es umgewandelt und was es übersprungen hat, zum Beispiel Shader, eigene Menüs, Schriften und animierte Item-Texturen.
+
+## Vollständiges Ressourcenpaket
+
+Lade eine ZIP-Datei im Java-Edition-Format mit bis zu 32 MB hoch. Dein Tarif kann ein niedrigeres Limit setzen, und Studio zeigt es an. Das Hochladen startet von selbst eine Veröffentlichung. Studio zeigt den Zustand des Pakets an: **Pending**, **Building**, **Verified**, **Failed** oder **Superseded**. Wähle nach einem Fehler **Retry pack**.
+
+## Siehe auch
+
+- [Eigene Items](/de/creating-worlds/items/), Texturen für ein einzelnes Item
+- [Entwürfe und Veröffentlichen](/de/concepts/drafts-and-publishing/#ressourcenpakete)

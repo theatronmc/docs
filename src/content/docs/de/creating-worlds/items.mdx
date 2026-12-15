@@ -1,0 +1,103 @@
+---
+title: Eigene Items
+description: Erstelle ein Item mit eigenem Aussehen, Rezept und eigenen Mechaniken und veröffentliche es auf deinem Server.
+sidebar:
+  order: 4
+sourceHash: 7b077cc0bd01
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Ein eigenes Item hat einen Namen, ein Aussehen, ein optionales Rezept und optionale Mechaniken. Öffne in Studio **Items**, um deinen Katalog zu sehen. Nur Admins des Arbeitsbereichs können Items erstellen oder bearbeiten.
+
+## Der Katalog
+
+Der Katalog listet deine eigenen Items auf. Suche nach dem Namen, filtere nach Seltenheit (**None**, **Common**, **Uncommon**, **Rare** oder **Epic**) und wechsle zwischen **All**, **Created** und **Redeemed**. Ein Item, das noch nicht veröffentlicht ist, zeigt das an.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Der Item-Katalog mit einigen Items, dem Suchfeld und dem Seltenheitsfilter."
+  file="src/assets/media/items-catalog.png"
+/>
+
+## Ein Item erstellen
+
+Wähle **Create item**. Der Editor hat drei Schritte.
+
+### Aussehen
+
+| Feld                 | Was es tut                                                           |
+| -------------------- | -------------------------------------------------------------------- |
+| **Name**             | Das, was Spieler sehen.                                              |
+| **Base Minecraft**   | Das Minecraft-Item, auf dem dein Item aufbaut.                       |
+| **Max stack**        | Wie viele in einen Slot passen.                                      |
+| **Description**      | Der Text, den Spieler auf dem Item lesen.                            |
+| **Appearance files** | Lade eine **ZIP** hoch, oder ein **JSON + PNG**-Modell mit Texturen. |
+
+Texturen sind PNG-Dateien mit bis zu 2 MB, und ein Modell akzeptiert bis zu 32 Bilder. Studio behält alle Texturen des Modells und ignoriert bedingte Texturwechsel. Es listet die ignorierten auf. Mit der Vorschau drehst und zoomst du das Ergebnis. Die Texturliste zeigt, welche Texturen **Ready** und welche **Missing** sind.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Der Schritt Aussehen mit der 3D-Vorschau und der Texturliste."
+  file="src/assets/media/items-appearance.png"
+/>
+
+### Herstellung
+
+Ordne Zutaten auf einem Raster von bis zu 3 mal 3 an, wie an einer Werkbank, und lege fest, wie viele Items das Rezept ergibt. Ein Item braucht kein Rezept. Ohne Rezept können Spieler es trotzdem über Befehle und Belohnungen bekommen. Studio prüft das Rezept, bevor du speicherst. Ein Item kann sich nicht selbst als Zutat verwenden, und ein eigenes Item, das nicht auf dem Server ist, kann auch keine Zutat sein.
+
+### Gameplay
+
+Füge Mechaniken hinzu, um dem Item ein Verhalten zu geben. Siehe [Mechaniken](#mechaniken).
+
+Wähle **Save changes**. Ein neues Item erreicht den Server, wenn du [veröffentlichst](/de/concepts/drafts-and-publishing/). Im Katalog entscheiden **Add to server** und **Remove from server**, ob das Item Teil der nächsten Veröffentlichung ist.
+
+## Mechaniken
+
+Wähle **Add mechanic** und such dir etwas aus der Liste aus. Die Liste kann sich zwischen Servern unterscheiden. Markiert Studio eine Mechanik als korrekturbedürftig, behebe das Problem und validiere sie erneut.
+
+| Mechanik                | Wann sie läuft                                       | Was sie tut                                                               |
+| ----------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Attack**              | Linksklick, Haupthand                                | Ein einzelner Schlag oder ein Flächenschlag.                              |
+| **Area sweep**          | Linksklick, Haupthand                                | Trifft die Ziele vor dem Spieler.                                         |
+| **On-hit effect**       | Nach einem Treffer, der Schaden verursacht           | Wendet Gift, Verlangsamung, Schwäche, Wither, Blindheit oder Leuchten an. |
+| **On-hit knockback**    | Nach einem Treffer, der Schaden verursacht           | Stößt das Ziel zurück.                                                    |
+| **Lightning**           | Rechtsklick beim Zielen auf einen Block              | Lässt einen Blitz auf den Block einschlagen.                              |
+| **Projectile**          | Rechtsklick, Haupthand                               | Schießt ein einfaches oder explosives Geschoss ab.                        |
+| **Charged thrust**      | Rechtsklick zum Aufladen, Linksklick zum Zustoßen    | Ein gerader Stoß mit Aufladezeit.                                         |
+| **Bleeding**            | Nach einem Treffer, der Schaden verursacht           | Schaden über Zeit.                                                        |
+| **Combo**               | Nach aufeinanderfolgenden Treffern auf dasselbe Ziel | Verkettet Treffer und stößt das Ziel zurück.                              |
+| **Life leech**          | Nach einem Treffer, der Schaden verursacht           | Stellt Gesundheit wieder her.                                             |
+| **Area mining**         | Wenn der Spieler einen Block abbaut                  | Gräbt die Blöcke ringsum ab.                                              |
+| **Harvest and replant** | Rechtsklick auf einen Block                          | Erntet Pflanzen und kann sie neu pflanzen.                                |
+
+Jede Mechanik hat eigene Felder, etwa Reichweite, Schaden, Dauer und **Cooldown**.
+
+## Offizielle Items
+
+Ein Item mit dem Badge **Official item** ist eine gesperrte Kopie eines Items aus dem Theatron-Katalog. Seine Mechaniken sind auf jedem Server gleich. Nur der Name, der Namensstil und das Rezept gehören dir.
+
+## Einem Spieler ein Item geben
+
+Wähle im Editor **Copy command**, um diesen Befehl zu kopieren:
+
+```text
+/theatron give <player> <item> 1
+```
+
+Führe ihn im Spiel oder in der Konsole aus, nachdem du das Item veröffentlicht hast.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Das eigene Item in der Hand eines Spielers im Spiel, mit sichtbarem Namen und sichtbarer Beschreibung."
+  file="src/assets/media/items-in-game.png"
+/>
+
+## Bedrock-Spieler
+
+Eigene Items werden für [Bedrock-Spieler](/de/managing-servers/server-settings/#bedrock-spieler) angezeigt. Neue Items erscheinen nach einem Neustart des Servers.
+
+## Siehe auch
+
+- [Entwürfe und Veröffentlichung](/de/concepts/drafts-and-publishing/#ressourcenpakete), wie Texturen zu den Spielern gelangen
+- [Servereinstellungen](/de/managing-servers/server-settings/), wo du ein vollständiges Ressourcenpaket hochlädst

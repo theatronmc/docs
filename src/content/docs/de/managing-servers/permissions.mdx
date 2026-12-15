@@ -1,0 +1,58 @@
+---
+title: Berechtigungen
+description: Verwalte Serverrollen, Tracks und Presets in Studio und halte sie mit LuckPerms auf deinem Server im Gleichschritt.
+sidebar:
+  order: 3
+sourceHash: ae21ac9740fc
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Öffne **Permissions** in Studio, um festzulegen, wer auf deinem Server was darf. Du baust Rollen in einem Entwurf, und Theatron wendet sie über [LuckPerms](https://luckperms.net/) an, ein Berechtigungs-Plugin, das dein Server braucht. Ohne es meldet Studio, dass die Berechtigungsverwaltung nicht verfügbar ist.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Die Seite Permissions mit der Liste der Serverrollen und dem Rolleneditor."
+  file="src/assets/media/permissions-roles.png"
+/>
+
+## Serverrollen
+
+Eine Serverrolle ist ein benannter Satz von Berechtigungen. Wähle **New role** und lege fest:
+
+- **Role name**
+- **Inherits from**, um alle Berechtigungen einer anderen Rolle zu übernehmen
+- **Default role**, die neue Spieler automatisch erhalten
+
+Der Rolleneditor hat vier Bereiche: **General**, **Permissions**, **Appearance** und **Advanced**. Die Liste zeigt das Gewicht jeder Rolle und wie viele Berechtigungen sie enthält.
+
+Unter **Permissions** ist jede Berechtigung **Allow** oder **Deny**. Du kannst eine Berechtigung auf einen Kontext oder ein Datum begrenzen. Studio markiert kritische Berechtigungen und die, die eine Rolle erbt, und es listet die Wildcards auf, die eine Rolle verwendet.
+
+## Tracks
+
+Ein Track ist eine geordnete Liste von Rollen, durch die Spieler aufsteigen. Wähle **New track**, gib ihm einen Namen und wähle die Rollen in der Reihenfolge der Beförderung. Danach kannst du einen Spieler Schritt für Schritt befördern oder zurückstufen.
+
+## Presets
+
+**Presets** fügen deinem Entwurf einen fertigen Satz von Rollen und Tracks hinzu. Ein Preset, das etwas braucht, das dein Server nicht hat, ist als nicht verfügbar markiert.
+
+## Mit dem Server abgleichen
+
+Studio vergleicht deinen Entwurf mit dem, was auf dem Server läuft, und sagt dir, was du tun sollst:
+
+| Message                             | Was du tun kannst                                                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| An existing configuration was found | Wähle **Import configuration**. Der Import liest Rollen, Tracks und Zuweisungen und ändert nichts auf dem Server. |
+| Sync never completed                | Wähle **Sync from server**. Du kannst nicht veröffentlichen, bis Theatron das aktuelle Setup gelesen hat.         |
+| Repair required                     | Wähle **Inspect and repair**. Änderungen pausieren, bis wieder alles konsistent ist.                              |
+| Theatron and the server are in sync | Nichts. Wähle **Refresh from server**, nachdem du Berechtigungen außerhalb von Theatron geändert hast.            |
+
+Importe, Aktualisierungen und Reparaturen laufen im Hintergrund, du kannst also weiterarbeiten.
+
+## Eine Rolle ausmustern
+
+Wähle **Retire** bei einer Rolle, um sie zu entfernen. Studio zeigt, wie viele Spieler, untergeordnete Rollen und Tracks betroffen sind. Danach verschiebst du diese Spieler in eine andere Rolle oder entziehst ihnen den Zugriff. **Delete role** entfernt die Rolle samt ihren Verweisen in Tracks und Vererbung aus deinem Entwurf und verknüpft andere Rollen nicht neu. Die Standardrolle kannst du nicht ausmustern. Wähle zuerst eine andere Standardrolle.
+
+## Veröffentlichen
+
+Veröffentliche Berechtigungsänderungen wie jede andere Änderung. Siehe [Entwürfe und Veröffentlichen](/de/concepts/drafts-and-publishing/).

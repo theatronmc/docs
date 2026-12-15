@@ -1,0 +1,59 @@
+---
+title: Bozze e pubblicazione
+description: Cos'è una bozza, cosa fa la pubblicazione, come leggere gli stati di consegna e quali funzioni non sono ancora disponibili.
+sidebar:
+  order: 1
+sourceHash: 1efc9cd4068e
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Studio conserva due versioni dei tuoi contenuti: una bozza e una versione pubblicata. I giocatori vedono solo ciò che hai pubblicato.
+
+## Bozza
+
+Quando salvi una pagina, un personaggio o un oggetto, salvi una bozza. La voce **Pubblica** nella barra laterale mostra quante modifiche aspettano di essere pubblicate. Una bozza non influisce sul gioco, quindi puoi lasciarla a metà.
+
+## Pubblicare
+
+Apri **Pubblica** per rivedere le modifiche e inviarle al server collegato.
+
+1. Studio elenca gli elementi **Aggiunti**, **Modificati** e **Rimossi**, con uno stato **Pronta**, **Nessuna modifica** o **Bloccata**.
+2. Se lo stato è **Bloccata**, Studio elenca i **Problemi da risolvere**, ognuno con il punto dove trovarlo, come una pagina Flow o un nodo.
+3. Seleziona **Pubblica**. Puoi aggiungere un **Messaggio della versione** per riconoscere la versione più tardi, oppure pubblicare senza.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La pagina Pubblica con le modifiche Aggiunti, Modificati e Rimossi e lo stato Pronta."
+  file="src/assets/media/publish-review.png"
+/>
+
+Solo gli admin del workspace possono pubblicare. I giocatori restano online mentre succede. Se il server è offline, la modifica arriva quando torna.
+
+## Stati di consegna
+
+La barra laterale e la cronologia mostrano a che punto è una pubblicazione:
+
+| Stato                 | Cosa fare                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| In attesa del server  | Niente. La modifica arriva quando il server torna online.                                            |
+| Riavvio necessario    | Riavvia il server Minecraft. La consegna riprende da sola e non devi pubblicare di nuovo.            |
+| Consegna non riuscita | Riprova la consegna dalla cronologia, poi leggi la [risoluzione dei problemi](/it/troubleshooting/). |
+| Attiva                | Questa versione è quella che gira sul server.                                                        |
+
+Una modifica che usa un'estensione può richiedere prima un riavvio. Finché il server non carica l'estensione, quella pubblicazione non riesce.
+
+La cronologia elenca le pubblicazioni precedenti con i loro messaggi. Aprila per vedere quale versione è **Attiva**.
+
+## Pacchetti di risorse
+
+Le risorse personalizzate, come le texture degli oggetti, richiedono un pacchetto di risorse. Quando una pubblicazione cambia delle risorse, Theatron crea un nuovo pacchetto. I giocatori lo scaricano quando entrano e devono accettarlo. Aspetta che la consegna sia finita prima di provare una modifica che include un pacchetto.
+
+## Funzioni non ancora disponibili
+
+Studio mostra alcune funzioni con il badge **In arrivo**: Economia (valute e prezzi), Scenari, Marketplace e Social. Non sono pronte da usare, quindi questa documentazione non le tratta.
+
+## Vedi anche
+
+- [Come funziona Theatron](/it/how-it-works/)
+- [Risoluzione dei problemi](/it/troubleshooting/) quando una modifica pubblicata non compare

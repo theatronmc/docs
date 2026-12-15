@@ -1,0 +1,65 @@
+---
+title: Paramètres du serveur
+description: Définissez depuis Studio qui peut rejoindre, les règles de jeu, la prise en charge de Bedrock et un pack de ressources complet pour votre serveur.
+sidebar:
+  order: 1
+sourceHash: 5f032b41a23e
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Ouvrez **Settings** dans Studio pour changer le comportement de votre serveur Minecraft. Il vous faut un [serveur relié](/fr/getting-started/link-minecraft/). Les changements restent des brouillons jusqu'à ce que vous les [publiiez](/fr/concepts/drafts-and-publishing/).
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La page Settings avec les sections Access et Game rules."
+  file="src/assets/media/settings-overview.png"
+/>
+
+## Accès
+
+| Paramètre                            | Effet                                          |
+| ------------------------------------ | ---------------------------------------------- |
+| **Whitelist enabled**                | Seuls les joueurs listés peuvent rejoindre.    |
+| **Enforce the whitelist right away** | Applique la liste blanche immédiatement.       |
+| **Max players**                      | Le nombre de joueurs que le serveur accueille. |
+
+## Règles de jeu
+
+Choisissez la **Difficulty**, de **Peaceful** à **Hard**, et le **Server game mode** : **Survival**, **Creative**, **Adventure** ou **Spectator**. Réglez ensuite les règles qui changent le rythme de votre serveur, par exemple :
+
+- **Global PvP** et **Keep inventory on death**
+- **Day/night cycle** et **Weather cycle**
+- **Mob spawning** et **Mobs can change the world**
+- **Natural regeneration**, **Immediate respawn** et **Show death messages**
+- **Fall damage**, **Fire damage** et **Drowning damage**
+- **Players needed to skip the night (%)**
+
+**Advanced gameplay** contient des règles puissantes pour des modes de jeu précis. **Performance** règle **View distance** et **Simulation distance**. Des valeurs plus élevées chargent davantage le serveur.
+
+Une [région](/fr/creating-worlds/regions/) peut remplacer certaines de ces règles dans sa zone.
+
+## Joueurs Bedrock
+
+Activez **Bedrock Support** pour permettre aux joueurs sur téléphone, console et Windows de rejoindre. Enregistrez le changement et redémarrez le serveur Minecraft.
+
+Studio affiche l'état de la prise en charge :
+
+| État                              | Signification                                                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Not available on this version yet | Aucune version compatible n'existe pour votre version. L'option s'active toute seule dès qu'une est prête. |
+| Restart the server to turn it on  | Les composants Bedrock s'installent au prochain démarrage.                                                 |
+| Update ready: restart the server  | Les joueurs Bedrock à jour peuvent rejoindre après le prochain démarrage.                                  |
+| Bedrock is not working            | Un composant Bedrock n'a pas démarré. Lisez la console du serveur.                                         |
+| Active                            | Les joueurs Bedrock peuvent rejoindre. Studio affiche le port et les versions acceptées.                   |
+
+Les objets personnalisés s'affichent pour les joueurs Bedrock, et les nouveaux apparaissent après un redémarrage. Le mobilier placé dans le monde, les gestes et le HUD ne fonctionnent que pour les joueurs Java. Quand Theatron prépare un pack de ressources pour Bedrock, Studio indique ce qu'il a converti et ce qu'il a ignoré, comme les shaders, les menus personnalisés, les polices et les textures d'objets animées.
+
+## Pack de ressources complet
+
+Importez un ZIP Java Edition de 32 Mo au maximum. Votre offre peut fixer une limite plus basse, et Studio l'affiche. L'import démarre une publication tout seul. Studio affiche l'état du pack : **Pending**, **Building**, **Verified**, **Failed** ou **Superseded**. Sélectionnez **Retry pack** après un échec.
+
+## Voir aussi
+
+- [Objets personnalisés](/fr/creating-worlds/items/), des textures pour un seul objet
+- [Brouillons et publication](/fr/concepts/drafts-and-publishing/#packs-de-ressources)

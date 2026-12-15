@@ -1,0 +1,59 @@
+---
+title: Entwürfe und Veröffentlichen
+description: Was ein Entwurf ist, was Veröffentlichen bewirkt, wie du die Auslieferungszustände liest und welche Funktionen es noch nicht gibt.
+sidebar:
+  order: 1
+sourceHash: 1efc9cd4068e
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Studio hält zwei Versionen deiner Inhalte vor, einen Entwurf und eine veröffentlichte Version. Spieler sehen nur, was du veröffentlicht hast.
+
+## Entwurf
+
+Wenn du eine Seite, einen Charakter oder ein Item speicherst, speicherst du einen Entwurf. Der Eintrag **Publish** in der Seitenleiste zeigt, wie viele Änderungen auf die Veröffentlichung warten. Ein Entwurf hat keinen Einfluss auf das Spiel, du kannst ihn also halb fertig lassen.
+
+## Veröffentlichen
+
+Öffne **Publish**, um deine Änderungen zu prüfen und an den verbundenen Server zu schicken.
+
+1. Studio listet auf, was du **Added**, **Modified** und **Removed** hast, mit dem Status **Ready**, **No changes** oder **Blocked**.
+2. Wenn der Status **Blocked** ist, listet Studio **Problems to fix** auf, jeweils mit dem Ort, an dem du sie findest, zum Beispiel eine Flow-Seite oder ein Knoten.
+3. Wähle **Publish**. Du kannst eine **Version message** hinzufügen, um die Version später wiederzuerkennen, oder ohne sie veröffentlichen.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Die Seite Publish mit hinzugefügten, geänderten und entfernten Änderungen und dem Status Ready."
+  file="src/assets/media/publish-review.png"
+/>
+
+Nur Workspace-Admins können veröffentlichen. Spieler bleiben dabei online. Wenn der Server offline ist, kommt die Änderung an, sobald er wieder läuft.
+
+## Auslieferungszustände
+
+Die Seitenleiste und der Verlauf zeigen, wo eine Veröffentlichung gerade steht:
+
+| Zustand                | Was du tun kannst                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Waiting for the server | Nichts. Die Änderung kommt an, sobald der Server wieder online ist.                                                  |
+| Restart needed         | Starte den Minecraft-Server neu. Die Auslieferung geht von selbst weiter, und du musst nicht erneut veröffentlichen. |
+| Delivery failed        | Wiederhole die Auslieferung im Verlauf und lies dann die [Fehlerbehebung](/de/troubleshooting/).                     |
+| Live                   | Diese Version läuft gerade auf dem Server.                                                                           |
+
+Eine Änderung, die eine Erweiterung nutzt, kann zuerst einen Neustart brauchen. Solange der Server die Erweiterung nicht geladen hat, schlägt diese Veröffentlichung fehl.
+
+Der Verlauf listet frühere Veröffentlichungen mit ihren Nachrichten auf. Öffne ihn, um zu sehen, welche Version **Live** ist.
+
+## Ressourcenpakete
+
+Eigene Assets, etwa Item-Texturen, brauchen ein Ressourcenpaket. Wenn eine Veröffentlichung Assets ändert, baut Theatron ein neues Paket. Spieler laden es beim Beitritt herunter und müssen es annehmen. Warte, bis die Auslieferung abgeschlossen ist, bevor du eine Änderung testest, die ein Paket enthält.
+
+## Funktionen, die es noch nicht gibt
+
+Studio zeigt einige Funktionen mit dem Badge **Coming soon**: Economy (Währungen und Preise), Scenarios, Marketplace und Social. Sie sind noch nicht einsatzbereit, deshalb behandeln diese Docs sie nicht.
+
+## Siehe auch
+
+- [So funktioniert Theatron](/de/how-it-works/)
+- [Fehlerbehebung](/de/troubleshooting/), wenn eine veröffentlichte Änderung nicht erscheint

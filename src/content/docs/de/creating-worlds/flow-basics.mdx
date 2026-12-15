@@ -1,0 +1,60 @@
+---
+title: Flow-Grundlagen
+description: Baue deine erste Weltregel in Flow, eine Nachricht für Spieler beim Beitritt, und erfahre, was du als Nächstes hinzufügen kannst.
+sidebar:
+  order: 2
+sourceHash: 7b3e0da1d462
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+In Flow schreibst du die Regeln deiner Welt. In dieser Anleitung baust du eine Regel: Wenn ein Spieler beitritt, erhält er eine Nachricht. Die Idee dahinter erklärt [Flow](/de/concepts/flow/).
+
+## Bevor du anfängst
+
+Du brauchst einen [verbundenen Server](/de/getting-started/link-minecraft/). Wenn du Flow zum ersten Mal öffnest, bietet es dir eine kurze Tour an.
+
+## Die Regel bauen
+
+1. Öffne in Studio **Flow**. Ist es leer, wähle **Create the first page**. Sonst wähle **Add page**.
+2. Wähle **Add node**.
+3. Füge den Trigger **Player join** hinzu. Er startet die Regel, wenn ein Spieler dem Server beitritt.
+4. Füge die Aktion **Send message** hinzu. Sie sendet diesem Spieler eine Nachricht.
+5. Gib den Text der Nachricht ein, zum Beispiel `Welcome to the village`.
+6. Ziehe vom Punkt rechts an **Player join** zum Punkt links an **Send message**.
+7. Wähle **Save page**.
+
+<MediaPlaceholder
+  kind="gif"
+  title="Füge den Trigger Player join und die Aktion Send message hinzu, verbinde sie und speichere die Seite."
+  file="src/assets/media/flow-basics-build.gif"
+/>
+
+Eine Seite mit ungespeicherten Änderungen zeigt das an. Eine gespeicherte Seite ist noch nicht auf dem Server.
+
+## Veröffentlichen und testen
+
+1. Öffne **Publish** und prüfe die Änderungen.
+2. Wähle **Publish**. Du kannst eine Nachricht hinzufügen, um die Version zu benennen.
+3. Warte, bis der Server das Update übernimmt.
+4. Verlasse den Server und tritt erneut bei. Die Nachricht erscheint im Chat.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Die Willkommensnachricht im Spielchat nach dem Beitritt."
+  file="src/assets/media/flow-basics-result.png"
+/>
+
+## Mehr hinzufügen
+
+Die Knoten sind gruppiert in **Trigger**, **NPC**, **Conditions**, **Actions** und **Data**. Probiere als Nächstes diese aus:
+
+- **Give item** oder **Give experience**, um den Spieler zu belohnen.
+- **Show title** oder **Show action bar** für eine Nachricht auf dem Bildschirm.
+- **Teleport player**, **Apply effect** oder **Play sound**.
+- **If / Else** mit einer **Condition**, um je nach [Story-Zustand](/de/concepts/flow/#story-zustände) unterschiedlich zu reagieren.
+- Andere Trigger, etwa **Block break**, **Item pickup**, **Region enter** oder **Player dies**.
+
+Damit sich eine Regel merkt, was ein Spieler getan hat, nutze einen Story-Zustand und die Aktion **Change story state**. Für etwas, das sich über mehrere Schritte erstreckt, siehe [Quests](/de/creating-worlds/quests/).
+
+Ein Knoten, den du erwartest, kann fehlen. Manche Knoten erscheinen nur, wenn dein Server die nötige Funktion hat. Siehe [woher Knoten kommen](/de/concepts/flow/#woher-knoten-kommen).

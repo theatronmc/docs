@@ -13,7 +13,9 @@
       "name": "project-words",
       "path": ".cspell/project-words.txt",
       "addWords": true
-    }
+    },
+    { "name": "words-de", "path": ".cspell/words-de.txt" },
+    { "name": "words-es", "path": ".cspell/words-es.txt" }
   ],
   "dictionaries": ["project-words"],
   "files": [
@@ -40,7 +42,7 @@
     {
       "filename": "**/src/content/docs/de/**",
       "language": "de,en",
-      "dictionaries": ["de-de"]
+      "dictionaries": ["de-de", "words-de"]
     },
     {
       "filename": "**/src/content/docs/fr/**",
@@ -50,7 +52,7 @@
     {
       "filename": "**/src/content/docs/es/**",
       "language": "es,en",
-      "dictionaries": ["es-es"]
+      "dictionaries": ["es-es", "words-es"]
     }
   ]
 }

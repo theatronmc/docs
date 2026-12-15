@@ -1,0 +1,74 @@
+---
+title: PNJ et dialogues
+description: Configurez l'apparence, les déplacements et le combat d'un personnage, et écrivez un dialogue avec des réponses et des conditions.
+sidebar:
+  order: 1
+sourceHash: 26e5282b6fa8
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Un personnage transforme un lieu à construire en lieu où quelqu'un vit. Pour un premier tutoriel, consultez [créer votre premier PNJ](/fr/getting-started/first-npc/).
+
+## Créer des personnages
+
+Sur la [carte](/fr/creating-worlds/map/), l'outil **NPC** place un personnage là où vous cliquez. Pour remplir toute une zone d'habitants, ajoutez plutôt une **Population** à une [région](/fr/creating-worlds/regions/). Ouvrez un personnage depuis la section **NPC** pour le modifier.
+
+## Le profil
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Un profil de PNJ complet avec le type, le nom, le skin, les déplacements, les interactions et l'inventaire."
+  file="src/assets/media/npc-profile.png"
+/>
+
+| Paramètre    | Effet                                                                                                                                                                  |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NPC type     | L'espèce du personnage. Cherchez dans la liste.                                                                                                                        |
+| Name         | Un nom que les joueurs peuvent répéter, comme Greta ou le vieux Bruno. Évitez les noms provisoires comme `NPC_01`.                                                     |
+| Skin         | Le skin d'un joueur Minecraft, par nom d'utilisateur, ou un skin du catalogue. Cherchez dans le catalogue par nom ou par catégorie.                                    |
+| Movement     | **Still**, **Roams** ou **Patrol**. L'errance a un rayon en blocs. Une patrouille suit un itinéraire que vous dessinez. Les deux définissent une vitesse et une pause. |
+| Interactions | Ce qui se passe quand un joueur parle au personnage. Vous le construisez dans le Flow du personnage : sélectionnez **Open this NPC's Flow**.                           |
+| Inventory    | Ce que le personnage tient et porte.                                                                                                                                   |
+
+Sous **Properties**, vous pouvez ajouter un contour lumineux, des effets visuels, des sons et une taille différente. Vous pouvez aussi décider si le personnage bloque le passage, combien de points de vie il a, et s'il peut être ciblé ou monté. Les options dépendent du type de PNJ.
+
+## Combat
+
+Un personnage a une seule posture de combat : **Peaceful**, **Defends itself** ou **Hunts**. Un personnage qui chasse repère les cibles dans une portée que vous définissez. Vous pouvez aussi décider si le personnage peut être blessé, s'il revient après sa mort, et combien de temps cela prend.
+
+Un personnage qui appartient à une Population suit les ordres de sa région, sauf si vous lui en donnez de propres.
+
+## Écrire un dialogue
+
+Un dialogue appartient à un personnage. Une action Flow appelée **Open dialogue** le démarre. [Créer votre premier PNJ](/fr/getting-started/first-npc/) montre comment relier les deux.
+
+L'éditeur de dialogue construit un arbre :
+
+- **NPC message** est ce que dit le personnage.
+- **Player reply** est un choix sur lequel le joueur peut cliquer.
+- **Action** fait quelque chose quand la conversation l'atteint.
+- **Condition** sépare la conversation en **True** et **False**. Elle compare un [état du récit](/fr/concepts/flow/#états-du-récit) à une valeur, pour qu'un personnage puisse répondre autrement quand un joueur a déjà aidé.
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="Un arbre de dialogue avec un NPC message, deux Player reply et une condition."
+  file="src/assets/media/npc-dialogue-editor.png"
+/>
+
+Déplacez-vous entre les nœuds avec les touches fléchées. Vous pouvez exporter un dialogue et en importer un. Un import remplace tout le dialogue que vous modifiez. Vous pouvez enregistrer un dialogue qui a encore des problèmes, mais vous devez les corriger avant de publier.
+
+Trois conseils pour le texte :
+
+- **Utilisez des phrases courtes.** Les joueurs lisent dans le chat pendant qu'ils font autre chose.
+- **Nommez un détail de votre monde.** Un lieu ou un autre personnage donne au serveur un air habité.
+- **Donnez une raison de revenir.** « Revenez quand vous aurez des pièces » est la plus petite quête qui soit.
+
+## Publier vos changements
+
+Un personnage enregistré est un brouillon. [Publiez](/fr/concepts/drafts-and-publishing/) pour l'afficher dans le jeu.
+
+## Voir aussi
+
+- [Bases de Flow](/fr/creating-worlds/flow-basics/)
+- [Quêtes](/fr/creating-worlds/quests/)

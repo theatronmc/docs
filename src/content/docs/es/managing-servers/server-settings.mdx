@@ -1,0 +1,65 @@
+---
+title: Ajustes del servidor
+description: Define quién puede entrar, las reglas del juego, el soporte de Bedrock y un paquete de recursos completo para tu servidor desde Studio.
+sidebar:
+  order: 1
+sourceHash: 5f032b41a23e
+---
+
+import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
+
+Abre **Settings** en Studio para cambiar cómo se comporta tu servidor de Minecraft. Necesitas un [servidor conectado](/es/getting-started/link-minecraft/). Los cambios son borradores hasta que los [publicas](/es/concepts/drafts-and-publishing/).
+
+<MediaPlaceholder
+  kind="screenshot"
+  title="La página Settings con las secciones Access y Game rules."
+  file="src/assets/media/settings-overview.png"
+/>
+
+## Acceso
+
+| Ajuste                               | Qué hace                                      |
+| ------------------------------------ | --------------------------------------------- |
+| **Whitelist enabled**                | Solo pueden entrar los jugadores de la lista. |
+| **Enforce the whitelist right away** | Aplica la lista blanca de inmediato.          |
+| **Max players**                      | Cuántos jugadores admite el servidor.         |
+
+## Reglas del juego
+
+Elige la **Difficulty**, de **Peaceful** a **Hard**, y el **Server game mode**: **Survival**, **Creative**, **Adventure** o **Spectator**. Después ajusta las reglas que cambian el ritmo de tu servidor, como:
+
+- **Global PvP** y **Keep inventory on death**
+- **Day/night cycle** y **Weather cycle**
+- **Mob spawning** y **Mobs can change the world**
+- **Natural regeneration**, **Immediate respawn** y **Show death messages**
+- **Fall damage**, **Fire damage** y **Drowning damage**
+- **Players needed to skip the night (%)**
+
+**Advanced gameplay** contiene reglas potentes para modos de juego concretos. **Performance** define **View distance** y **Simulation distance**. Los valores más altos cargan más el servidor.
+
+Una [región](/es/creating-worlds/regions/) puede reemplazar algunas de estas reglas dentro de su área.
+
+## Jugadores de Bedrock
+
+Activa **Bedrock Support** para que puedan entrar jugadores de móviles, consolas y Windows. Guarda el cambio y reinicia el servidor de Minecraft.
+
+Studio muestra el estado del soporte:
+
+| Estado                            | Qué significa                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------------------- |
+| Not available on this version yet | No existe una versión compatible con la tuya. Se activa sola cuando haya una lista.          |
+| Restart the server to turn it on  | Las partes de Bedrock se instalan en el próximo arranque.                                    |
+| Update ready: restart the server  | Los jugadores de Bedrock con la versión al día podrán entrar después del próximo arranque.   |
+| Bedrock is not working            | Una parte de Bedrock no arrancó. Lee la consola del servidor.                                |
+| Active                            | Los jugadores de Bedrock pueden entrar. Studio muestra el puerto y las versiones que acepta. |
+
+Los objetos personalizados se muestran a los jugadores de Bedrock, y los nuevos aparecen después de un reinicio. El mobiliario colocado en el mundo, los gestos y el HUD solo funcionan para jugadores de Java. Cuando Theatron prepara un paquete de recursos para Bedrock, Studio informa de lo que convirtió y de lo que omitió, como shaders, menús personalizados, fuentes y texturas animadas de objetos.
+
+## Paquete de recursos completo
+
+Sube un ZIP de Java Edition de hasta 32 MB. Tu plan puede fijar un límite menor, y Studio lo muestra. Al subirlo se inicia una publicación automáticamente. Studio muestra el estado del paquete: **Pending**, **Building**, **Verified**, **Failed** o **Superseded**. Selecciona **Retry pack** después de un fallo.
+
+## Relacionado
+
+- [Objetos personalizados](/es/creating-worlds/items/), texturas para un solo objeto
+- [Borradores y publicación](/es/concepts/drafts-and-publishing/#paquetes-de-recursos)
