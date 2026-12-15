@@ -7,13 +7,16 @@ interface Props {
 
 const { kind, title, file } = Astro.props;
 const labels = { screenshot: "Screenshot", gif: "GIF", video: "Video" } as const;
+const visible = import.meta.env.PUBLIC_SHOW_MEDIA_PLACEHOLDERS === "true";
 ---
 
-<figure class="media-placeholder" data-kind={kind}>
-  <span class="kind">{labels[kind]} to add</span>
-  <figcaption class="title">{title}</figcaption>
-  <code class="file">{file}</code>
-</figure>
+{visible && (
+  <figure class="media-placeholder" data-kind={kind}>
+    <span class="kind">{labels[kind]} to add</span>
+    <figcaption class="title">{title}</figcaption>
+    <code class="file">{file}</code>
+  </figure>
+)}
 
 <style>
   .media-placeholder {

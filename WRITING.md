@@ -49,6 +49,9 @@ import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
 Replace the block with `![Alt text](../../../../assets/media/page-step.png)` once the file exists. Write alt text that
 describes what the reader should notice.
 
+A placeholder renders nothing, so it never shows on the published page. Set `PUBLIC_SHOW_MEDIA_PLACEHOLDERS=true` when
+you run `npm run dev` to see where media is still missing.
+
 ## Translations
 
 - English is the source. Translate the whole page: title, description, body and navigation text.
