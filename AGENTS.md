@@ -24,6 +24,7 @@ Use Node.js 24 (`.nvmrc`) and npm. `npm install` also points git at `.githooks/`
 | `npm run check:dead-code`                               | knip: unused files, exports and dependencies.                                       |
 | `npm run check:seo`                                     | Scans `dist/` for titles, descriptions, one h1, og:image, JSON-LD, canonical tags.  |
 | `npm run check:translations -- --stamp <locale>/<page>` | Record that a translation matches the current English page.                         |
+| `npm run check:llms`                                    | Checks the generated `llms.txt` files in `dist/`. Run it after `npm run build`.     |
 
 The pre-commit hook runs the checks that apply to the staged files. Bypass it with `--no-verify`
 only when the user asks.
@@ -34,12 +35,27 @@ only when the user asks.
 src/content/docs/<locale>/   pages; the folder name is the locale
 src/content/i18n/            Starlight interface string overrides
 src/assets/, public/         images and the favicon
+src/pages/, src/lib/llms*.ts  llms.txt, llms-full.txt and per-page Markdown endpoints
 scripts/                     content and translation checks, Vale runner
 .vale/styles/                prose rules (TheatronTerms for all locales, TheatronEnglish for en)
 ```
 
 Navigation is configured in `astro.config.mjs`. The Self-hosting group is generated from its
 folder, so a new page needs `sidebar.order` in its frontmatter and no config change.
+
+## Files for AI systems
+
+The build generates plain-text and Markdown versions of the pages from the `docs` collection, in
+sidebar order. English is at the root and every locale has its own copy:
+
+- `/llms.txt` and `/<locale>/llms.txt`: an index with one list per sidebar group.
+- `/llms-full.txt` and `/<locale>/llms-full.txt`: every page as one Markdown document.
+- `/<locale>/<page>.md`: one page as Markdown, next to the HTML page.
+
+MDX imports, components and comments are removed, and links become absolute when `site` is set.
+`src/lib/llms.ts` repeats the sidebar groups of `astro.config.mjs`: add a group there when you add
+one to the sidebar, or the build fails with the page it cannot place. `check:llms` verifies the
+output.
 
 ## Rules
 
