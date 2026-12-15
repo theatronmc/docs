@@ -1,4 +1,4 @@
-/* Surfaces separate regions. Borders are off: every Starlight hairline is transparent. */
+/* Dark surfaces and text mirror the landing page global.css in the landing repository; change both together. Borders are off: every Starlight hairline is transparent. */
 :root {
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --radius: 0.75rem;
@@ -6,15 +6,16 @@
   --radius-pill: 9999px;
 
   /* Dark theme, the default */
-  --bg: #0f1115;
-  --surface: #171a21;
-  --surface-2: #212630;
-  --fg: #eceef2;
-  --fg-soft: #c9ced8;
-  --muted: #a3abb9;
+  --bg: #0f1116;
+  --surface: #171a22;
+  --surface-2: #202531;
+  --fg: #f8f7f4;
+  --fg-soft: #d3d5da;
+  --muted: #aeb4c2;
   --accent: #a7f06f;
   --accent-fg: #0b1a06;
-  --accent-tint: color-mix(in oklab, var(--accent) 14%, var(--bg));
+  --accent-tint: color-mix(in oklab, var(--accent) 16%, var(--bg));
+  --accent-soft: color-mix(in oklab, var(--accent) 12%, var(--surface));
   --focus: #c7ff9e;
   --sl-font: var(--font-sans);
   --sl-text-body: 1rem;
@@ -36,6 +37,9 @@
   --sl-color-gray-6: var(--surface);
   --sl-color-gray-7: var(--surface);
   --sl-color-black: var(--bg);
+  --sl-color-green-low: var(--accent-tint);
+  --sl-color-green: var(--accent);
+  --sl-color-green-high: var(--accent);
   --sl-color-accent-low: var(--accent-tint);
   --sl-color-accent: var(--accent);
   --sl-color-accent-high: var(--accent);
@@ -63,6 +67,7 @@
   --accent: #237a0e;
   --accent-fg: #fff;
   --focus: #237a0e;
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, var(--bg));
   --sl-color-gray-4: #6b7384;
   --sl-color-backdrop-overlay: rgb(20 24 32 / 40%);
 }

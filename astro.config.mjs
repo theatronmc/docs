@@ -31,15 +31,18 @@ export default defineConfig({
       components: {
         Head: "./src/components/Head.astro",
         PageTitle: "./src/components/PageTitle.astro",
+        Sidebar: "./src/components/Sidebar.astro",
+        SiteTitle: "./src/components/SiteTitle.astro",
       },
       expressiveCode: {
         themes: ["github-dark", "github-light"],
         styleOverrides: {
           borderWidth: "0",
           borderRadius: "0.75rem",
-          codeBackground: ({ theme }) => (theme.type === "dark" ? "#171a21" : "#f4f5f8"),
+          codeBackground: ({ theme }) => (theme.type === "dark" ? "#171a22" : "#f4f5f8"),
         },
       },
+      routeMiddleware: "./src/route-data.ts",
       defaultLocale: "en",
       locales: {
         en: { label: "English", lang: "en" },

@@ -1,0 +1,24 @@
+---
+import Default from "@astrojs/starlight/components/SiteTitle.astro";
+import SectionTabs from "./SectionTabs.astro";
+---
+
+<Default {...Astro.props}>
+  <slot />
+</Default>
+<div class="tabs">
+  <SectionTabs />
+</div>
+
+<style>
+  .tabs {
+    display: none;
+    margin-inline-start: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    .tabs {
+      display: block;
+    }
+  }
+</style>

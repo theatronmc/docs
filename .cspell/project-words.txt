@@ -1,7 +1,14 @@
 ACMR
 Apeyron
 Autoalojamiento
+Bereiche
 Bukkit
+Documentación
+Documentazione
+Dokumentation
+Erweiterungen
+Estensioni
+Extensiones
 Fontshare
 Frontmatter
 Gradle
@@ -13,6 +20,9 @@ Mojang
 Pagefind
 Paper
 Ptheatron
+Secciones
+Selbst
+Sezioni
 Starlight
 Theatron
 Unmute
@@ -27,6 +37,7 @@ frontmatter
 gradlew
 hosten
 hotbar
+hébergement
 ignorecase
 knip
 knockback

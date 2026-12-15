@@ -1,4 +1,6 @@
 ---
+import { SECTIONS, sectionOfPath } from "../lib/sections";
+
 const { entry, sidebar } = Astro.locals.starlightRoute;
 const { t } = Astro.locals;
 
@@ -8,7 +10,10 @@ type SidebarEntry = (typeof sidebar)[number];
 const containsCurrentPage = (item: SidebarEntry): boolean =>
   item.type === "link" ? item.isCurrent : item.entries.some(containsCurrentPage);
 
-const section = sidebar.find((item) => item.type === "group" && containsCurrentPage(item))?.label;
+const tab = SECTIONS.find((item) => item.id === sectionOfPath(Astro.url.pathname));
+const section =
+  sidebar.find((item) => item.type === "group" && containsCurrentPage(item))?.label ??
+  (tab === undefined ? undefined : t(tab.label));
 const words = entry.body?.split(/\s+/).filter(Boolean).length ?? 0;
 const minutes = Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 const { title, description } = entry.data;

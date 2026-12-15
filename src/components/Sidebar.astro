@@ -1,0 +1,23 @@
+---
+import Default from "@astrojs/starlight/components/Sidebar.astro";
+import SectionTabs from "./SectionTabs.astro";
+---
+
+<div class="mobile-tabs">
+  <SectionTabs />
+</div>
+<Default {...Astro.props}>
+  <slot />
+</Default>
+
+<style>
+  .mobile-tabs {
+    margin-block-end: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    .mobile-tabs {
+      display: none;
+    }
+  }
+</style>

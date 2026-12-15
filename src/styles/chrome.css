@@ -32,7 +32,7 @@ starlight-toc a {
 }
 
 starlight-toc a[aria-current="true"] {
-  color: var(--fg);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -53,6 +53,21 @@ site-search dialog {
 }
 
 /* Home page */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: -4rem -50vw auto;
+  height: 28rem;
+  background: radial-gradient(50% 60% at 50% 0%, var(--accent-tint), transparent);
+  content: "";
+  pointer-events: none;
+}
+
 .hero h1 {
   font-size: clamp(2.5rem, 5vw, 3.75rem);
   font-weight: 700;
@@ -84,6 +99,10 @@ site-search dialog {
   border: 0;
   border-radius: var(--radius);
   background: var(--surface);
+}
+
+.sl-link-card .title {
+  color: var(--accent);
 }
 
 .pagination-links a {
@@ -118,8 +137,8 @@ site-search > button:hover,
 }
 
 /* Sidebar: its own surface, no divider line */
-.sidebar-content .large {
-  color: var(--muted);
+.sidebar-content summary .large {
+  color: var(--accent);
   font-size: var(--sl-text-xs);
   font-weight: 600;
 }
@@ -131,8 +150,8 @@ site-search > button:hover,
 
 .sidebar-content a[aria-current="page"],
 .sidebar-content a[aria-current="page"]:hover {
-  background: var(--surface-2);
-  color: var(--fg);
+  background: var(--accent-tint);
+  color: var(--accent);
   font-weight: 600;
 }
 

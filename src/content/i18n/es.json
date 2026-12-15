@@ -1,3 +1,7 @@
 {
-  "theatron.readingMinutes": "{{count}} min de lectura"
+  "theatron.readingMinutes": "{{count}} min de lectura",
+  "theatron.sections": "Secciones",
+  "theatron.sectionDocs": "Documentación",
+  "theatron.sectionSelfHosting": "Autoalojamiento",
+  "theatron.sectionExtensions": "Extensiones"
 }

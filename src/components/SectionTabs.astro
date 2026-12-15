@@ -1,0 +1,27 @@
+---
+import { SECTIONS, sectionOfPath } from "../lib/sections";
+import SectionTab from "./SectionTab.astro";
+
+const { locale } = Astro.locals.starlightRoute;
+const { t } = Astro.locals;
+const current = sectionOfPath(Astro.url.pathname);
+const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
+  href: `/${locale ?? "en"}/${section.start}/`,
+  text: t(section.label),
+  current: section.id === current,
+}));
+---
+
+<nav class="section-tabs" aria-label={t("theatron.sections")}>
+  <SectionTab href={docs.href} text={docs.text} current={docs.current} />
+  <SectionTab href={selfHosting.href} text={selfHosting.text} current={selfHosting.current} />
+  <SectionTab href={extensions.href} text={extensions.text} current={extensions.current} />
+</nav>
+
+<style>
+  .section-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+</style>
