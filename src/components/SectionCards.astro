@@ -1,5 +1,8 @@
 ---
 import { SECTIONS } from "../lib/sections";
+import docsIcon from "../assets/section-docs.webp";
+import selfHostingIcon from "../assets/section-self-hosting.webp";
+import extensionsIcon from "../assets/section-extensions.webp";
 import SectionCard from "./SectionCard.astro";
 
 const { locale } = Astro.locals.starlightRoute;
@@ -12,9 +15,19 @@ const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
 ---
 
 <div class="section-cards">
-  <SectionCard href={docs.href} title={docs.title} summary={docs.summary} />
-  <SectionCard href={selfHosting.href} title={selfHosting.title} summary={selfHosting.summary} />
-  <SectionCard href={extensions.href} title={extensions.title} summary={extensions.summary} />
+  <SectionCard href={docs.href} title={docs.title} summary={docs.summary} icon={docsIcon} />
+  <SectionCard
+    href={selfHosting.href}
+    title={selfHosting.title}
+    summary={selfHosting.summary}
+    icon={selfHostingIcon}
+  />
+  <SectionCard
+    href={extensions.href}
+    title={extensions.title}
+    summary={extensions.summary}
+    icon={extensionsIcon}
+  />
 </div>
 
 <style>
