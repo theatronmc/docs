@@ -31,10 +31,6 @@ body {
   filter: invert(1);
 }
 
-:root[data-theme="light"] .site-footer .skyline {
-  display: none;
-}
-
 /* Footer after the page: the sidebars end with the content and scroll away with it */
 .page {
   position: relative;
@@ -104,9 +100,14 @@ site-search dialog {
 }
 
 /* Home page */
+[data-has-hero] {
+  --sl-content-width: 68rem;
+}
+
 .hero {
   position: relative;
   isolation: isolate;
+  padding-block: 2.5rem 0;
 }
 
 .hero::before {

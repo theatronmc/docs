@@ -1,0 +1,51 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+}
+
+const { href, title, summary } = Astro.props;
+---
+
+<a class="section-card" href={href}>
+  <span class="title">{title}</span>
+  <span class="summary">{summary}</span>
+  <span class="arrow" aria-hidden="true">
+    →
+  </span>
+</a>
+
+<style>
+  .section-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .section-card:hover {
+    background: var(--surface-2);
+  }
+
+  .title {
+    color: var(--accent);
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+  }
+
+  .summary {
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .arrow {
+    margin-block-start: 0.5rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>

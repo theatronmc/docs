@@ -31,6 +31,7 @@ export default defineConfig({
       customCss: ["./src/styles/tokens.css", "./src/styles/chrome.css", "./src/styles/content.css"],
       components: {
         Head: "./src/components/Head.astro",
+        Hero: "./src/components/Hero.astro",
         LanguageSelect: "./src/components/LanguageSelect.astro",
         PageFrame: "./src/components/PageFrame.astro",
         PageTitle: "./src/components/PageTitle.astro",

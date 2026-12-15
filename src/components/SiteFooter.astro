@@ -1,6 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import skyline from "../assets/footer-skyline.webp";
 import wordmark from "../assets/theatron-wordmark.webp";
 import { SECTIONS } from "../lib/sections";
 
@@ -39,7 +38,6 @@ const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
     </div>
     <p class="legal">{t("theatron.footerDisclaimer", { year })}</p>
   </div>
-  <Image src={skyline} alt="" width={1920} class="skyline" loading="lazy" />
 </footer>
 
 <style>
@@ -107,15 +105,6 @@ const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
     color: var(--footer-muted);
     font-size: var(--sl-text-xs);
     line-height: 1.6;
-  }
-
-  .skyline {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-block-start: -2rem;
-    mask-image: linear-gradient(to bottom, transparent, black 40%);
-    opacity: 0.48;
   }
 
   @media (width >= 48rem) {

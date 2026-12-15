@@ -1,9 +1,24 @@
 export type SectionId = "docs" | "self-hosting" | "extensions";
 
 export const SECTIONS = [
-  { id: "docs", start: "getting-started/create-a-server", label: "theatron.sectionDocs" },
-  { id: "self-hosting", start: "self-hosting/overview", label: "theatron.sectionSelfHosting" },
-  { id: "extensions", start: "extensions/overview", label: "theatron.sectionExtensions" },
+  {
+    id: "docs",
+    start: "getting-started/create-a-server",
+    label: "theatron.sectionDocs",
+    summary: "theatron.sectionDocsSummary",
+  },
+  {
+    id: "self-hosting",
+    start: "self-hosting/overview",
+    label: "theatron.sectionSelfHosting",
+    summary: "theatron.sectionSelfHostingSummary",
+  },
+  {
+    id: "extensions",
+    start: "extensions/overview",
+    label: "theatron.sectionExtensions",
+    summary: "theatron.sectionExtensionsSummary",
+  },
 ] as const;
 
 /** The section a page belongs to, from its path under the locale folder. The home page has none. */

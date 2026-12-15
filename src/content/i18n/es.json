@@ -6,5 +6,8 @@
   "theatron.sectionExtensions": "Extensiones",
   "theatron.footerTagline": "La herramienta web para construir un mundo de Minecraft entero y tuyo, y ponerlo en escena en tu propio servidor.",
   "theatron.footerCommunity": "Comunidad",
-  "theatron.footerDisclaimer": "© {{year}} Apeyron. No es un producto oficial de Minecraft. No está aprobado por Mojang ni asociado a Mojang."
+  "theatron.footerDisclaimer": "© {{year}} Apeyron. No es un producto oficial de Minecraft. No está aprobado por Mojang ni asociado a Mojang.",
+  "theatron.sectionDocsSummary": "Crea un servidor, conecta Minecraft y crea tu primer PNJ en Studio.",
+  "theatron.sectionSelfHostingSummary": "Explora la Community preview y publica un mensaje de bienvenida en un mundo local.",
+  "theatron.sectionExtensionsSummary": "Crea una extensión en Kotlin y conéctala a Theatron."
 }

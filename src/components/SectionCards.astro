@@ -1,0 +1,32 @@
+---
+import { SECTIONS } from "../lib/sections";
+import SectionCard from "./SectionCard.astro";
+
+const { locale } = Astro.locals.starlightRoute;
+const { t } = Astro.locals;
+const [docs, selfHosting, extensions] = SECTIONS.map((section) => ({
+  href: `/${locale ?? "en"}/${section.start}/`,
+  title: t(section.label),
+  summary: t(section.summary),
+}));
+---
+
+<div class="section-cards">
+  <SectionCard href={docs.href} title={docs.title} summary={docs.summary} />
+  <SectionCard href={selfHosting.href} title={selfHosting.title} summary={selfHosting.summary} />
+  <SectionCard href={extensions.href} title={extensions.title} summary={extensions.summary} />
+</div>
+
+<style>
+  .section-cards {
+    display: grid;
+    gap: 1rem;
+    margin-block: 2rem;
+  }
+
+  @media (width >= 50rem) {
+    .section-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

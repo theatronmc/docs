@@ -1,0 +1,48 @@
+---
+import Default from "@astrojs/starlight/components/Hero.astro";
+---
+
+<div class="home-hero">
+  <Default />
+  <div class="home-video">
+    <video
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster="/media/home-poster.webp"
+      aria-hidden="true"
+    >
+      <source src="/media/home.mp4" type="video/mp4" />
+    </video>
+  </div>
+</div>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>(".home-video video");
+  if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) void video.play();
+      else video.pause();
+    });
+    observer.observe(video);
+  }
+</script>
+
+<style>
+  .home-video {
+    overflow: hidden;
+    margin-block-start: 2rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 2rem 5rem -1.5rem color-mix(in oklab, var(--accent) 35%, transparent);
+    aspect-ratio: 1920 / 822;
+  }
+
+  .home-video video {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+</style>
