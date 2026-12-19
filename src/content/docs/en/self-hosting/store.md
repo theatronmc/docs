@@ -1,25 +1,26 @@
 ---
 title: Buy from the Theatron store
 description: Set the store address, link a workspace to Theatron, then buy, install and update items and bundles, and see what refunds, withdrawals and disconnecting do.
-verifiedAgainst: 62db053
+verifiedAgainst: 9dc101e
 sidebar:
   order: 6
 ---
 
 A self-hosted Studio can buy items and bundles from the Theatron store and install them in a workspace. This page is for the administrators who set that up.
 
-**Proposed.** The store is not released yet. This page follows Core revision 62db053, which is newer than the revision the other self-hosting guides use. The behavior can still change.
+**Proposed.** The store is not released yet. This page follows Core revision 9dc101e. The behavior can still change.
 
 ## Turn the store on or off
 
 The engine reads the store address from `COMMUNITY_STORE_URL` when it starts.
 
-- A Community release ships it set to `https://engine.theatronmc.com`, so the store is on by default.
+- No release image sets it. `bun run dev` uses the Theatron store address, `https://engine.theatronmc.com`, by default, so the store is on in a local checkout.
+- To use another store with `bun run dev`, define `COMMUNITY_STORE_URL` in your shell before you run it.
+- An empty value (`COMMUNITY_STORE_URL=`) turns the store off, in `bun run dev` too. Studio then shows **This engine has no store** and everything else works as before.
+- For any other deployment, set `COMMUNITY_STORE_URL` in the engine's environment. Without it the store is off.
 - The value must be an origin with no path. In production it must use HTTPS.
-- An empty value (`COMMUNITY_STORE_URL=`) turns the store off. Studio then shows **This engine has no store** and everything else works as before.
-- The `bun run dev` script leaves the address unset. Set it in the engine's environment before you start the engine if you want the store in a local checkout.
 
-The engine asks the store only when someone opens the **Store** page. Each request has eight seconds and is not retried. Browsing needs no account and no link.
+The engine asks the store only when someone opens the **Store** page. A browsing request has eight seconds and a file download has 60 seconds. Nothing is retried. Browsing needs no account and no link.
 
 ## Link a workspace
 
@@ -27,15 +28,15 @@ Buying needs a link between the workspace and a paying workspace on Theatron. On
 
 1. Open **Store** in Studio and select **Connect to Theatron**.
 2. Studio opens Theatron's approval page in your browser. Sign in to your Theatron account.
-3. Check that the page shows your engine's address as the title. Approve only if you selected **Connect** on that address a moment ago.
+3. Check that the page shows Studio's address, the one you are using. Approve only if you selected **Connect** on that address a moment ago.
 4. Pick the workspace that pays. The picker appears only when you can buy for more than one workspace.
-5. Approve. Theatron sends your browser back to your engine, and Studio shows **Connected to** followed by the workspace name.
+5. Approve. Theatron sends your browser back to Studio, and Studio shows **Connected to** followed by the workspace name.
 
 While you wait, Studio shows **Waiting for approval in Theatron** with **Continue in Theatron**, **Check again** and **Cancel**. A request expires after 10 minutes, and Studio then says to connect again.
 
-If you had to sign in on the way back, the approval can be lost. Studio then says that the code didn't reach the page and offers **Start again**.
+If you have to sign in to Studio on the way back, the approval is not lost: Studio keeps the approval code in that browser tab. It is lost if you finish in a different tab or close the tab. Studio then says that the code didn't reach the page and offers **Start again**.
 
-Theatron refuses an address that uses plain HTTP unless it is a loopback address. The credential Theatron issues is limited to one workspace and to buying. Studio never receives it, and the engine keeps it encrypted in its database. Theatron never calls your engine.
+Theatron refuses to send your browser back to a Studio address that uses plain HTTP unless it is a loopback address. Studio's address is the value of `COMMUNITY_PANEL_ORIGIN`. The credential Theatron issues is limited to one workspace and to buying. Studio never receives it, and the engine keeps it encrypted in its database. Theatron never calls your engine.
 
 ## Buy
 
@@ -44,17 +45,17 @@ Open a product in the **Store** and select **Buy**. Only administrators of a lin
 - The shelf lists items and bundles only. A bundle appears only when everything in it is an item.
 - Prices are in euros and are one-time prices.
 - You pay on Theatron's own page, at `app.theatronmc.com`. Studio never asks for a payment detail.
-- Sign in with an account that may buy for the workspace, tick the withdrawal waiver checkbox, then pay as you would for a hosted purchase.
+- Sign in with an account that may buy for the workspace, tick the withdrawal waiver checkbox, then pay.
 
-Studio shows the result when your browser returns: **Waiting for Theatron to confirm the payment**, **Purchase complete**, **The payment didn't go through** or **This checkout expired**. A purchase counts only after Theatron's payment provider confirms the payment.
+Studio shows the result when your browser returns: **Waiting for Theatron to confirm the payment**, **Purchase complete**, **The payment didn't go through**, **This purchase was refunded** or **This checkout expired**. A purchase counts only after Theatron's payment provider confirms the payment.
 
 ### Withdrawal after a purchase
 
-EU buyers have 14 days from payment to withdraw. For a self-hosted purchase that right ends when your engine first downloads the content, which is why the checkout asks you to tick the waiver. Studio installs a paid purchase when you return to it, so the right usually ends at that moment.
+EU buyers have 14 days from payment to withdraw. For a self-hosted purchase that right ends when your engine first downloads the content, which is why the checkout asks you to tick the waiver. When an administrator returns from checkout, Studio installs the purchase at once, so the right usually ends at that moment.
 
 ## Install
 
-An administrator installs what the workspace bought. Select **Install** on the product. The engine downloads a signed manifest from Theatron, checks it and every file against the keys Theatron publishes, and installs the item only if everything passes. A bundle installs the items it held when it was bought.
+An administrator installs what the workspace bought. When an administrator returns from checkout, Studio installs every owned item that is not installed yet, without a click. To install later, or after a failure, select **Install** on the product. The engine downloads a signed manifest from Theatron, checks it and every file against the keys Theatron publishes, and installs the item only if everything passes. A bundle installs the items it held when it was bought.
 
 The installed item appears among the workspace's [items](/en/creating-worlds/items/). It keeps working offline and when the workspace is disconnected. Installing twice changes nothing.
 
@@ -70,7 +71,7 @@ When Theatron publishes a newer version of an installed item, Studio shows **Upd
 - A failed update keeps the installed version. Studio shows **Update failed** and says which version is still installed.
 - An update is written whole or not at all.
 - An update keeps the name your workspace gave the item and the edits it made to editable fields, including an edit saved while the update runs.
-- If someone keeps editing the item while it updates, the update is refused as edited meanwhile: **Nothing was installed: someone edited this item while it was updating. Try again.** Try again once the editing stops.
+- If someone keeps editing the item while it updates, Studio shows **Nothing was installed: someone edited this item while it was updating. Try again.** Try again once the editing stops.
 
 ## Storage after updates
 
@@ -94,9 +95,9 @@ A workspace can't buy a product it already owns. Studio shows **This workspace a
 
 Select **Disconnect** and confirm to stop buying from Theatron. Theatron revokes the credential and the engine deletes it, and what you installed stays.
 
-If Theatron can't be reached, the engine still disconnects locally. Studio then says: **Disconnected here, but Theatron couldn't be reached. Revoke the connection in Theatron too.** The connection stays valid at Theatron until a workspace owner revokes it there.
+If Theatron can't be reached, the engine still disconnects locally. Studio then says: **Disconnected here, but Theatron couldn't be reached. Revoke the connection in Theatron too.** Theatron has no screen for revoking a connection, so the credential stays valid there. To revoke it, connect the same workspace again from the same engine: the new connection replaces the earlier credential and revokes it.
 
-While the workspace is not connected, Studio says that the installed items stay and keep working, and to connect to update or reinstall. If Theatron no longer accepts the connection, Studio says to disconnect and connect again.
+While the workspace is not connected, Studio says that the installed items stay and keep working, and to connect to update or reinstall. If Theatron no longer accepts the connection, Studio says **Theatron no longer accepts this connection. Disconnect and connect again to update or reinstall.**
 
 If you connect the engine to a different Theatron workspace, what is installed stays. The new workspace owns none of it, so those items get no updates. The engine doesn't learn about refunds from the old workspace.
 
@@ -106,7 +107,9 @@ Studio says **Couldn't reach Theatron.** The rest of Studio keeps working, and i
 
 ## Rotate the JWT key
 
-The engine seals the store credential with a key derived from its JWT private key. If you replace that private key, the engine can no longer read the saved link, which disconnects it. Select **Disconnect**, then connect again as an administrator.
+The engine seals the store credential with a key derived from its JWT private key. If you replace that private key, the engine can no longer read the saved link, but Studio still shows the workspace as connected. When the engine next uses the link, the library reports the connection as refused and Studio says **Theatron no longer accepts this connection. Disconnect and connect again to update or reinstall.**
+
+Select **Disconnect**, then connect again as an administrator. The engine can't read the old credential, so it can't reach Theatron to revoke it, and Studio shows **Disconnected here, but Theatron couldn't be reached. Revoke the connection in Theatron too.** Connecting the same workspace again from the same engine replaces the old credential and revokes it.
 
 ## Next
 
