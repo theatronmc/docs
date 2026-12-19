@@ -1,14 +1,14 @@
 ---
 title: Buy from the Theatron store
 description: Set the store address, link a workspace to Theatron, then buy, install and update items and bundles, and see what refunds, withdrawals and disconnecting do.
-verifiedAgainst: b7b3cc9
+verifiedAgainst: f8da1dc
 sidebar:
   order: 6
 ---
 
 A self-hosted Studio can buy items and bundles from the Theatron store and install them in a workspace. This page is for the administrators who set that up.
 
-**Proposed.** The store is not released yet. This page follows Core revision 9dc101e. The behavior can still change.
+**Proposed.** The store is not released yet. This page follows Core revision f8da1dc. The behavior can still change.
 
 ## Turn the store on or off
 
@@ -28,7 +28,7 @@ Buying needs a link between the workspace and a paying workspace on Theatron. On
 
 1. Open **Store** in Studio and select **Connect to Theatron**.
 2. Studio opens Theatron's approval page in your browser. Sign in to your Theatron account.
-3. Check that the page shows Studio's address, the one you are using. Approve only if you selected **Connect** on that address a moment ago.
+3. Check that the page shows Studio's address, the one you are using. Approve only if you selected **Connect to Theatron** on that address a moment ago.
 4. Pick the workspace that pays. The picker appears only when you can buy for more than one workspace.
 5. Approve. Theatron sends your browser back to Studio, and Studio shows **Connected to** followed by the workspace name.
 
@@ -47,7 +47,7 @@ Open a product in the **Store** and select **Buy**. Only administrators of a lin
 - You pay on Theatron's own page, at `app.theatronmc.com`. Studio never asks for a payment detail.
 - Sign in with an account that may buy for the workspace, tick the withdrawal waiver checkbox, then pay.
 
-Studio shows the result when your browser returns: **Waiting for Theatron to confirm the payment**, **Purchase complete**, **The payment didn't go through**, **This purchase was refunded** or **This checkout expired**. A purchase counts only after Theatron's payment provider confirms the payment.
+Studio shows the result when your browser returns: **Waiting for Theatron to confirm the payment**, **Purchase complete**, **The payment didn't go through**, **This purchase was refunded**, **This checkout expired** or **We can't find this purchase**. A purchase counts only after Theatron's payment provider confirms the payment.
 
 ### Withdrawal after a purchase
 
@@ -95,7 +95,7 @@ A workspace can't buy a product it already owns. Studio shows **This workspace a
 
 Select **Disconnect** and confirm to stop buying from Theatron. Theatron revokes the credential and the engine deletes it, and what you installed stays.
 
-If Theatron can't be reached, the engine still disconnects locally. Studio then says: **Disconnected here, but Theatron couldn't be reached. Connecting again to the same workspace replaces the old connection.** Until then the credential stays valid at Theatron: connect the same workspace again from the same engine, and the new connection replaces the earlier credential and revokes it.
+If Theatron can't be reached, the engine still disconnects locally. Studio then says: **Disconnected here, but Theatron couldn't be reached. Connecting again to the same workspace replaces the old connection.** Until then the credential stays valid at Theatron: connect the same workspace again from the same engine and the same Studio address, and the new connection replaces the earlier credential and revokes it.
 
 While the workspace is not connected, Studio says that the installed items stay and keep working, and to connect to update or reinstall. If Theatron no longer accepts the connection, Studio says **Theatron no longer accepts this connection. Disconnect and connect again to update or reinstall.**
 
@@ -109,7 +109,7 @@ Studio says **Couldn't reach Theatron.** The rest of Studio keeps working, and i
 
 The engine seals the store credential with a key derived from its JWT private key. If you replace that private key, the engine can no longer read the saved link, but Studio still shows the workspace as connected. When the engine next uses the link, the library reports the connection as refused and Studio says **Theatron no longer accepts this connection. Disconnect and connect again to update or reinstall.**
 
-Select **Disconnect**, then connect again as an administrator. The engine can't read the old credential, so it can't reach Theatron to revoke it, and Studio shows **Disconnected here, but Theatron couldn't be reached. Connecting again to the same workspace replaces the old connection.** Connecting the same workspace again from the same engine replaces the old credential and revokes it.
+Select **Disconnect**, then connect again as an administrator. The engine can't read the old credential, so it can't reach Theatron to revoke it, and Studio shows **Disconnected here, but Theatron couldn't be reached. Connecting again to the same workspace replaces the old connection.** Connecting the same workspace again from the same engine and the same Studio address replaces the old credential and revokes it.
 
 ## Next
 
