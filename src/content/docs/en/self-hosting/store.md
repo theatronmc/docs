@@ -1,7 +1,7 @@
 ---
 title: Buy from the Theatron store
 description: Set the store address, link a workspace to Theatron, then buy, install and update items and bundles, and see what refunds, withdrawals and disconnecting do.
-verifiedAgainst: 9dc101e
+verifiedAgainst: b7b3cc9
 sidebar:
   order: 6
 ---
@@ -95,7 +95,7 @@ A workspace can't buy a product it already owns. Studio shows **This workspace a
 
 Select **Disconnect** and confirm to stop buying from Theatron. Theatron revokes the credential and the engine deletes it, and what you installed stays.
 
-If Theatron can't be reached, the engine still disconnects locally. Studio then says: **Disconnected here, but Theatron couldn't be reached. Revoke the connection in Theatron too.** Theatron has no screen for revoking a connection, so the credential stays valid there. To revoke it, connect the same workspace again from the same engine: the new connection replaces the earlier credential and revokes it.
+If Theatron can't be reached, the engine still disconnects locally. Studio then says: **Disconnected here, but Theatron couldn't be reached. Connecting again to the same workspace replaces the old connection.** Until then the credential stays valid at Theatron: connect the same workspace again from the same engine, and the new connection replaces the earlier credential and revokes it.
 
 While the workspace is not connected, Studio says that the installed items stay and keep working, and to connect to update or reinstall. If Theatron no longer accepts the connection, Studio says **Theatron no longer accepts this connection. Disconnect and connect again to update or reinstall.**
 
@@ -109,7 +109,7 @@ Studio says **Couldn't reach Theatron.** The rest of Studio keeps working, and i
 
 The engine seals the store credential with a key derived from its JWT private key. If you replace that private key, the engine can no longer read the saved link, but Studio still shows the workspace as connected. When the engine next uses the link, the library reports the connection as refused and Studio says **Theatron no longer accepts this connection. Disconnect and connect again to update or reinstall.**
 
-Select **Disconnect**, then connect again as an administrator. The engine can't read the old credential, so it can't reach Theatron to revoke it, and Studio shows **Disconnected here, but Theatron couldn't be reached. Revoke the connection in Theatron too.** Connecting the same workspace again from the same engine replaces the old credential and revokes it.
+Select **Disconnect**, then connect again as an administrator. The engine can't read the old credential, so it can't reach Theatron to revoke it, and Studio shows **Disconnected here, but Theatron couldn't be reached. Connecting again to the same workspace replaces the old connection.** Connecting the same workspace again from the same engine replaces the old credential and revokes it.
 
 ## Next
 

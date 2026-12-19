@@ -1,10 +1,10 @@
 ---
 title: Acquista dal negozio Theatron
 description: Imposta l'indirizzo del negozio, collega un workspace, poi acquista, installa e aggiorna oggetti e pacchetti. Spiega rimborsi, recessi e scollegamento.
-verifiedAgainst: 9dc101e
+verifiedAgainst: b7b3cc9
 sidebar:
   order: 6
-sourceHash: 1e05a70f15ae
+sourceHash: 3f6084682808
 ---
 
 Uno Studio self-hosted può acquistare oggetti e pacchetti dal negozio Theatron e installarli in un workspace. Questa pagina è per gli amministratori che lo configurano.
@@ -96,7 +96,7 @@ Un workspace non può acquistare un prodotto che possiede già. Studio mostra **
 
 Seleziona **Scollega** e conferma per smettere di acquistare da Theatron. Theatron revoca la credenziale e l'engine la elimina, mentre ciò che hai installato resta.
 
-Se Theatron non è raggiungibile, l'engine si scollega comunque in locale. Studio dice allora: **Scollegato qui, ma Theatron non era raggiungibile. Revoca il collegamento anche su Theatron.** Theatron non ha una schermata per revocare un collegamento, quindi la credenziale resta valida lì. Per revocarla, collega di nuovo lo stesso workspace dallo stesso engine: il nuovo collegamento sostituisce la credenziale precedente e la revoca.
+Se Theatron non è raggiungibile, l'engine si scollega comunque in locale. Studio dice allora: **Scollegato qui, ma Theatron non era raggiungibile. Ricollegandoti allo stesso workspace, il vecchio collegamento viene sostituito.** Fino ad allora la credenziale resta valida su Theatron: collega di nuovo lo stesso workspace dallo stesso engine, e il nuovo collegamento sostituisce la credenziale precedente e la revoca.
 
 Mentre il workspace non è collegato, Studio dice che gli oggetti installati restano e continuano a funzionare, e di collegare per aggiornare o reinstallare. Se Theatron non accetta più il collegamento, Studio dice **Theatron non accetta più questo collegamento. Scollega e collega di nuovo per aggiornare o reinstallare.**
 
@@ -110,7 +110,7 @@ Studio dice **Impossibile raggiungere Theatron.** Il resto di Studio continua a 
 
 L'engine cifra la credenziale del negozio con una chiave derivata dalla sua chiave privata JWT. Se sostituisci quella chiave privata, l'engine non riesce più a leggere il collegamento salvato, ma Studio mostra ancora il workspace come collegato. Quando l'engine usa il collegamento, la libreria segnala il collegamento come rifiutato e Studio dice **Theatron non accetta più questo collegamento. Scollega e collega di nuovo per aggiornare o reinstallare.**
 
-Seleziona **Scollega**, poi collega di nuovo come amministratore. L'engine non riesce a leggere la vecchia credenziale, quindi non può contattare Theatron per revocarla, e Studio mostra **Scollegato qui, ma Theatron non era raggiungibile. Revoca il collegamento anche su Theatron.** Collegare di nuovo lo stesso workspace dallo stesso engine sostituisce la vecchia credenziale e la revoca.
+Seleziona **Scollega**, poi collega di nuovo come amministratore. L'engine non riesce a leggere la vecchia credenziale, quindi non può contattare Theatron per revocarla, e Studio mostra **Scollegato qui, ma Theatron non era raggiungibile. Ricollegandoti allo stesso workspace, il vecchio collegamento viene sostituito.** Collegare di nuovo lo stesso workspace dallo stesso engine sostituisce la vecchia credenziale e la revoca.
 
 ## Prossimi passi
 
