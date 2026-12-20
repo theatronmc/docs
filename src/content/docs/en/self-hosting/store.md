@@ -1,14 +1,14 @@
 ---
 title: Buy from the Theatron store
 description: Set the store address, link a workspace to Theatron, then buy, install and update items and bundles, and see what refunds, withdrawals and disconnecting do.
-verifiedAgainst: f8da1dc
+verifiedAgainst: b87b571
 sidebar:
   order: 6
 ---
 
 A self-hosted Studio can buy items and bundles from the Theatron store and install them in a workspace. This page is for the administrators who set that up.
 
-**Proposed.** The store is not released yet. This page follows Core revision f8da1dc. The behavior can still change.
+**Proposed.** The store is not released yet. This page follows Core revision b87b571. The behavior can still change.
 
 ## Turn the store on or off
 
