@@ -1,14 +1,14 @@
 ---
 title: Buy from the Theatron store
 description: Set the store address, link a workspace to Theatron, then buy, install and update items and bundles, and see what refunds, withdrawals and disconnecting do.
-verifiedAgainst: b87b571
+verifiedAgainst: 78ef93f
 sidebar:
   order: 6
 ---
 
 A self-hosted Studio can buy items and bundles from the Theatron store and install them in a workspace. This page is for the administrators who set that up.
 
-**Proposed.** The store is not released yet. This page follows Core revision b87b571. The behavior can still change.
+**Proposed.** The store is not released yet. This page follows Core revision 78ef93f. The behavior can still change.
 
 ## Turn the store on or off
 
@@ -32,22 +32,22 @@ Buying needs a link between the workspace and a paying workspace on Theatron. On
 4. Pick the workspace that pays. The picker appears only when you can buy for more than one workspace.
 5. Approve. Theatron sends your browser back to Studio, and Studio shows **Connected to** followed by the workspace name.
 
-While you wait, Studio shows **Waiting for approval in Theatron** with **Continue in Theatron**, **Check again** and **Cancel**. A request expires after 10 minutes, and Studio then says to connect again.
+While you wait, Studio shows **Waiting for approval** with **Continue in Theatron**, **Check again** and **Cancel**. A request expires after 10 minutes, and Studio then says to connect again.
 
-If you have to sign in to Studio on the way back, the approval is not lost: Studio keeps the approval code in that browser tab. It is lost if you finish in a different tab or close the tab. Studio then says that the code didn't reach the page and offers **Start again**.
+If you have to sign in to Studio on the way back, the approval is not lost: Studio keeps the approval code in that browser tab. It is lost if you finish in a different tab or close the tab. Studio then says that the approval didn't reach this tab and offers **Start again**.
 
 Theatron refuses to send your browser back to a Studio address that uses plain HTTP unless it is a loopback address. Studio's address is the value of `COMMUNITY_PANEL_ORIGIN`. The credential Theatron issues is limited to one workspace and to buying. Studio never receives it, and the engine keeps it encrypted in its database. Theatron never calls your engine.
 
 ## Buy
 
-Open a product in the **Store** and select **Buy**. Only administrators of a linked workspace see it. Everyone else sees why not, for example **Connect this workspace to Theatron to buy.** or **Only administrators can buy for this workspace.**
+Open a product in the **Store** and select **Buy**. Only administrators of a linked workspace see it. An administrator of a workspace that is not linked sees **Connect to Theatron** instead. Members see **Only administrators can buy.**
 
 - The shelf lists items and bundles only. A bundle appears only when everything in it is an item.
 - Prices are in euros and are one-time prices.
 - You pay on Theatron's own page, at `app.theatronmc.com`. Studio never asks for a payment detail.
 - Sign in with an account that may buy for the workspace, tick the withdrawal waiver checkbox, then pay.
 
-Studio shows the result when your browser returns: **Waiting for Theatron to confirm the payment**, **Purchase complete**, **The payment didn't go through**, **This purchase was refunded**, **This checkout expired** or **We can't find this purchase**. A purchase counts only after Theatron's payment provider confirms the payment.
+Studio shows the result when your browser returns: **Confirming the payment…**, **Purchase complete**, **Payment failed**, **Purchase refunded**, **Checkout expired** or **Purchase not found**. When the purchase is paid but could not be installed, Studio shows **Paid, not installed** with **Try again**. A purchase counts only after Theatron's payment provider confirms the payment.
 
 ### Withdrawal after a purchase
 
@@ -59,9 +59,9 @@ An administrator installs what the workspace bought. When an administrator retur
 
 The installed item appears among the workspace's [items](/en/creating-worlds/items/). It keeps working offline and when the workspace is disconnected. Installing twice changes nothing.
 
-Members see **Installed** and **Owned** but cannot install: **An administrator installs what this workspace buys.**
+Members see **Installed** and **Owned** but cannot install: **An administrator installs it.**
 
-When an install fails, Studio shows **Install failed** and installs nothing. The reason starts with "Nothing was installed:", for example that the download didn't pass verification, that the content doesn't work with this version of Studio, or that the download didn't finish. Select **Try again**.
+When an install fails, Studio shows **Install failed** and installs nothing. Studio shows the reason in one line, for example that the download didn't pass verification, that the content needs a newer Studio, or that the download didn't finish. Select **Try again**.
 
 ## Update
 
@@ -71,7 +71,7 @@ When Theatron publishes a newer version of an installed item, Studio shows **Upd
 - A failed update keeps the installed version. Studio shows **Update failed** and says which version is still installed.
 - An update is written whole or not at all.
 - An update keeps the name your workspace gave the item and the edits it made to editable fields, including an edit saved while the update runs.
-- If someone keeps editing the item while it updates, Studio shows **Nothing was installed: someone edited this item while it was updating. Try again.** Try again once the editing stops.
+- If someone keeps editing the item while it updates, Studio shows **Someone edited this item during the update. Try again.**, followed by the version that is still installed. Try again once the editing stops.
 
 ## Storage after updates
 
@@ -89,15 +89,15 @@ A withdrawal is not a refund until Theatron settles it. While a withdrawal is pe
 
 ## Already owned
 
-A workspace can't buy a product it already owns. Studio shows **This workspace already owns this product.** and Theatron refuses a second purchase too. Owning some of a bundle's items does not block buying the bundle. Owning the bundle itself does.
+A workspace can't buy a product it already owns. Studio shows **This workspace already owns this product.** as a notification, and Theatron refuses a second purchase too. Owning some of a bundle's items does not block buying the bundle. Owning the bundle itself does.
 
 ## Disconnect and relink
 
 Select **Disconnect** and confirm to stop buying from Theatron. Theatron revokes the credential and the engine deletes it, and what you installed stays.
 
-If Theatron can't be reached, the engine still disconnects locally. Studio then says: **Disconnected here, but Theatron couldn't be reached. Connecting again to the same workspace replaces the old connection.** Until then the credential stays valid at Theatron: connect the same workspace again from the same engine and the same Studio address, and the new connection replaces the earlier credential and revokes it.
+If Theatron can't be reached, the engine still disconnects locally. Studio then shows a notification: **Disconnected here only: Theatron couldn't be reached. Connect again to replace the old connection.** Until then the credential stays valid at Theatron: connect the same workspace again from the same engine and the same Studio address, and the new connection replaces the earlier credential and revokes it.
 
-While the workspace is not connected, Studio says that the installed items stay and keep working, and to connect to update or reinstall. If Theatron no longer accepts the connection, Studio says **Theatron no longer accepts this connection. Disconnect and connect again to update or reinstall.**
+While the workspace is not connected, Studio says **Installed items keep working. Connect to update them.** If Theatron refuses the connection, Studio says **Theatron refused this connection. Disconnect, then connect again.**
 
 If you connect the engine to a different Theatron workspace, what is installed stays. The new workspace owns none of it, so those items get no updates. The engine doesn't learn about refunds from the old workspace.
 
@@ -107,9 +107,9 @@ Studio says **Couldn't reach Theatron.** The rest of Studio keeps working, and i
 
 ## Rotate the JWT key
 
-The engine seals the store credential with a key derived from its JWT private key. If you replace that private key, the engine can no longer read the saved link, but Studio still shows the workspace as connected. When the engine next uses the link, the library reports the connection as refused and Studio says **Theatron no longer accepts this connection. Disconnect and connect again to update or reinstall.**
+The engine seals the store credential with a key derived from its JWT private key. If you replace that private key, the engine can no longer read the saved link, but Studio still shows the workspace as connected. When the engine next uses the link, the library reports the connection as refused and Studio says **Theatron refused this connection. Disconnect, then connect again.**
 
-Select **Disconnect**, then connect again as an administrator. The engine can't read the old credential, so it can't reach Theatron to revoke it, and Studio shows **Disconnected here, but Theatron couldn't be reached. Connecting again to the same workspace replaces the old connection.** Connecting the same workspace again from the same engine and the same Studio address replaces the old credential and revokes it.
+Select **Disconnect**, then connect again as an administrator. The engine can't read the old credential, so it can't reach Theatron to revoke it, and Studio shows a notification, **Disconnected here only: Theatron couldn't be reached. Connect again to replace the old connection.** Connecting the same workspace again from the same engine and the same Studio address replaces the old credential and revokes it.
 
 ## Next
 

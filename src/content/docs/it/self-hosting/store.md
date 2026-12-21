@@ -1,15 +1,15 @@
 ---
 title: Acquista dal negozio Theatron
 description: Imposta l'indirizzo del negozio, collega un workspace, poi acquista, installa e aggiorna oggetti e pacchetti. Spiega rimborsi, recessi e scollegamento.
-verifiedAgainst: b87b571
+verifiedAgainst: 78ef93f
 sidebar:
   order: 6
-sourceHash: 7600c1aac9e4
+sourceHash: e6a2e3927918
 ---
 
 Uno Studio self-hosted può acquistare oggetti e pacchetti dal negozio Theatron e installarli in un workspace. Questa pagina è per gli amministratori che lo configurano.
 
-**Proposto.** Il negozio non è ancora rilasciato. Questa pagina segue la revisione b87b571 di Core. Il comportamento può ancora cambiare.
+**Proposto.** Il negozio non è ancora rilasciato. Questa pagina segue la revisione 78ef93f di Core. Il comportamento può ancora cambiare.
 
 ## Attiva o disattiva il negozio
 
@@ -33,22 +33,22 @@ Per acquistare serve un collegamento tra il workspace e un workspace pagante su 
 4. Scegli il workspace che paga. Il selettore compare solo se puoi acquistare per più di un workspace.
 5. Approva. Theatron riporta il browser a Studio e Studio mostra **Collegato a** seguito dal nome del workspace.
 
-Durante l'attesa Studio mostra **In attesa di approvazione su Theatron** con **Continua su Theatron**, **Controlla di nuovo** e **Annulla**. Una richiesta scade dopo 10 minuti, e Studio dice allora di collegare di nuovo.
+Durante l'attesa Studio mostra **In attesa di approvazione** con **Continua su Theatron**, **Controlla di nuovo** e **Annulla**. Una richiesta scade dopo 10 minuti, e Studio dice allora di collegare di nuovo.
 
-Se durante il ritorno devi accedere a Studio, l'approvazione non va persa: Studio conserva il codice di approvazione in quella scheda del browser. Va persa se concludi in una scheda diversa o chiudi la scheda. Studio dice allora che il codice non è arrivato alla pagina e propone **Ricomincia**.
+Se durante il ritorno devi accedere a Studio, l'approvazione non va persa: Studio conserva il codice di approvazione in quella scheda del browser. Va persa se concludi in una scheda diversa o chiudi la scheda. Studio dice allora che l'approvazione non è arrivata a questa scheda e propone **Ricomincia**.
 
 Theatron rifiuta di riportare il browser a un indirizzo di Studio che usa HTTP semplice, a meno che non sia un indirizzo di loopback. L'indirizzo di Studio è il valore di `COMMUNITY_PANEL_ORIGIN`. La credenziale che Theatron rilascia è limitata a un workspace e agli acquisti. Studio non la riceve mai e l'engine la conserva cifrata nel proprio database. Theatron non chiama mai il tuo engine.
 
 ## Acquista
 
-Apri un prodotto nel **Negozio** e seleziona **Acquista**. Lo vedono solo gli amministratori di un workspace collegato. Tutti gli altri vedono perché non possono, per esempio **Collega questo workspace a Theatron per acquistare.** o **Solo gli amministratori possono acquistare per questo workspace.**
+Apri un prodotto nel **Negozio** e seleziona **Acquista**. Lo vedono solo gli amministratori di un workspace collegato. Un amministratore di un workspace non collegato vede invece **Collega a Theatron**. I membri vedono **Solo gli amministratori possono acquistare.**
 
 - Lo scaffale elenca solo oggetti e pacchetti. Un pacchetto compare solo quando contiene soltanto oggetti.
 - I prezzi sono in euro e sono prezzi una tantum.
 - Paghi sulla pagina di Theatron, su `app.theatronmc.com`. Studio non chiede mai alcun dato di pagamento.
 - Accedi con un account che può acquistare per il workspace, spunta la casella della rinuncia al recesso, poi paga.
 
-Studio mostra l'esito quando il browser torna: **In attesa che Theatron confermi il pagamento**, **Acquisto completato**, **Il pagamento non è andato a buon fine**, **Questo acquisto è stato rimborsato**, **Questo checkout è scaduto** o **Non troviamo questo acquisto**. Un acquisto vale solo dopo che il provider di pagamento di Theatron conferma il pagamento.
+Studio mostra l'esito quando il browser torna: **Conferma del pagamento…**, **Acquisto completato**, **Pagamento non riuscito**, **Acquisto rimborsato**, **Checkout scaduto** o **Acquisto non trovato**. Quando l'acquisto è pagato ma non si è potuto installare, Studio mostra **Pagato, non installato** con **Riprova**. Un acquisto vale solo dopo che il provider di pagamento di Theatron conferma il pagamento.
 
 ### Recesso dopo un acquisto
 
@@ -60,9 +60,9 @@ Un amministratore installa ciò che il workspace ha acquistato. Quando un ammini
 
 L'oggetto installato compare tra gli [oggetti](/it/creating-worlds/items/) del workspace. Continua a funzionare offline e quando il workspace è scollegato. Installare due volte non cambia nulla.
 
-I membri vedono **Installato** e **Già tuo** ma non possono installare: **Un amministratore installa ciò che questo workspace acquista.**
+I membri vedono **Installato** e **Già tuo** ma non possono installare: **Lo installa un amministratore.**
 
-Quando un'installazione fallisce, Studio mostra **Installazione non riuscita** e non installa nulla. Il motivo comincia con "Non è stato installato nulla:", per esempio che il download non ha superato la verifica, che il contenuto non funziona con questa versione di Studio o che il download non è stato completato. Seleziona **Riprova**.
+Quando un'installazione fallisce, Studio mostra **Installazione non riuscita** e non installa nulla. Studio mostra il motivo in una riga, per esempio che il download non ha superato la verifica, che il contenuto richiede uno Studio più recente o che il download non è stato completato. Seleziona **Riprova**.
 
 ## Aggiorna
 
@@ -72,7 +72,7 @@ Quando Theatron pubblica una versione più recente di un oggetto installato, Stu
 - Un aggiornamento fallito mantiene la versione installata. Studio mostra **Aggiornamento non riuscito** e dice quale versione resta installata.
 - Un aggiornamento viene scritto per intero o per niente.
 - Un aggiornamento mantiene il nome che il tuo workspace ha dato all'oggetto e le modifiche ai campi modificabili, compresa una modifica salvata mentre l'aggiornamento è in corso.
-- Se qualcuno continua a modificare l'oggetto durante l'aggiornamento, Studio mostra **Non è stato installato nulla: qualcuno ha modificato questo oggetto durante l’aggiornamento. Riprova.** Riprova quando la modifica è finita.
+- Se qualcuno continua a modificare l'oggetto durante l'aggiornamento, Studio mostra **Qualcuno ha modificato questo oggetto durante l’aggiornamento. Riprova.**, seguito dalla versione che resta installata. Riprova quando la modifica è finita.
 
 ## Spazio di archiviazione dopo gli aggiornamenti
 
@@ -90,15 +90,15 @@ Un recesso non è un rimborso finché Theatron non lo conclude. Mentre un recess
 
 ## Già posseduto
 
-Un workspace non può acquistare un prodotto che possiede già. Studio mostra **Questo workspace possiede già questo prodotto.** e anche Theatron rifiuta un secondo acquisto. Possedere alcuni oggetti di un pacchetto non impedisce di acquistare il pacchetto. Possedere il pacchetto stesso sì.
+Un workspace non può acquistare un prodotto che possiede già. Studio mostra **Questo workspace possiede già questo prodotto.** come notifica, e anche Theatron rifiuta un secondo acquisto. Possedere alcuni oggetti di un pacchetto non impedisce di acquistare il pacchetto. Possedere il pacchetto stesso sì.
 
 ## Scollega e ricollega
 
 Seleziona **Scollega** e conferma per smettere di acquistare da Theatron. Theatron revoca la credenziale e l'engine la elimina, mentre ciò che hai installato resta.
 
-Se Theatron non è raggiungibile, l'engine si scollega comunque in locale. Studio dice allora: **Scollegato qui, ma Theatron non era raggiungibile. Ricollegandoti allo stesso workspace, il vecchio collegamento viene sostituito.** Fino ad allora la credenziale resta valida su Theatron: collega di nuovo lo stesso workspace dallo stesso engine e dallo stesso indirizzo di Studio, e il nuovo collegamento sostituisce la credenziale precedente e la revoca.
+Se Theatron non è raggiungibile, l'engine si scollega comunque in locale. Studio mostra allora una notifica: **Scollegato solo qui: Theatron non era raggiungibile. Ricollega per sostituire il vecchio collegamento.** Fino ad allora la credenziale resta valida su Theatron: collega di nuovo lo stesso workspace dallo stesso engine e dallo stesso indirizzo di Studio, e il nuovo collegamento sostituisce la credenziale precedente e la revoca.
 
-Mentre il workspace non è collegato, Studio dice che gli oggetti installati restano e continuano a funzionare, e di collegare per aggiornare o reinstallare. Se Theatron non accetta più il collegamento, Studio dice **Theatron non accetta più questo collegamento. Scollega e collega di nuovo per aggiornare o reinstallare.**
+Mentre il workspace non è collegato, Studio dice **Gli oggetti installati continuano a funzionare. Collega per aggiornarli.** Se Theatron rifiuta il collegamento, Studio dice **Theatron ha rifiutato questo collegamento. Scollega e collega di nuovo.**
 
 Se colleghi l'engine a un altro workspace Theatron, ciò che è installato resta. Il nuovo workspace non possiede nulla di quegli oggetti, quindi non ricevono aggiornamenti. L'engine non viene a sapere dei rimborsi del vecchio workspace.
 
@@ -108,9 +108,9 @@ Studio dice **Impossibile raggiungere Theatron.** Il resto di Studio continua a 
 
 ## Ruota la chiave JWT
 
-L'engine cifra la credenziale del negozio con una chiave derivata dalla sua chiave privata JWT. Se sostituisci quella chiave privata, l'engine non riesce più a leggere il collegamento salvato, ma Studio mostra ancora il workspace come collegato. Quando l'engine usa il collegamento, la libreria segnala il collegamento come rifiutato e Studio dice **Theatron non accetta più questo collegamento. Scollega e collega di nuovo per aggiornare o reinstallare.**
+L'engine cifra la credenziale del negozio con una chiave derivata dalla sua chiave privata JWT. Se sostituisci quella chiave privata, l'engine non riesce più a leggere il collegamento salvato, ma Studio mostra ancora il workspace come collegato. Quando l'engine usa il collegamento, la libreria segnala il collegamento come rifiutato e Studio dice **Theatron ha rifiutato questo collegamento. Scollega e collega di nuovo.**
 
-Seleziona **Scollega**, poi collega di nuovo come amministratore. L'engine non riesce a leggere la vecchia credenziale, quindi non può contattare Theatron per revocarla, e Studio mostra **Scollegato qui, ma Theatron non era raggiungibile. Ricollegandoti allo stesso workspace, il vecchio collegamento viene sostituito.** Collegare di nuovo lo stesso workspace dallo stesso engine e dallo stesso indirizzo di Studio sostituisce la vecchia credenziale e la revoca.
+Seleziona **Scollega**, poi collega di nuovo come amministratore. L'engine non riesce a leggere la vecchia credenziale, quindi non può contattare Theatron per revocarla, e Studio mostra una notifica, **Scollegato solo qui: Theatron non era raggiungibile. Ricollega per sostituire il vecchio collegamento.** Collegare di nuovo lo stesso workspace dallo stesso engine e dallo stesso indirizzo di Studio sostituisce la vecchia credenziale e la revoca.
 
 ## Prossimi passi
 
