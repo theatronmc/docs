@@ -1,14 +1,14 @@
 ---
 title: Buy from the Theatron store
 description: Set the store address, link a workspace to Theatron, then buy, install and update items and bundles, and see what refunds, withdrawals and disconnecting do.
-verifiedAgainst: 1907c36
+verifiedAgainst: 74837842f
 sidebar:
   order: 6
 ---
 
 A self-hosted Studio can buy items and bundles from the Theatron store and install them in a workspace. This page is for the administrators who set that up.
 
-**Proposed.** The store is not released yet. This page follows Core revision 1907c36. The behavior can still change.
+**Proposed.** The store is not released yet. This page follows Core revision 74837842f. The behavior can still change.
 
 ## Turn the store on or off
 
@@ -32,7 +32,7 @@ Buying needs a link between the workspace and a paying workspace on Theatron. On
 4. Pick the workspace that pays. The picker appears only when you can buy for more than one workspace.
 5. Approve. Theatron sends your browser back to Studio, and Studio shows **Connected to** followed by the workspace name.
 
-While you wait, Studio shows **Waiting for approval** with **Continue in Theatron**, **Check again** and **Cancel**. A request expires after 10 minutes, and Studio then says to connect again.
+While you wait, Studio shows **Waiting for approval** with **Continue in Theatron** and **Cancel request**. While the **Store** page is open, Studio checks for the approval by itself. A request expires after 10 minutes, and Studio then says to connect again.
 
 If you have to sign in to Studio on the way back, the approval is not lost: Studio keeps the approval code in that browser tab. It is lost if you finish in a different tab or close the tab. Studio then says that the approval didn't reach this tab and offers **Start again**.
 

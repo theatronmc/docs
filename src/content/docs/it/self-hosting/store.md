@@ -1,15 +1,15 @@
 ---
 title: Acquista dal negozio Theatron
 description: Imposta l'indirizzo del negozio, collega un workspace, poi acquista, installa e aggiorna oggetti e pacchetti. Spiega rimborsi, recessi e scollegamento.
-verifiedAgainst: 1907c36
+verifiedAgainst: 74837842f
 sidebar:
   order: 6
-sourceHash: 0a38af77ba37
+sourceHash: d3e67e4cda62
 ---
 
 Uno Studio self-hosted può acquistare oggetti e pacchetti dal negozio Theatron e installarli in un workspace. Questa pagina è per gli amministratori che lo configurano.
 
-**Proposto.** Il negozio non è ancora rilasciato. Questa pagina segue la revisione 1907c36 di Core. Il comportamento può ancora cambiare.
+**Proposto.** Il negozio non è ancora rilasciato. Questa pagina segue la revisione 74837842f di Core. Il comportamento può ancora cambiare.
 
 ## Attiva o disattiva il negozio
 
@@ -33,7 +33,7 @@ Per acquistare serve un collegamento tra il workspace e un workspace pagante su 
 4. Scegli il workspace che paga. Il selettore compare solo se puoi acquistare per più di un workspace.
 5. Approva. Theatron riporta il browser a Studio e Studio mostra **Collegato a** seguito dal nome del workspace.
 
-Durante l'attesa Studio mostra **In attesa di approvazione** con **Continua su Theatron**, **Controlla di nuovo** e **Annulla**. Una richiesta scade dopo 10 minuti, e Studio dice allora di collegare di nuovo.
+Durante l'attesa Studio mostra **In attesa di approvazione** con **Continua su Theatron** e **Annulla richiesta**. Finché la pagina **Negozio** è aperta, Studio controlla l'approvazione da solo. Una richiesta scade dopo 10 minuti, e Studio dice allora di collegare di nuovo.
 
 Se durante il ritorno devi accedere a Studio, l'approvazione non va persa: Studio conserva il codice di approvazione in quella scheda del browser. Va persa se concludi in una scheda diversa o chiudi la scheda. Studio dice allora che l'approvazione non è arrivata a questa scheda e propone **Ricomincia**.
 
