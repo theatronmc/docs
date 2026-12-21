@@ -1,14 +1,14 @@
 ---
 title: Buy from the Theatron store
 description: Set the store address, link a workspace to Theatron, then buy, install and update items and bundles, and see what refunds, withdrawals and disconnecting do.
-verifiedAgainst: 78ef93f
+verifiedAgainst: 514d11e
 sidebar:
   order: 6
 ---
 
 A self-hosted Studio can buy items and bundles from the Theatron store and install them in a workspace. This page is for the administrators who set that up.
 
-**Proposed.** The store is not released yet. This page follows Core revision 78ef93f. The behavior can still change.
+**Proposed.** The store is not released yet. This page follows Core revision 514d11e. The behavior can still change.
 
 ## Turn the store on or off
 
@@ -40,7 +40,7 @@ Theatron refuses to send your browser back to a Studio address that uses plain H
 
 ## Buy
 
-Open a product in the **Store** and select **Buy**. Only administrators of a linked workspace see it. An administrator of a workspace that is not linked sees **Connect to Theatron** instead. Members see **Only administrators can buy.**
+Open a product in the **Store** and select **Buy**. Only administrators of a linked workspace see it. An administrator of a workspace that is not linked sees **Connect to Theatron** instead. Members of a linked workspace see **Only administrators can buy.** Members of a workspace that is not linked see **Ask an administrator to connect this workspace.**
 
 - The shelf lists items and bundles only. A bundle appears only when everything in it is an item.
 - Prices are in euros and are one-time prices.
@@ -59,7 +59,7 @@ An administrator installs what the workspace bought. When an administrator retur
 
 The installed item appears among the workspace's [items](/en/creating-worlds/items/). It keeps working offline and when the workspace is disconnected. Installing twice changes nothing.
 
-Members see **Installed** and **Owned** but cannot install: **An administrator installs it.**
+Members cannot install. They see **Owned** on an item that is not installed yet, with **An administrator installs it.**, and **Installed** once it is.
 
 When an install fails, Studio shows **Install failed** and installs nothing. Studio shows the reason in one line, for example that the download didn't pass verification, that the content needs a newer Studio, or that the download didn't finish. Select **Try again**.
 
@@ -68,7 +68,7 @@ When an install fails, Studio shows **Install failed** and installs nothing. Stu
 When Theatron publishes a newer version of an installed item, Studio shows **Update available**. Nothing updates by itself. An administrator selects **Update to version** followed by the version number, one product at a time.
 
 - The new version goes through the same checks as an install.
-- A failed update keeps the installed version. Studio shows **Update failed** and says which version is still installed.
+- A failed update keeps the installed version. Studio shows **Update failed**. Administrators also see which version is still installed. Members see **An administrator can update it to version** followed by the version number.
 - An update is written whole or not at all.
 - An update keeps the name your workspace gave the item and the edits it made to editable fields, including an edit saved while the update runs.
 - If someone keeps editing the item while it updates, Studio shows **Someone edited this item during the update. Try again.**, followed by the version that is still installed. Try again once the editing stops.

@@ -1,15 +1,15 @@
 ---
 title: Acquista dal negozio Theatron
 description: Imposta l'indirizzo del negozio, collega un workspace, poi acquista, installa e aggiorna oggetti e pacchetti. Spiega rimborsi, recessi e scollegamento.
-verifiedAgainst: 78ef93f
+verifiedAgainst: 514d11e
 sidebar:
   order: 6
-sourceHash: e6a2e3927918
+sourceHash: ca67309163a0
 ---
 
 Uno Studio self-hosted può acquistare oggetti e pacchetti dal negozio Theatron e installarli in un workspace. Questa pagina è per gli amministratori che lo configurano.
 
-**Proposto.** Il negozio non è ancora rilasciato. Questa pagina segue la revisione 78ef93f di Core. Il comportamento può ancora cambiare.
+**Proposto.** Il negozio non è ancora rilasciato. Questa pagina segue la revisione 514d11e di Core. Il comportamento può ancora cambiare.
 
 ## Attiva o disattiva il negozio
 
@@ -41,7 +41,7 @@ Theatron rifiuta di riportare il browser a un indirizzo di Studio che usa HTTP s
 
 ## Acquista
 
-Apri un prodotto nel **Negozio** e seleziona **Acquista**. Lo vedono solo gli amministratori di un workspace collegato. Un amministratore di un workspace non collegato vede invece **Collega a Theatron**. I membri vedono **Solo gli amministratori possono acquistare.**
+Apri un prodotto nel **Negozio** e seleziona **Acquista**. Lo vedono solo gli amministratori di un workspace collegato. Un amministratore di un workspace non collegato vede invece **Collega a Theatron**. I membri di un workspace collegato vedono **Solo gli amministratori possono acquistare.** I membri di un workspace non collegato vedono **Chiedi a un amministratore di collegare questo workspace.**
 
 - Lo scaffale elenca solo oggetti e pacchetti. Un pacchetto compare solo quando contiene soltanto oggetti.
 - I prezzi sono in euro e sono prezzi una tantum.
@@ -60,7 +60,7 @@ Un amministratore installa ciò che il workspace ha acquistato. Quando un ammini
 
 L'oggetto installato compare tra gli [oggetti](/it/creating-worlds/items/) del workspace. Continua a funzionare offline e quando il workspace è scollegato. Installare due volte non cambia nulla.
 
-I membri vedono **Installato** e **Già tuo** ma non possono installare: **Lo installa un amministratore.**
+I membri non possono installare. Vedono **Già tuo** su un oggetto non ancora installato, con **Lo installa un amministratore.**, e **Installato** quando lo è.
 
 Quando un'installazione fallisce, Studio mostra **Installazione non riuscita** e non installa nulla. Studio mostra il motivo in una riga, per esempio che il download non ha superato la verifica, che il contenuto richiede uno Studio più recente o che il download non è stato completato. Seleziona **Riprova**.
 
@@ -69,7 +69,7 @@ Quando un'installazione fallisce, Studio mostra **Installazione non riuscita** e
 Quando Theatron pubblica una versione più recente di un oggetto installato, Studio mostra **Aggiornamento disponibile**. Nulla si aggiorna da solo. Un amministratore seleziona **Aggiorna alla versione** seguito dal numero di versione, un prodotto alla volta.
 
 - La nuova versione passa le stesse verifiche di un'installazione.
-- Un aggiornamento fallito mantiene la versione installata. Studio mostra **Aggiornamento non riuscito** e dice quale versione resta installata.
+- Un aggiornamento fallito mantiene la versione installata. Studio mostra **Aggiornamento non riuscito**. Gli amministratori vedono anche quale versione resta installata. I membri vedono **Un amministratore può aggiornarlo alla versione** seguito dal numero di versione.
 - Un aggiornamento viene scritto per intero o per niente.
 - Un aggiornamento mantiene il nome che il tuo workspace ha dato all'oggetto e le modifiche ai campi modificabili, compresa una modifica salvata mentre l'aggiornamento è in corso.
 - Se qualcuno continua a modificare l'oggetto durante l'aggiornamento, Studio mostra **Qualcuno ha modificato questo oggetto durante l’aggiornamento. Riprova.**, seguito dalla versione che resta installata. Riprova quando la modifica è finita.
