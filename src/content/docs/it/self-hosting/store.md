@@ -1,15 +1,15 @@
 ---
 title: Acquista dal negozio Theatron
 description: Imposta l'indirizzo del negozio, collega un workspace, poi acquista, installa e aggiorna oggetti e pacchetti. Spiega rimborsi, recessi e scollegamento.
-verifiedAgainst: 514d11e
+verifiedAgainst: 1b39c59
 sidebar:
   order: 6
-sourceHash: ca67309163a0
+sourceHash: 6d3a758b316d
 ---
 
 Uno Studio self-hosted può acquistare oggetti e pacchetti dal negozio Theatron e installarli in un workspace. Questa pagina è per gli amministratori che lo configurano.
 
-**Proposto.** Il negozio non è ancora rilasciato. Questa pagina segue la revisione 514d11e di Core. Il comportamento può ancora cambiare.
+**Proposto.** Il negozio non è ancora rilasciato. Questa pagina segue la revisione 1b39c59 di Core. Il comportamento può ancora cambiare.
 
 ## Attiva o disattiva il negozio
 
@@ -83,7 +83,7 @@ Un aggiornamento può eliminare file che la versione precedente usava, come text
 Studio viene a sapere di un rimborso la prossima volta che controlla nel negozio gli acquisti di questo workspace.
 
 - Un oggetto rimborsato resta installato e continua a funzionare, anche offline. Non riceve aggiornamenti e non si può installare di nuovo.
-- Studio mostra **Rimborsato** e lascia disponibile **Acquista**. Acquistare di nuovo l'oggetto toglie il rimborso e riporta gli aggiornamenti.
+- Studio mostra **Rimborsato** e lascia disponibile **Acquista**, tranne con un recesso in corso o se Theatron ha rifiutato il collegamento. Acquistare di nuovo l'oggetto toglie il rimborso e riporta gli aggiornamenti.
 - Una copia archiviata di un oggetto rimborsato si può ripristinare, perché le copie installate restano tra gli oggetti del workspace.
 
 Un recesso non è un rimborso finché Theatron non lo conclude. Mentre un recesso è in corso, Studio mostra **Recesso in corso** e nessun **Acquista**. L'acquisto resta valido, quindi l'oggetto resta posseduto. Non viene installato né aggiornato nulla finché Theatron non conclude la richiesta, e una copia installata continua a funzionare.

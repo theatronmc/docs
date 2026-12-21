@@ -1,14 +1,14 @@
 ---
 title: Buy from the Theatron store
 description: Set the store address, link a workspace to Theatron, then buy, install and update items and bundles, and see what refunds, withdrawals and disconnecting do.
-verifiedAgainst: 514d11e
+verifiedAgainst: 1b39c59
 sidebar:
   order: 6
 ---
 
 A self-hosted Studio can buy items and bundles from the Theatron store and install them in a workspace. This page is for the administrators who set that up.
 
-**Proposed.** The store is not released yet. This page follows Core revision 514d11e. The behavior can still change.
+**Proposed.** The store is not released yet. This page follows Core revision 1b39c59. The behavior can still change.
 
 ## Turn the store on or off
 
@@ -82,7 +82,7 @@ An update can drop files the older version used, such as textures and models. Th
 Studio learns about a refund the next time it checks the store for this workspace's purchases.
 
 - A refunded item stays installed and keeps working, offline too. It gets no updates and can't be installed again.
-- Studio shows **Refunded** and keeps **Buy** available. Buying the item again lifts the refund and brings its updates back.
+- Studio shows **Refunded** and keeps **Buy** available, unless a withdrawal is pending or Theatron refused the connection. Buying the item again lifts the refund and brings its updates back.
 - An archived copy of a refunded item can be restored, because installed copies stay among the workspace's items.
 
 A withdrawal is not a refund until Theatron settles it. While a withdrawal is pending, Studio shows **Withdrawal pending** and no **Buy**. The purchase still stands, so the item stays owned. Nothing is installed or updated until Theatron settles the request, and an installed copy keeps working.
