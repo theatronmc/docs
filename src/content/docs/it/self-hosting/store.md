@@ -1,15 +1,15 @@
 ---
 title: Acquista dal negozio Theatron
 description: Imposta l'indirizzo del negozio, collega un workspace, poi acquista, installa e aggiorna oggetti e pacchetti. Spiega rimborsi, recessi e scollegamento.
-verifiedAgainst: 1b39c59
+verifiedAgainst: 1907c36
 sidebar:
   order: 6
-sourceHash: 6d3a758b316d
+sourceHash: 0a38af77ba37
 ---
 
 Uno Studio self-hosted può acquistare oggetti e pacchetti dal negozio Theatron e installarli in un workspace. Questa pagina è per gli amministratori che lo configurano.
 
-**Proposto.** Il negozio non è ancora rilasciato. Questa pagina segue la revisione 1b39c59 di Core. Il comportamento può ancora cambiare.
+**Proposto.** Il negozio non è ancora rilasciato. Questa pagina segue la revisione 1907c36 di Core. Il comportamento può ancora cambiare.
 
 ## Attiva o disattiva il negozio
 
