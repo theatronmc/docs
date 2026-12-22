@@ -1,7 +1,7 @@
 ---
 title: Acquista dal negozio Theatron
 description: Imposta l'indirizzo del negozio, collega un workspace, poi acquista, installa e aggiorna oggetti e pacchetti. Spiega rimborsi, recessi e scollegamento.
-verifiedAgainst: bc86c88
+verifiedAgainst: cf9a4af
 sidebar:
   order: 6
 sourceHash: 8bc4e8950653

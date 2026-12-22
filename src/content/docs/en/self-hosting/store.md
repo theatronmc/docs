@@ -1,7 +1,7 @@
 ---
 title: Buy from the Theatron store
 description: Set the store address, link a workspace to Theatron, then buy, install and update items and bundles, and see what refunds, withdrawals and disconnecting do.
-verifiedAgainst: bc86c88
+verifiedAgainst: cf9a4af
 sidebar:
   order: 6
 ---
