@@ -3,7 +3,7 @@ title: Les bases de Flow
 description: Créez votre première règle dans Flow, un message reçu par un joueur à son arrivée, puis découvrez ce qu'il faut ajouter ensuite.
 sidebar:
   order: 2
-sourceHash: 7b3e0da1d462
+sourceHash: 93dfb82ea383
 ---
 
 import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
@@ -44,6 +44,19 @@ Une page qui contient des modifications non enregistrées l'indique. Une page en
   title="Le message de bienvenue dans le chat du jeu après l'arrivée du joueur."
   file="src/assets/media/flow-basics-result.png"
 />
+
+## Relier des nœuds compatibles
+
+Vous pouvez ajouter n'importe quel nœud à n'importe quelle page. Ce qui compte, c'est ce que vous reliez : un nœud doit pouvoir s'exécuter avec chaque déclencheur qui mène à lui. Par exemple, la récompense d'une quête s'exécute seulement quand une quête est terminée. Elle ne peut donc pas suivre un déclencheur de NPC.
+
+Pendant que vous faites glisser une connexion, les points qu'elle peut atteindre brillent et les nœuds qu'elle ne peut pas atteindre s'estompent. Si vous relâchez la connexion sur un nœud estompé, rien n'est créé.
+
+Une page créée avant cette vérification peut contenir une connexion qui ne peut pas fonctionner. Elle est rouge, et la pointer affiche la raison. Vous pouvez toujours enregistrer la page, mais pas la publier. Supprimez la connexion rouge, puis reliez un nœud adapté.
+
+Ces actions fonctionnent après un événement du serveur et après un déclencheur de NPC, de région, de point ou d'apparition :
+
+- À l'écran et dans le monde : **Show title**, **Show action bar**, particules, éclairs visuels et projectiles.
+- Sur le joueur : dégâts, soin, recul, vitesse, retrait d'un objet et définition d'un point de contrôle.
 
 ## Aller plus loin
 

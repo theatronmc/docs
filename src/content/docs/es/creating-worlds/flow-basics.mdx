@@ -3,7 +3,7 @@ title: Conceptos básicos de Flow
 description: Crea tu primera regla del mundo en Flow, un mensaje que recibe un jugador al entrar, y descubre qué añadir después.
 sidebar:
   order: 2
-sourceHash: 7b3e0da1d462
+sourceHash: 93dfb82ea383
 ---
 
 import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
@@ -44,6 +44,19 @@ Una página con cambios sin guardar lo indica. Una página guardada todavía no 
   title="El mensaje de bienvenida en el chat del juego tras entrar."
   file="src/assets/media/flow-basics-result.png"
 />
+
+## Conecta nodos que funcionan juntos
+
+Puedes añadir cualquier nodo a cualquier página. Lo importante es qué conectas: un nodo debe poder ejecutarse con cada disparador que lleva hasta él. Por ejemplo, la recompensa de una misión solo se ejecuta cuando se completa una misión, así que no puede ir después de un disparador de NPC.
+
+Mientras arrastras una conexión, los puntos que puede alcanzar brillan y los nodos que no puede alcanzar se atenúan. Si sueltas la conexión sobre un nodo atenuado, no se crea nada.
+
+Una página creada antes de esta comprobación puede contener una conexión que no puede funcionar. Es roja y, al señalarla, muestra el motivo. Todavía puedes guardar la página, pero no publicarla. Elimina la conexión roja y conecta un nodo adecuado.
+
+Estas acciones funcionan después de un evento del servidor y después de un disparador de NPC, región, punto o aparición:
+
+- En la pantalla y en el mundo: **Show title**, **Show action bar**, partículas, rayos visuales y proyectiles.
+- En el jugador: daño, curación, retroceso, velocidad, quitar un objeto y fijar un punto de control.
 
 ## Añade más
 
