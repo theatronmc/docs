@@ -3,7 +3,7 @@ title: Le basi di Flow
 description: Crea la tua prima regola del mondo in Flow, un messaggio che un giocatore riceve quando entra, e scopri cosa aggiungere dopo.
 sidebar:
   order: 2
-sourceHash: 7b3e0da1d462
+sourceHash: 93dfb82ea383
 ---
 
 import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
@@ -44,6 +44,19 @@ Una pagina con modifiche non salvate lo segnala. Una pagina salvata non è ancor
   title="Il messaggio di benvenuto nella chat del gioco dopo essere entrati."
   file="src/assets/media/flow-basics-result.png"
 />
+
+## Collega i nodi che funzionano insieme
+
+Puoi aggiungere qualsiasi nodo a qualsiasi pagina. Conta cosa colleghi: un nodo deve poter funzionare con ogni trigger che porta a lui. Per esempio, la ricompensa di una quest funziona solo quando una quest è completata, quindi non può seguire il trigger di un NPC.
+
+Mentre trascini un collegamento, i punti che può raggiungere si illuminano e i nodi che non può raggiungere sbiadiscono. Se rilasci il collegamento su un nodo sbiadito, non viene creato nulla.
+
+Una pagina creata prima di questo controllo può contenere un collegamento che non può funzionare. È rosso, e se ci passi sopra vedi il motivo. Puoi ancora salvare la pagina, ma non puoi pubblicarla. Elimina il collegamento rosso, poi collega un nodo adatto.
+
+Queste azioni funzionano dopo un evento del server e dopo il trigger di un NPC, di una regione, di un punto o di uno spawn:
+
+- Sullo schermo e nel mondo: **Mostra titolo**, **Mostra action bar**, particelle, fulmini visivi e proiettili.
+- Sul giocatore: danno, cura, contraccolpo, velocità, rimozione di un oggetto e impostazione di un checkpoint.
 
 ## Aggiungi altro
 

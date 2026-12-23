@@ -3,7 +3,7 @@ title: Flow-Grundlagen
 description: Baue deine erste Weltregel in Flow, eine Nachricht für Spieler beim Beitritt, und erfahre, was du als Nächstes hinzufügen kannst.
 sidebar:
   order: 2
-sourceHash: 7b3e0da1d462
+sourceHash: 93dfb82ea383
 ---
 
 import MediaPlaceholder from "../../../../components/MediaPlaceholder.astro";
@@ -44,6 +44,19 @@ Eine Seite mit ungespeicherten Änderungen zeigt das an. Eine gespeicherte Seite
   title="Die Willkommensnachricht im Spielchat nach dem Beitritt."
   file="src/assets/media/flow-basics-result.png"
 />
+
+## Knoten verbinden, die zusammenpassen
+
+Du kannst jeden Knoten auf jeder Seite hinzufügen. Entscheidend ist, was du verbindest: Ein Knoten muss unter jedem Trigger laufen können, der zu ihm führt. Eine Quest-Belohnung läuft zum Beispiel nur, wenn eine Quest abgeschlossen ist. Sie kann also nicht auf einen NPC-Trigger folgen.
+
+Während du eine Verbindung ziehst, leuchten die erreichbaren Punkte, und die nicht erreichbaren Knoten verblassen. Lässt du die Verbindung auf einem verblassten Knoten los, entsteht nichts.
+
+Eine Seite, die vor dieser Prüfung entstanden ist, kann eine Verbindung enthalten, die nicht funktionieren kann. Sie ist rot, und wenn du auf sie zeigst, siehst du den Grund. Du kannst die Seite weiterhin speichern, aber nicht veröffentlichen. Lösche die rote Verbindung und verbinde dann einen passenden Knoten.
+
+Diese Aktionen funktionieren nach einem Serverereignis und nach einem Trigger für NPC, Region, Punkt oder Spawn:
+
+- Auf dem Bildschirm und in der Welt: **Show title**, **Show action bar**, Partikel, sichtbare Blitze und Projektile.
+- Am Spieler: Schaden, Heilung, Rückstoß, Geschwindigkeit, einen Gegenstand entfernen und einen Checkpoint setzen.
 
 ## Mehr hinzufügen
 
