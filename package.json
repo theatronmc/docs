@@ -28,9 +28,9 @@
     "gate": "npm run format:check && npm run lint && npm run lint:css && npm run typecheck && npm run lint:content && npm run check:content && npm run check:translations && npm run spell && npm run check:dead-code && npm run lint:prose && npm run build && npm run check:seo && npm run check:llms"
   },
   "dependencies": {
-    "@astrojs/starlight": "0.43.3",
-    "astro": "7.5.1",
-    "sharp": "0.35.5"
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
